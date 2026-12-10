@@ -221,6 +221,25 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
 .jmsg{min-height:4.2em;margin:16px 0 4px;padding:12px 16px;border-radius:16px;background:var(--bg);border-left:6px solid var(--blush);font-family:var(--f-serif);font-size:1.3rem;line-height:1.35;color:var(--ink)}
 .jmsg small{display:block;font-family:var(--f-ui);font-size:.8rem;color:var(--muted);letter-spacing:.06em}
 
+.lpaper{position:relative;background:#fffdf8;border-radius:10px;padding:8px 12px 14px 44px;box-shadow:var(--shadow);background-image:repeating-linear-gradient(transparent 0 55px,rgba(111,149,128,.28) 55px 56px);background-position:0 8px}
+.lpaper::before{content:"";position:absolute;left:34px;top:0;bottom:0;width:2px;background:rgba(207,95,126,.4)}
+:root[data-theme="dark"] .lpaper{background-color:#3a2a3c}
+.litem{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;text-align:left;background:none;border:0;padding:0;font-family:var(--f-serif);font-size:1.3rem;line-height:1.15;color:#4a2433}
+.litem .n{flex:none;width:30px;height:30px;border-radius:50%;border:2px dashed var(--rose);display:grid;place-items:center;font-family:var(--f-ui);font-weight:700;font-size:.85rem;color:var(--rose);margin-left:-40px;background:#fffdf8;animation:pulse 2.4s ease-in-out infinite}
+.litem .t{flex:1;color:var(--muted);font-style:italic}
+.litem .ck{flex:none;width:30px;height:30px;opacity:0}
+.litem.on .n{border-style:solid;background:var(--rose);color:#fff;animation:none}
+.litem.on .t{color:#4a2433;font-style:normal;font-weight:600}
+.litem.on .ck{opacity:1;animation:stamp .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes stamp{from{transform:scale(2.2) rotate(-25deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.lsign{text-align:center;margin-top:18px}
+.lsign[hidden]{display:none}
+.lsigs{display:flex;justify-content:space-around;align-items:flex-end;gap:10px;margin:14px 0 4px;min-height:3.4rem}
+.lsigs span{flex:1;font-family:var(--f-script);font-size:2.1rem;line-height:1.1;color:var(--wine);border-bottom:2px solid var(--blush);padding-bottom:2px}
+.lsigs .blank{visibility:hidden}
+.lsigs .blank.on{visibility:visible;animation:popin2 .7s ease both}
+@keyframes popin2{from{opacity:0;transform:scale(.7) rotate(-6deg)}to{opacity:1;transform:none}}
+
 .petals{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .petal{position:absolute;top:-30px;width:14px;height:18px;border-radius:70% 0 70% 0;background:var(--blush);opacity:.7;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--rot))}}
@@ -426,6 +445,29 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
           {c:"#fff1e6",m:"Por todo lo que nos falta vivir juntitos."}
         ],
         final:"Cada flor es una razón, y todavía me quedan mil más. Este jardín es tuyo y crece cada vez que pienso en ti. Te amo, mi niña pequeña."
+      },
+      texto:[]
+    },
+    16:{
+      titulo:"Nuestra lista para 2027",
+      lista:{
+        intro:"Hice una lista de cosas que quiero hacer contigo el próximo año. Toca cada número para descubrirla.",
+        items:[
+          "Tener más viajes juntitos.",
+          "Terminar el rompecabezas, esta vez sí.",
+          "Probar comidas nuevas, aunque no sepamos qué pedir.",
+          "Hacer más pícnics con pinturas.",
+          "Aprender a pintar, aunque nos salgan manchones.",
+          "Usar el carrito de supermercado 🛒, como Dios manda.",
+          "Jugar Roblox juntos, aunque sea en llamada.",
+          "Volver a la playa donde todo empezó.",
+          "Dormir abrazaditos mucho más seguido.",
+          "Cocinar algo juntos, aunque nos salga mal.",
+          "Seguir juntando los piecitos al final de cada día.",
+          "Agregar una canción nueva a nuestra playlist."
+        ],
+        sello:"Y todo lo que se nos ocurra después, mi niña pequeña.",
+        final:"Promesa firmada. Nos vemos en cada una de ellas."
       },
       texto:[]
     }
@@ -688,6 +730,22 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
     if(reduce){showAll();return}
     setTimeout(next,500);
   }
+  function initLista(L){
+    var paper=document.getElementById('lpaper'), cnt=document.getElementById('lcount'), n=0, N=L.items.length;
+    paper.addEventListener('click',function(e){
+      var b=e.target.closest('.litem'); if(!b||b.classList.contains('on'))return;
+      var i=+b.getAttribute('data-i'), t=L.items[i], el=b.querySelector('.t'), k=0;
+      b.classList.add('on'); b.setAttribute('aria-label','Promesa '+(i+1)+': '+t); n++;
+      cnt.textContent='Descubiertas: '+n+' de '+N;
+      el.textContent='';
+      var iv=setInterval(function(){k++;el.textContent=t.slice(0,k);if(k>=t.length)clearInterval(iv)},20);
+      if(n===N){setTimeout(function(){document.getElementById('lsign').hidden=false},t.length*20+300)}
+    });
+    document.getElementById('lsignbtn').addEventListener('click',function(){
+      this.hidden=true; document.getElementById('lfran').classList.add('on');
+      document.getElementById('lfinal').hidden=false; burstInto('lburst');
+    });
+  }
   function gate(d){
     var c=DAYS[d], n=0;
     sheet.innerHTML='<button class="close" type="button" aria-label="Cerrar" id="closeBtn">&times;</button><p class="dnum">Día '+d+' de '+MESES+'</p><p class="gatemsg">'+c.candado+'</p><button type="button" class="btn gatebtn" id="gateBtn">Tocar 3 veces para abrir</button><p class="gatecount" id="gc" aria-live="polite"></p>';
@@ -716,6 +774,8 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
       if(c.jardin){var J=c.jardin,pl='';for(var q=0;q<J.flores.length;q++)pl+='<button type="button" class="plot" data-i="'+q+'" aria-label="Tierra para sembrar, '+(q+1)+' de '+J.flores.length+'"><span class="mound"></span><span class="dot"></span></button>';
         h+='<p class="jintro">'+J.intro+'</p><p class="jcount" id="jcount" aria-live="polite">Flores: 0 de '+J.flores.length+'</p><div class="jgarden" id="jgarden">'+pl+'</div><div class="jmsg" id="jmsg" aria-live="polite"><small>Toca una tierrita</small></div><div id="jfinal" class="rfinal" hidden><b>Mi jardín para ti</b><p>'+J.final+'</p></div><div id="jburst" class="burst" aria-hidden="true"></div>'}
       if(c.escribe)h+='<button type="button" class="skipw" id="skipw">Mostrar todo</button>';
+      if(c.lista){var L=c.lista;
+        h+='<p class="jintro">'+L.intro+'</p><p class="jcount" id="lcount" aria-live="polite">Descubiertas: 0 de '+L.items.length+'</p><div class="lpaper" id="lpaper">'+L.items.map(function(t,k){return '<button type="button" class="litem" data-i="'+k+'" aria-label="Promesa '+(k+1)+', toca para descubrir"><span class="n">'+(k+1)+'</span><span class="t">Toca para descubrir…</span><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 16.3 3 13.3 3 10.2 3 7.7 4.9 6 7.1 6c1.8 0 3.7 1 4.9 2.9C13.2 7 15.1 6 16.9 6 19.1 6 21 7.7 21 10.2c0 3.1-2 6.1-9 10.8z" fill="#cf5f7e"/></svg></button>'}).join('')+'</div><div id="lsign" class="lsign" hidden><p class="jintro">'+L.sello+'</p><div class="lsigs"><span>Tu niño chiquitito</span><span class="blank" id="lfran">Fran</span></div><button type="button" class="btn" id="lsignbtn">Firmar mi promesa</button><p class="rfinal" id="lfinal" hidden style="margin-top:14px"><b style="font-size:2.4rem">'+L.final+'</b></p></div><div id="lburst" class="burst" aria-hidden="true"></div>'}
       if(c.audio)h+='<audio class="aud" controls preload="metadata" aria-label="Nota de voz"><source src="'+c.audio+'" type="audio/mpeg"></audio>';
       if(c.quiz)h+='<div id="quiz"></div>';
       if(c.video)h+='<video class="vid" controls playsinline preload="metadata" poster="'+c.video.poster+'" aria-label="'+c.video.alt+'"><source src="'+c.video.src+'" type="video/mp4"></video>';
@@ -735,6 +795,7 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
     if(c&&c.sopa)initSopa(c.sopa);
     if(c&&c.rompe)initRompe(c.rompe);
     if(c&&c.jardin)initJardin(c.jardin);
+    if(c&&c.lista)initLista(c.lista);
     if(c&&c.escribe)initEscribe(c);
     if(c){markSeen(d);render()}
   }
