@@ -366,6 +366,21 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
         ]
       },
       texto:[]
+    },
+    14:{
+      titulo:"Cómo te encontré",
+      texto:[
+        "Nos conocimos por amigos en común. Nos invitaron a una previa y ahí te vi por primera vez. Casi no hablamos ese día, pero yo me quedé pensando en ti.",
+        "Días después te volví a ver en la universidad, en Fen. Me quedé mirándote como bobo y tú te sentiste rara, pero yo no podía apartar la mirada. Ese momento se quedó conmigo los días siguientes. No podía sacarte de mi mente.",
+        {foto:"fotos/dia14a.jpg",alt:"Yo con una prenda rosada sobre los ojos, haciéndome el bobo"},
+        "Así que empecé a buscarte. Pregunté por esa chica hasta que una de tus amigas me dio tu nombre y tu Instagram. Te escribí, hablamos unos días, y llegó el Open, esa fiesta universitaria donde quedamos en vernos.",
+        "Yo estaba loco por verte, entusiasmado, pero muy nervioso. Tenía miedo. Y entonces te vi. Me acerqué, te saqué de tu grupo para hablar contigo, y le sonreí a esa carita hermosa que tienes. Te robé un besititito.",
+        "Me miraste, te reíste para adentro y me dijiste con la cara más seria que pudiste: «Oye, no podemos hacer eso», entre risitas escondidas. Después estuvimos juntos un ratito más, nos fuimos juntos de la fiesta y dormimos abrazaditos.",
+        "Luego todo fue una montaña rusa. A veces sí, a veces no. Yo me acercaba y tú te alejabas. Yo iba a la derecha y tú a la izquierda. Yo cambiaba y tú volvías a cambiar. Hasta que los dos encontramos el equilibrio y logramos estar juntos. Desde ahí todo fluyó con amor, hasta el día de la playa.",
+        {foto:"fotos/dia14b.jpg",alt:"Un ramo de flores frente al mar, con un mensaje escrito en la arena al atardecer"},
+        "Claro que hubo peleas y desacuerdos, pero siempre volvimos el uno al otro. Y así vamos a seguir, mi niña pequeña."
+      ],
+      autor:"Tu niño chiquitito"
     }
   };
 
@@ -580,7 +595,7 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
       if(c.cupon)h+='<div class="ticket"><div class="main"><small>'+c.cupon.pre.toUpperCase()+'</small><strong>'+c.cupon.titulo+'</strong><em>'+c.cupon.detalle+'</em></div><div class="stub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 16.3 3 13.3 3 10.2 3 7.7 4.9 6 7.1 6c1.8 0 3.7 1 4.9 2.9C13.2 7 15.1 6 16.9 6 19.1 6 21 7.7 21 10.2c0 3.1-2 6.1-9 10.8z" fill="#cf5f7e"/></svg></div></div>';
       if(c.foto)h+='<div class="polaroid"><img src="'+c.foto+'" alt="'+c.alt+'"></div>';
       if(c.cancion)h+='<div class="song"><svg class="vinyl" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#2b1d2e"/><circle cx="50" cy="50" r="36" fill="none" stroke="#4a3350" stroke-width="1.5"/><circle cx="50" cy="50" r="26" fill="none" stroke="#4a3350" stroke-width="1.5"/><circle cx="50" cy="50" r="15" fill="#cf5f7e"/><circle cx="50" cy="50" r="3" fill="#fdf1f2"/></svg><div><b>'+c.cancion.titulo+'</b><span>'+c.cancion.artista+'</span><a class="play" href="'+c.cancion.url+'" target="_blank" rel="noopener">&#9654; Escuchar en Spotify</a></div></div>';
-      h+='<div class="letter'+(c.poema?' poem':'')+'">'+c.texto.map(function(t){return '<p>'+t+'</p>'}).join('')+'</div>';
+      h+='<div class="letter'+(c.poema?' poem':'')+'">'+c.texto.map(function(t){return typeof t==='object'?'<div class="polaroid"><img src="'+t.foto+'" alt="'+t.alt+'" loading="lazy"></div>':'<p>'+t+'</p>'}).join('')+'</div>';
       if(c.autor)h+='<p class="autor">'+c.autor+'</p>';
     }else{
       h+='<h2 class="dtitle">Ya casi</h2><p class="wait">Este día lo estoy envolviendo con mucho cariño. Vuelve pronto, mi niña.</p>';
