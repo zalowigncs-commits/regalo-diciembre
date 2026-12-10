@@ -197,6 +197,30 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
 .ticket em{font-family:var(--f-serif);font-size:1.08rem}
 .play{display:inline-flex;align-items:center;gap:8px;background:var(--rose);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 18px;min-height:44px}
 
+.letter p:empty{display:none}
+.polaroid.hid{display:none}
+.polaroid.pop{animation:popin .9s ease both}
+@keyframes popin{from{opacity:0;transform:rotate(-1.4deg) scale(.94)}to{opacity:1;transform:rotate(-1.4deg) scale(1)}}
+.typing::after{content:"";display:inline-block;width:2px;height:1.05em;background:var(--rose);margin-left:2px;vertical-align:text-bottom;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.skipw{margin:0 0 14px;background:none;border:2px solid var(--blush);border-radius:999px;padding:8px 16px;color:var(--wine);font-weight:700;min-height:44px}
+.autor.hid{visibility:hidden}
+.jintro{font-family:var(--f-serif);font-size:1.3rem;margin-bottom:6px}
+.jcount{font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 10px}
+.jgarden{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 6px;padding:12px 8px 6px;border-radius:18px;background:linear-gradient(180deg,var(--bg) 0%,var(--bg) 55%,rgba(111,149,128,.28) 100%);box-shadow:var(--shadow)}
+.plot{position:relative;aspect-ratio:1/1.5;border:0;background:none;padding:0}
+.plot .mound{position:absolute;left:8%;right:8%;bottom:2px;height:16%;border-radius:50%;background:#8a5a44}
+.plot .dot{position:absolute;left:50%;bottom:calc(2px + 8%);width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--gold);animation:pulse 2.2s ease-in-out infinite}
+.plot svg{position:absolute;left:0;right:0;bottom:6%;width:100%;height:92%;overflow:visible}
+.plot .stem{transform-origin:50% 100%;animation:grow .9s ease-out both}
+.plot .head{transform-origin:50% 38%;transform-box:fill-box;animation:bloom .8s ease-out .7s both}
+.plot .leaf{transform-origin:50% 100%;animation:bloom .6s ease-out .45s both;transform-box:fill-box}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes bloom{from{transform:scale(0)}to{transform:scale(1)}}
+.plot.on .dot{display:none}
+.jmsg{min-height:4.2em;margin:16px 0 4px;padding:12px 16px;border-radius:16px;background:var(--bg);border-left:6px solid var(--blush);font-family:var(--f-serif);font-size:1.3rem;line-height:1.35;color:var(--ink)}
+.jmsg small{display:block;font-family:var(--f-ui);font-size:.8rem;color:var(--muted);letter-spacing:.06em}
+
 .petals{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .petal{position:absolute;top:-30px;width:14px;height:18px;border-radius:70% 0 70% 0;background:var(--blush);opacity:.7;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--rot))}}
@@ -369,6 +393,7 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
     },
     14:{
       titulo:"Cómo te encontré",
+      escribe:true,
       texto:[
         "Nos conocimos por amigos en común, en una previa. Casi no hablamos, mi amor, casi nada. Pero yo me fui para mi casa pensando en ti, sin saber muy bien por qué.",
         "Días después te vi en la universidad, en Fen, y me quedé mirándote como bobo. Tú te sentiste rara, y con razón, pero es que yo no podía dejar de mirarte. Te llevé en la cabeza todos esos días, a todas partes.",
@@ -381,6 +406,28 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
         "Hubo peleas y desacuerdos, claro, pero siempre volvimos el uno al otro. Y yo quiero seguir volviendo a ti, siempre, mi niña pequeña. Gracias por ser mi lugar favorito."
       ],
       autor:"Tu niño chiquitito"
+    },
+    15:{
+      titulo:"Un jardín para ti",
+      jardin:{
+        intro:"Toca la tierra y deja que nazcan las flores. Cada una guarda un motivo por el que te quiero.",
+        flores:[
+          {c:"#cf5f7e",m:"Por tu risa, que es mi sonido favorito."},
+          {c:"#e7c27a",m:"Por tu ternura, que me desarma entero."},
+          {c:"#b58bc4",m:"Por esos ojitos tuyos que se emocionan tan lindo."},
+          {c:"#ef8a7a",m:"Por dejarme quererte."},
+          {c:"#f4a9bc",m:"Por todas las veces que volvimos el uno al otro."},
+          {c:"#fff1e6",m:"Por tu carita, que no me canso de mirar."},
+          {c:"#cf5f7e",m:"Por ser mi niña pequeña, la más chiquita y linda."},
+          {c:"#e7c27a",m:"Por tus enojos tiernos, mi enojoncita."},
+          {c:"#b58bc4",m:"Por hacer que la distancia pese menos."},
+          {c:"#ef8a7a",m:"Por cada abrazo que me estás guardando."},
+          {c:"#f4a9bc",m:"Por ser mi casa, estés donde estés."},
+          {c:"#fff1e6",m:"Por todo lo que nos falta vivir juntitos."}
+        ],
+        final:"Cada flor es una razón, y todavía me quedan mil más. Este jardín es tuyo y crece cada vez que pienso en ti. Te amo, mi niña pequeña."
+      },
+      texto:[]
     }
   };
 
@@ -564,6 +611,83 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
     peek.addEventListener('click',function(){peekimg.classList.toggle('on');peek.textContent=peekimg.classList.contains('on')?'Ocultar la foto':'Ver la foto completa'});
     paint();
   }
+  var escToken=0;
+  function burstInto(id){
+    var b=document.getElementById(id);
+    for(var i=0;i<22;i++){
+      var h=document.createElement('span'); h.className='bh'; h.textContent='♥';
+      h.style.setProperty('--x',(Math.random()*92)+'%');
+      h.style.setProperty('--s',(14+Math.random()*20)+'px');
+      h.style.setProperty('--d',(Math.random()*0.8)+'s');
+      h.style.setProperty('--dx',(Math.random()*60-30)+'px');
+      b.appendChild(h);
+    }
+  }
+  function flowerSVG(color,k){
+    var n=5+(k%3), pet='', a;
+    for(a=0;a<n;a++)pet+='<ellipse cx="50" cy="22" rx="9" ry="15" transform="rotate('+(a*360/n)+' 50 38)" fill="'+color+'" stroke="rgba(74,36,51,.18)" stroke-width="1"/>';
+    return '<svg viewBox="0 0 100 150" aria-hidden="true"><path class="stem" d="M50 146 C50 110 52 80 50 40" stroke="#6f9580" stroke-width="4" fill="none" stroke-linecap="round"/>'+
+      '<path class="leaf" d="M50 112 C34 112 26 100 24 92 C38 92 48 98 50 112z" fill="#6f9580"/><path class="leaf" d="M51 94 C66 94 74 84 76 76 C62 76 53 82 51 94z" fill="#7fa58f"/>'+
+      '<g class="head">'+pet+'<circle cx="50" cy="38" r="8" fill="#e7c27a" stroke="rgba(74,36,51,.25)" stroke-width="1"/></g></svg>';
+  }
+  function initJardin(J){
+    var g=document.getElementById('jgarden'), msg=document.getElementById('jmsg'), cnt=document.getElementById('jcount'), n=0, N=J.flores.length;
+    g.addEventListener('click',function(e){
+      var b=e.target.closest('.plot'); if(!b)return;
+      var i=+b.getAttribute('data-i'), f=J.flores[i];
+      if(!b.classList.contains('on')){
+        b.classList.add('on'); b.insertAdjacentHTML('beforeend',flowerSVG(f.c,i)); n++;
+        cnt.textContent='Flores: '+n+' de '+N;
+        if(n===N){document.getElementById('jfinal').hidden=false;burstInto('jburst')}
+      }
+      msg.style.borderLeftColor=f.c; msg.innerHTML='<small>Flor '+(i+1)+'</small>'+f.m;
+    });
+  }
+  function initEscribe(c){
+    var items=sheet.querySelectorAll('.letter > *'), idx=0, token=++escToken, skip=false,
+        reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,
+        btn=document.getElementById('skipw'), au=document.getElementById('autorw');
+    function nearEnd(){return sheet.scrollHeight-sheet.scrollTop-sheet.clientHeight<160}
+    function alive(){return token===escToken&&dlg.open}
+    function fin(){
+      if(btn)btn.hidden=true;
+      if(au)au.classList.remove('hid');
+    }
+    function showAll(){
+      skip=true;
+      for(var k=0;k<items.length;k++){
+        var t=c.texto[k], el=items[k];
+        if(typeof t==='object')el.classList.remove('hid');
+        else{el.textContent=t;el.classList.remove('typing')}
+      }
+      fin();
+    }
+    function next(){
+      if(!alive()||skip)return;
+      if(idx>=items.length){fin();return}
+      var el=items[idx], t=c.texto[idx];
+      if(typeof t==='object'){
+        el.classList.remove('hid'); el.classList.add('pop'); idx++;
+        if(nearEnd())sheet.scrollTop=sheet.scrollHeight;
+        setTimeout(next,1100); return;
+      }
+      var i=0; el.classList.add('typing');
+      (function tick(){
+        if(!alive()||skip)return;
+        i++; var follow=nearEnd(); el.textContent=t.slice(0,i);
+        if(follow)sheet.scrollTop=sheet.scrollHeight;
+        if(i<t.length){
+          var ch=t.charAt(i-1);
+          setTimeout(tick,/[.!?»]/.test(ch)?340:(/[,:;]/.test(ch)?170:22));
+        }else{
+          el.classList.remove('typing'); idx++; setTimeout(next,750);
+        }
+      })();
+    }
+    if(btn)btn.addEventListener('click',showAll);
+    if(reduce){showAll();return}
+    setTimeout(next,500);
+  }
   function gate(d){
     var c=DAYS[d], n=0;
     sheet.innerHTML='<button class="close" type="button" aria-label="Cerrar" id="closeBtn">&times;</button><p class="dnum">Día '+d+' de '+MESES+'</p><p class="gatemsg">'+c.candado+'</p><button type="button" class="btn gatebtn" id="gateBtn">Tocar 3 veces para abrir</button><p class="gatecount" id="gc" aria-live="polite"></p>';
@@ -589,14 +713,17 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
       if(c.sopa){h+='<p class="rintro">'+c.sopa.intro+'</p><p class="sprog" id="sprog" aria-live="polite">Encontradas: 0 de '+c.sopa.clues.length+'</p><ol class="sclues" id="sclues">'+c.sopa.clues.map(function(x){return '<li>'+x.q+'</li>'}).join('')+'</ol><div class="sgrid" id="sgrid" role="application" aria-label="Sopa de letras">'+c.sopa.grid.map(function(row,r){return row.split('').map(function(ch,cc){return '<div class="sc" data-r="'+r+'" data-c="'+cc+'">'+ch+'</div>'}).join('')}).join('')+'</div><div id="sfinal" class="rfinal" hidden><b>¡Lo lograste!</b><p>'+c.sopa.final+'</p></div><div id="sburst" class="burst" aria-hidden="true"></div>'}
       if(c.rompe){var R=c.rompe,pcs='';for(var q=0;q<R.cols*R.rows;q++)pcs+='<div class="pz"></div>';
         h+='<p class="rintro">'+R.intro+'</p><div class="rstat"><span id="rmov">Movimientos: 0</span><span id="rok">Bien puestas: 0 de '+(R.cols*R.rows)+'</span></div><div class="rboard" id="rboard" style="grid-template-columns:repeat('+R.cols+',1fr);aspect-ratio:'+(R.aspect||R.cols+'/'+R.rows)+'">'+pcs+'</div><button type="button" class="peek" id="rpeek">Ver la foto completa</button><img class="peekimg" id="rpeekimg" src="'+R.img+'" alt="Foto completa del rompecabezas"><div id="rpoem" class="rfinal" hidden><b>'+R.poemaTitulo+'</b><div class="letter poem">'+R.poema.map(function(t){return '<p>'+t+'</p>'}).join('')+'</div></div><div id="rburst" class="burst" aria-hidden="true"></div>'}
+      if(c.jardin){var J=c.jardin,pl='';for(var q=0;q<J.flores.length;q++)pl+='<button type="button" class="plot" data-i="'+q+'" aria-label="Tierra para sembrar, '+(q+1)+' de '+J.flores.length+'"><span class="mound"></span><span class="dot"></span></button>';
+        h+='<p class="jintro">'+J.intro+'</p><p class="jcount" id="jcount" aria-live="polite">Flores: 0 de '+J.flores.length+'</p><div class="jgarden" id="jgarden">'+pl+'</div><div class="jmsg" id="jmsg" aria-live="polite"><small>Toca una tierrita</small></div><div id="jfinal" class="rfinal" hidden><b>Mi jardín para ti</b><p>'+J.final+'</p></div><div id="jburst" class="burst" aria-hidden="true"></div>'}
+      if(c.escribe)h+='<button type="button" class="skipw" id="skipw">Mostrar todo</button>';
       if(c.audio)h+='<audio class="aud" controls preload="metadata" aria-label="Nota de voz"><source src="'+c.audio+'" type="audio/mpeg"></audio>';
       if(c.quiz)h+='<div id="quiz"></div>';
       if(c.video)h+='<video class="vid" controls playsinline preload="metadata" poster="'+c.video.poster+'" aria-label="'+c.video.alt+'"><source src="'+c.video.src+'" type="video/mp4"></video>';
       if(c.cupon)h+='<div class="ticket"><div class="main"><small>'+c.cupon.pre.toUpperCase()+'</small><strong>'+c.cupon.titulo+'</strong><em>'+c.cupon.detalle+'</em></div><div class="stub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 16.3 3 13.3 3 10.2 3 7.7 4.9 6 7.1 6c1.8 0 3.7 1 4.9 2.9C13.2 7 15.1 6 16.9 6 19.1 6 21 7.7 21 10.2c0 3.1-2 6.1-9 10.8z" fill="#cf5f7e"/></svg></div></div>';
       if(c.foto)h+='<div class="polaroid"><img src="'+c.foto+'" alt="'+c.alt+'"></div>';
       if(c.cancion)h+='<div class="song"><svg class="vinyl" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#2b1d2e"/><circle cx="50" cy="50" r="36" fill="none" stroke="#4a3350" stroke-width="1.5"/><circle cx="50" cy="50" r="26" fill="none" stroke="#4a3350" stroke-width="1.5"/><circle cx="50" cy="50" r="15" fill="#cf5f7e"/><circle cx="50" cy="50" r="3" fill="#fdf1f2"/></svg><div><b>'+c.cancion.titulo+'</b><span>'+c.cancion.artista+'</span><a class="play" href="'+c.cancion.url+'" target="_blank" rel="noopener">&#9654; Escuchar en Spotify</a></div></div>';
-      h+='<div class="letter'+(c.poema?' poem':'')+'">'+c.texto.map(function(t){return typeof t==='object'?'<div class="polaroid"><img src="'+t.foto+'" alt="'+t.alt+'" loading="lazy"></div>':'<p>'+t+'</p>'}).join('')+'</div>';
-      if(c.autor)h+='<p class="autor">'+c.autor+'</p>';
+      h+='<div class="letter'+(c.poema?' poem':'')+'">'+c.texto.map(function(t){return typeof t==='object'?'<div class="polaroid'+(c.escribe?' hid':'')+'"><img src="'+t.foto+'" alt="'+t.alt+'" loading="lazy"></div>':'<p>'+(c.escribe?'':t)+'</p>'}).join('')+'</div>';
+      if(c.autor)h+='<p class="autor'+(c.escribe?' hid':'')+'" id="autorw">'+c.autor+'</p>';
     }else{
       h+='<h2 class="dtitle">Ya casi</h2><p class="wait">Este día lo estoy envolviendo con mucho cariño. Vuelve pronto, mi niña.</p>';
     }
@@ -607,6 +734,8 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
     if(c&&c.rasca)requestAnimationFrame(function(){initRasca()});
     if(c&&c.sopa)initSopa(c.sopa);
     if(c&&c.rompe)initRompe(c.rompe);
+    if(c&&c.jardin)initJardin(c.jardin);
+    if(c&&c.escribe)initEscribe(c);
     if(c){markSeen(d);render()}
   }
   function startQuiz(qs){
