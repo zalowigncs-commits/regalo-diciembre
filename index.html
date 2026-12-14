@@ -244,7 +244,7 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
 .lsigs .blank.on{visibility:visible;animation:popin2 .7s ease both}
 @keyframes popin2{from{opacity:0;transform:scale(.7) rotate(-6deg)}to{opacity:1;transform:none}}
 
-.hwrap{position:relative;width:min(290px,78vw);aspect-ratio:1;margin:6px auto 0;display:grid;place-items:center}
+.hwrap{position:relative;width:min(250px,68vw);aspect-ratio:1;margin:6px auto 0;display:grid;place-items:center}
 .hring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .hring circle{fill:none;stroke-width:3}
 .hring .tr{stroke:var(--blush);opacity:.55}
@@ -259,6 +259,9 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
 @keyframes ripple{to{transform:scale(1.7);opacity:0}}
 .hhint{text-align:center;font-family:var(--f-serif);font-style:italic;font-size:1.25rem;color:var(--muted);margin:6px 8px 2px;min-height:1.6em}
 .hcount{text-align:center;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 12px}
+.hph{max-width:118px;margin:0 auto 0;padding:5px 5px 14px}
+.hph img{transition:filter .4s linear}
+.ecg{display:block;width:100%;max-width:340px;height:45px;margin:0 auto 6px}
 .hlines{display:grid;gap:10px;margin:8px 0}
 .hl{font-family:var(--f-serif);font-size:1.45rem;line-height:1.3;text-align:center;color:var(--ink);animation:fadeup .8s ease both}
 .hcur{min-height:3.9em;margin:4px 0 6px}
@@ -539,6 +542,9 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
       latido:{
         intro:"Mantén tu dedo sobre el corazón y escucha cómo late cuando piensa en ti.",
         lineas:["Así late cuando te veo.", "Y así cuando me escribes.", "Un poquito más rápido cuando me sonríes.", "Y cuando te extraño, late fuerte, esperando verte.", "Late por tus risas, tus abrazos y tus enojos tiernos.", "Desde el día que te vi en Fen, ya no late igual.", "No lo sueltes, mi niña. Aquí está, todo tuyo."],
+        foto:"fotos/dia17.jpg",
+        alt:"Tú y yo frente al espejo, con mascarillas, abrazados",
+        carta:["Si pudiera guardarte un latido, te guardaría el de hoy.","Este corazón late distinto desde que te vi en Fen, y desde entonces no ha dejado de buscarte: en un mensaje, en una foto, en una llamada, en cualquier cosa que me acerque a ti.","Gracias por cuidarlo, por hacerlo reír y hasta por ponerlo a latir fuerte cuando te enojas, mi enojoncita.","Es tuyo, mi niña pequeña. Cuídalo como yo cuido el tuyo.","Tu niño chiquitito."],
         final:"Mi corazón late por ti. Te amo, mi niña pequeña."
       },
       texto:[]
@@ -853,9 +859,19 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
       beats++; cnt.textContent='Latidos contigo: '+beats;
       btn.classList.remove('beat','idle'); void btn.offsetWidth; btn.classList.add('beat');
       var r=document.createElement('span'); r.className='ripple'; wrap.appendChild(r); setTimeout(function(){if(r.parentNode)r.parentNode.removeChild(r)},1400);
-      vib([22,110,22]); thump(0,.5); thump(.15,.32);
+      vib([22,110,22]); thump(0,.5); thump(.15,.32); ecgBeat();
     }
-    var cur=document.getElementById('hcur');
+    var cur=document.getElementById('hcur'), ph=document.getElementById('hph'), ecg=document.getElementById('ecg'), ex=ecg.getContext('2d'), buf=[], q=[];
+    for(var z=0;z<150;z++)buf.push(0);
+    var spike=[0,0,-.12,-.2,-.1,0,.1,.25,-1,.9,.15,0,0,.12,.22,.12,0,0,0];
+    function drawEcg(){
+      buf.push(q.length?q.shift():0); buf.shift();
+      var w=ecg.width,h=ecg.height; ex.clearRect(0,0,w,h); ex.strokeStyle='#cf5f7e'; ex.lineWidth=3; ex.lineJoin='round'; ex.lineCap='round'; ex.beginPath();
+      for(var i=0;i<buf.length;i++){var X=i*w/(buf.length-1),Y=h/2+buf[i]*h*.42; if(i)ex.lineTo(X,Y);else ex.moveTo(X,Y)}
+      ex.stroke();
+    }
+    function ecgBeat(){for(var i=0;i<spike.length;i++)q.push(spike[i])}
+    drawEcg();
     function addLine(txt){
       cur.style.animation='none'; void cur.offsetWidth; cur.style.animation=''; cur.textContent=txt;
     }
@@ -865,7 +881,7 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
     }
     function finish(){
       done=true; holding=false; pg.style.strokeDashoffset=0;
-      document.getElementById('hfinal').hidden=false; recap(); burstInto('hburst');
+      document.getElementById('hfinal').hidden=false; document.getElementById('hcarta').hidden=false; ph.style.filter='none'; recap(); burstInto('hburst');
       vib([60,90,60,90,220]); thump(0,.6); thump(.15,.4);
       say('Late solo por ti.',0); btn.classList.remove('beat'); btn.classList.add('idle');
       if(sheet.scrollHeight-sheet.scrollTop-sheet.clientHeight<260)sheet.scrollTop=sheet.scrollHeight;
@@ -885,10 +901,11 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
     btn.addEventListener('blur',up);
     var iv=setInterval(function(){
       if(!document.body.contains(btn)||!dlg.open){clearInterval(iv);return}
+      drawEcg();
       if(!holding||done)return;
       var now=Date.now(), p=acc/TOTAL, bpm=52+p*30;
       if(now-lastBeat>=60000/bpm){lastBeat=now;beat()}
-      acc+=0.05; pg.style.strokeDashoffset=289*(1-Math.min(acc/TOTAL,1));
+      acc+=0.05; ph.style.filter='blur('+(18*(1-Math.min(acc/TOTAL,1))).toFixed(1)+'px) saturate('+(0.7+0.3*Math.min(acc/TOTAL,1)).toFixed(2)+')'; pg.style.strokeDashoffset=289*(1-Math.min(acc/TOTAL,1));
       while(shown<N&&acc>=times[shown]){addLine(Lt.lineas[shown]);shown++}
       if(acc>=TOTAL){finish()}
     },50);
@@ -924,7 +941,7 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
       if(c.lista){var L=c.lista;
         h+='<p class="jintro">'+L.intro+'</p><p class="jcount" id="lcount" aria-live="polite">Descubiertas: 0 de '+L.items.length+'</p><div class="lpaper" id="lpaper">'+L.items.map(function(t,k){return '<button type="button" class="litem" data-i="'+k+'" aria-label="Promesa '+(k+1)+', toca para descubrir"><span class="n">'+(k+1)+'</span><span class="t">Toca para descubrir…</span><span class="ck" aria-hidden="true">'+L.iconos[k]+'</span></button>'}).join('')+'</div><div id="lsign" class="lsign" hidden><p class="jintro">'+L.sello+'</p><label class="lturno" for="lmine">'+L.turno+'</label><input class="lin" id="lmine" type="text" maxlength="70" autocomplete="off" placeholder="'+L.ph+'"><div class="lsigs"><span>Tu niño chiquitito</span><span class="blank" id="lfran">Fran</span></div><button type="button" class="btn" id="lsignbtn">Firmar mi promesa</button><p class="rfinal" id="lfinal" hidden style="margin-top:14px"><b style="font-size:2.4rem">'+L.final+'</b></p><div id="lfoto" hidden><div class="polaroid pop"><img src="'+L.foto+'" alt="'+L.alt+'" loading="lazy"></div><p class="jintro">'+L.pie+'</p></div></div><div id="lburst" class="burst" aria-hidden="true"></div>'}
       if(c.latido){var Lt=c.latido;
-        h+='<p class="jintro">'+Lt.intro+'</p><div class="hwrap" id="hwrap"><svg class="hring" viewBox="0 0 100 100" aria-hidden="true"><circle class="tr" cx="50" cy="50" r="46"/><circle class="pg" id="hpg" cx="50" cy="50" r="46"/></svg><button type="button" class="hbtn idle" id="hbtn" aria-label="Mantén presionado el corazón para escuchar cómo late"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0698a"/><stop offset="1" stop-color="#b53a62"/></linearGradient></defs><path d="M12 21C5 16.3 3 13.3 3 10.2 3 7.7 4.9 6 7.1 6c1.8 0 3.7 1 4.9 2.9C13.2 7 15.1 6 16.9 6 19.1 6 21 7.7 21 10.2c0 3.1-2 6.1-9 10.8z" fill="url(#hg)"/><path d="M7.4 8.2c-1.2.2-2 1.1-2.1 2.3" stroke="rgba(255,255,255,.6)" stroke-width=".9" fill="none" stroke-linecap="round"/></svg></button></div><p class="hhint" id="hhint" aria-live="polite">Mantén tu dedo sobre el corazón</p><p class="hcount" id="hcount">Latidos contigo: 0</p><p class="hl hcur" id="hcur" aria-live="polite"></p><div class="hlines" id="hlines"></div><div id="hfinal" class="rfinal" hidden><b>'+Lt.final+'</b></div><div id="hburst" class="burst" aria-hidden="true"></div>'}
+        h+='<p class="jintro">'+Lt.intro+'</p><div class="polaroid hph"><img id="hph" src="'+Lt.foto+'" alt="'+Lt.alt+'" style="filter:blur(18px) saturate(.7)"></div><div class="hwrap" id="hwrap"><svg class="hring" viewBox="0 0 100 100" aria-hidden="true"><circle class="tr" cx="50" cy="50" r="46"/><circle class="pg" id="hpg" cx="50" cy="50" r="46"/></svg><button type="button" class="hbtn idle" id="hbtn" aria-label="Mantén presionado el corazón para escuchar cómo late"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0698a"/><stop offset="1" stop-color="#b53a62"/></linearGradient></defs><path d="M12 21C5 16.3 3 13.3 3 10.2 3 7.7 4.9 6 7.1 6c1.8 0 3.7 1 4.9 2.9C13.2 7 15.1 6 16.9 6 19.1 6 21 7.7 21 10.2c0 3.1-2 6.1-9 10.8z" fill="url(#hg)"/><path d="M7.4 8.2c-1.2.2-2 1.1-2.1 2.3" stroke="rgba(255,255,255,.6)" stroke-width=".9" fill="none" stroke-linecap="round"/></svg></button></div><p class="hhint" id="hhint" aria-live="polite">Mantén tu dedo sobre el corazón</p><p class="hcount" id="hcount">Latidos contigo: 0</p><canvas class="ecg" id="ecg" width="600" height="90" aria-hidden="true"></canvas><p class="hl hcur" id="hcur" aria-live="polite"></p><div class="hlines" id="hlines"></div><div id="hfinal" class="rfinal" hidden><b>'+Lt.final+'</b></div><div id="hcarta" class="letter" hidden>'+Lt.carta.map(function(t){return '<p>'+t+'</p>'}).join('')+'</div><div id="hburst" class="burst" aria-hidden="true"></div>'}
       if(c.audio)h+='<audio class="aud" controls preload="metadata" aria-label="Nota de voz"><source src="'+c.audio+'" type="audio/mpeg"></audio>';
       if(c.quiz)h+='<div id="quiz"></div>';
       if(c.video)h+='<video class="vid" controls playsinline preload="metadata" poster="'+c.video.poster+'" aria-label="'+c.video.alt+'"><source src="'+c.video.src+'" type="video/mp4"></video>';
