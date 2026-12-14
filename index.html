@@ -228,7 +228,10 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
 .litem .n{flex:none;width:30px;height:30px;border-radius:50%;border:2px dashed var(--rose);display:grid;place-items:center;font-family:var(--f-ui);font-weight:700;font-size:.85rem;color:var(--rose);margin-left:-40px;background:#fffdf8;animation:pulse 2.4s ease-in-out infinite}
 .litem:last-child{border-bottom:0}
 .litem .t{flex:1;min-width:0;overflow-wrap:break-word;color:var(--muted);font-style:italic}
-.litem .ck{flex:none;width:30px;height:30px;opacity:0}
+.litem .ck{flex:none;width:30px;text-align:center;font-size:1.45rem;line-height:1;opacity:0}
+.lturno{display:block;margin:14px 0 6px;font-family:var(--f-serif);font-size:1.15rem;color:var(--ink)}
+.lin{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:2px solid var(--blush);background:var(--bg);color:var(--ink)}
+.lin:focus{outline:none;border-color:var(--rose)}
 .litem.on .n{border-style:solid;background:var(--rose);color:#fff;animation:none}
 .litem.on .t{color:#4a2433;font-style:normal;font-weight:600}
 .litem.on .ck{opacity:1;animation:stamp .5s cubic-bezier(.3,1.6,.5,1) both}
@@ -520,6 +523,12 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
           "Sacarnos fotos en un fotomatón y guardar la tirita.",
           "Armar nuestro primer álbum de fotos impreso."
         ],
+        iconos:["✈️","🧩","🍜","🧺","🎨","🛒","🎡","🏖️","🌅","🍳","📸","📖"],
+        turno:"Ahora te toca a ti: ¿qué promesa quieres agregar a la lista?",
+        ph:"Escribe aquí tu promesa…",
+        foto:"fotos/dia16.jpg",
+        alt:"El rompecabezas a medio empezar sobre la cama, con música sonando en el iPad",
+        pie:"La promesa número 2 ya empezó. Falta terminarla, esta vez sí.",
         sello:"Y todo lo que se nos ocurra después, mi niña pequeña.",
         final:"Promesa firmada. Nos vemos en cada una de ellas."
       },
@@ -811,6 +820,14 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
     });
     document.getElementById('lsignbtn').addEventListener('click',function(){
       this.hidden=true; document.getElementById('lfran').classList.add('on');
+      var inp=document.getElementById('lmine'), mine=inp.value.trim(); inp.hidden=true; document.querySelector('.lturno').hidden=true;
+      if(mine){
+        var d=document.createElement('div'); d.className='litem on'; d.setAttribute('aria-label','Tu promesa: '+mine);
+        d.innerHTML='<span class="n">13</span><span class="t"></span><span class="ck" aria-hidden="true">💗</span>';
+        paper.appendChild(d); var q=d.querySelector('.t'), z=0;
+        var iv2=setInterval(function(){z++;q.textContent=mine.slice(0,z);if(z>=mine.length)clearInterval(iv2)},25);
+      }
+      setTimeout(function(){document.getElementById('lfoto').hidden=false},mine?mine.length*25+500:600);
       document.getElementById('lfinal').hidden=false; burstInto('lburst');
     });
   }
@@ -905,7 +922,7 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
         h+='<div class="letter">'+J.carta.map(function(t){return '<p>'+t+'</p>'}).join('')+'</div><p class="jintro">'+J.intro+'</p><p class="jcount" id="jcount" aria-live="polite">Flores: 0 de '+J.flores.length+'</p><div class="jgarden" id="jgarden"><div class="jdecor" aria-hidden="true"><span class="sun"></span><svg class="bfly b1" viewBox="0 0 24 20"><ellipse class="w" cx="7" cy="8" rx="6" ry="7" fill="#e79ab0"/><ellipse class="w" cx="17" cy="8" rx="6" ry="7" fill="#e79ab0"/><ellipse cx="12" cy="10" rx="1.2" ry="6" fill="#4a2433"/></svg><svg class="bfly b2" viewBox="0 0 24 20"><ellipse class="w" cx="7" cy="8" rx="6" ry="7" fill="#b58bc4"/><ellipse class="w" cx="17" cy="8" rx="6" ry="7" fill="#b58bc4"/><ellipse cx="12" cy="10" rx="1.2" ry="6" fill="#4a2433"/></svg><svg class="bee" viewBox="0 0 24 18"><ellipse cx="9" cy="5" rx="5" ry="3.2" fill="#fff" opacity=".85"/><ellipse cx="13" cy="10" rx="8" ry="5.5" fill="#f0c04a"/><rect x="11" y="5" width="2.4" height="10" fill="#4a2433"/><rect x="16" y="5.6" width="2.2" height="9" fill="#4a2433"/><circle cx="6" cy="10" r="2" fill="#4a2433"/></svg></div>'+pl+'</div><div class="jmsg" id="jmsg" aria-live="polite"><small>Toca una tierrita</small></div><div id="jfinal" class="rfinal" hidden><b>Mi jardín para ti</b><p>'+J.final+'</p></div><div id="jextra" class="jextra" hidden><div class="jrow" id="jrow" aria-hidden="true"></div><div class="polaroid"><img src="'+J.foto+'" alt="'+J.alt+'" loading="lazy"></div><div class="letter poem">'+J.poema.map(function(t){return '<p>'+t+'</p>'}).join('')+'</div><p class="autor">'+J.autor+'</p></div><div id="jburst" class="burst" aria-hidden="true"></div>'}
       if(c.escribe)h+='<button type="button" class="skipw" id="skipw">Mostrar todo</button>';
       if(c.lista){var L=c.lista;
-        h+='<p class="jintro">'+L.intro+'</p><p class="jcount" id="lcount" aria-live="polite">Descubiertas: 0 de '+L.items.length+'</p><div class="lpaper" id="lpaper">'+L.items.map(function(t,k){return '<button type="button" class="litem" data-i="'+k+'" aria-label="Promesa '+(k+1)+', toca para descubrir"><span class="n">'+(k+1)+'</span><span class="t">Toca para descubrir…</span><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 16.3 3 13.3 3 10.2 3 7.7 4.9 6 7.1 6c1.8 0 3.7 1 4.9 2.9C13.2 7 15.1 6 16.9 6 19.1 6 21 7.7 21 10.2c0 3.1-2 6.1-9 10.8z" fill="#cf5f7e"/></svg></button>'}).join('')+'</div><div id="lsign" class="lsign" hidden><p class="jintro">'+L.sello+'</p><div class="lsigs"><span>Tu niño chiquitito</span><span class="blank" id="lfran">Fran</span></div><button type="button" class="btn" id="lsignbtn">Firmar mi promesa</button><p class="rfinal" id="lfinal" hidden style="margin-top:14px"><b style="font-size:2.4rem">'+L.final+'</b></p></div><div id="lburst" class="burst" aria-hidden="true"></div>'}
+        h+='<p class="jintro">'+L.intro+'</p><p class="jcount" id="lcount" aria-live="polite">Descubiertas: 0 de '+L.items.length+'</p><div class="lpaper" id="lpaper">'+L.items.map(function(t,k){return '<button type="button" class="litem" data-i="'+k+'" aria-label="Promesa '+(k+1)+', toca para descubrir"><span class="n">'+(k+1)+'</span><span class="t">Toca para descubrir…</span><span class="ck" aria-hidden="true">'+L.iconos[k]+'</span></button>'}).join('')+'</div><div id="lsign" class="lsign" hidden><p class="jintro">'+L.sello+'</p><label class="lturno" for="lmine">'+L.turno+'</label><input class="lin" id="lmine" type="text" maxlength="70" autocomplete="off" placeholder="'+L.ph+'"><div class="lsigs"><span>Tu niño chiquitito</span><span class="blank" id="lfran">Fran</span></div><button type="button" class="btn" id="lsignbtn">Firmar mi promesa</button><p class="rfinal" id="lfinal" hidden style="margin-top:14px"><b style="font-size:2.4rem">'+L.final+'</b></p><div id="lfoto" hidden><div class="polaroid pop"><img src="'+L.foto+'" alt="'+L.alt+'" loading="lazy"></div><p class="jintro">'+L.pie+'</p></div></div><div id="lburst" class="burst" aria-hidden="true"></div>'}
       if(c.latido){var Lt=c.latido;
         h+='<p class="jintro">'+Lt.intro+'</p><div class="hwrap" id="hwrap"><svg class="hring" viewBox="0 0 100 100" aria-hidden="true"><circle class="tr" cx="50" cy="50" r="46"/><circle class="pg" id="hpg" cx="50" cy="50" r="46"/></svg><button type="button" class="hbtn idle" id="hbtn" aria-label="Mantén presionado el corazón para escuchar cómo late"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0698a"/><stop offset="1" stop-color="#b53a62"/></linearGradient></defs><path d="M12 21C5 16.3 3 13.3 3 10.2 3 7.7 4.9 6 7.1 6c1.8 0 3.7 1 4.9 2.9C13.2 7 15.1 6 16.9 6 19.1 6 21 7.7 21 10.2c0 3.1-2 6.1-9 10.8z" fill="url(#hg)"/><path d="M7.4 8.2c-1.2.2-2 1.1-2.1 2.3" stroke="rgba(255,255,255,.6)" stroke-width=".9" fill="none" stroke-linecap="round"/></svg></button></div><p class="hhint" id="hhint" aria-live="polite">Mantén tu dedo sobre el corazón</p><p class="hcount" id="hcount">Latidos contigo: 0</p><p class="hl hcur" id="hcur" aria-live="polite"></p><div class="hlines" id="hlines"></div><div id="hfinal" class="rfinal" hidden><b>'+Lt.final+'</b></div><div id="hburst" class="burst" aria-hidden="true"></div>'}
       if(c.audio)h+='<audio class="aud" controls preload="metadata" aria-label="Nota de voz"><source src="'+c.audio+'" type="audio/mpeg"></audio>';
