@@ -256,6 +256,41 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
 .spanel[hidden]{display:none}
 .spanel.fadein{animation:fadeup .6s ease both}
 .sp{font-family:var(--f-serif);font-size:1.3rem;line-height:1.4;color:var(--ink);margin:0 0 12px}
+.cine{position:relative;width:100%;aspect-ratio:9/14;max-height:74vh;margin:14px auto;background:#000;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);border:3px solid #2b1d2e}
+.cine[hidden]{display:none}
+.curt{position:absolute;top:0;bottom:0;width:50%;z-index:6;background:repeating-linear-gradient(90deg,#7d1f3b 0 14px,#9b2a4b 14px 28px);transition:transform 1.4s cubic-bezier(.6,0,.3,1)}
+.curt.l{left:0}.curt.r{right:0}
+.cine.open .curt.l{transform:translateX(-101%)}.cine.open .curt.r{transform:translateX(101%)}
+.cscr{position:absolute;inset:0;overflow:hidden;background:#000}
+.cs{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;display:grid;place-items:center}
+.cs.on{opacity:1}
+.cs img,.cs video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kb{animation:kb 4.4s ease-out forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.14)}}
+.cgrad{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0,rgba(0,0,0,0) 45%),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.5))}
+.ccap{position:absolute;left:14px;right:14px;bottom:22px;margin:0;text-align:center;font-family:var(--f-serif);font-style:italic;font-size:1.35rem;line-height:1.3;color:#f6e7c1;text-shadow:0 2px 8px #000;animation:fadeup 1s ease .4s both}
+.ctxt{padding:0 22px;text-align:center}
+.ctxt p{font-family:var(--f-serif);font-size:1.7rem;line-height:1.3;color:#f6e7c1;letter-spacing:.04em;margin:0 0 10px;opacity:0;animation:fadeup 1s ease forwards}
+.ctitle{text-align:center;padding:0 10px}
+.cbig{font-family:var(--f-script);font-size:4.6rem;line-height:1;background:linear-gradient(180deg,#fff3c4,#e9c46a 55%,#b88a2e);-webkit-background-clip:text;background-clip:text;color:transparent;animation:popin 1.4s ease both}
+.csub{letter-spacing:.5em;color:#f6e7c1;font-size:.95rem;margin:12px 0 18px;padding-left:.5em;animation:fadeup 1s ease 1.2s both}
+.csoon{font-family:var(--f-serif);font-style:italic;color:#d9a94a;font-size:1.15rem;animation:fadeup 1s ease 2.2s both}
+.crev{text-align:center;padding:0 20px}
+.cstars{color:#e9c46a;font-size:1.6rem;letter-spacing:.2em;animation:popin .9s ease both}
+.crq{font-family:var(--f-serif);font-size:1.6rem;line-height:1.3;color:#f6e7c1;margin:12px 0 8px;animation:fadeup .9s ease .3s both}
+.cra{color:#d9a94a;font-size:1rem;margin:0;animation:fadeup .9s ease .7s both}
+.cred{position:absolute;left:0;right:0;top:0;text-align:center;padding:0 18px;color:#f6e7c1}
+.cg{margin-bottom:34px}
+.cg small{display:block;letter-spacing:.2em;color:#d9a94a;font-size:.72rem;margin-bottom:8px;font-weight:700}
+.cg p{font-family:var(--f-serif);font-size:1.45rem;line-height:1.25;margin:0 0 4px}
+.ctit{font-family:var(--f-script);font-size:4rem;color:#e9c46a}
+.cskip{position:absolute;top:10px;right:10px;z-index:8;background:rgba(0,0,0,.55);color:#f6e7c1;border:1px solid rgba(246,231,193,.5);border-radius:999px;padding:8px 16px;min-height:40px;font-family:var(--f-ui);font-size:.85rem;cursor:pointer}
+.cskip[hidden]{display:none}
+.hrts{display:flex;justify-content:center;gap:6px;margin:6px 0 12px}
+.hrt{background:none;border:0;font-size:2.6rem;line-height:1;color:var(--rose);cursor:pointer;min-width:52px;min-height:52px;padding:0}
+.hrt.on{animation:popin .5s ease}
+#penter{display:block;margin:0 auto 10px}
+#penter[hidden]{display:none}
 .prz{text-align:center;background:linear-gradient(160deg,#fbeab0,#e9c46a);border:3px solid #d9a94a;border-radius:18px;padding:16px 12px 8px;margin:4px 0 14px;color:#4a2433}
 .przt{font-size:3rem;line-height:1}
 .przs{display:block;letter-spacing:.18em;font-weight:700;font-size:.75rem;margin:6px 0 4px;color:#7a5a1d}
@@ -632,18 +667,39 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
       texto:[]
     },
     20:{
-      titulo:"Los premios Fran de Oro",
-      premios:{
-        intro:"Esta noche se entregan los premios más importantes del año, y todos tienen el mismo nombre en el sobre. Ábrelos y descubre qué ganaste.",
-        lista:[
-          {e:"🐶",t:"Mejor mamá de perrita del mundo",m:"Por cuidar a tu hija con tanto amor, y por dejarme quererla a mí también."},
-          {e:"😤",t:"Mejor enojoncita del año",m:"Porque hasta enojada eres lo más tierno que existe."},
-          {e:"🍜",t:"Campeona de pedir comida sin saber qué",m:"Por atreverte a probarlo todo, y por compartirme siempre un bocado."},
-          {e:"🚗",t:"Mejor copiloto del mundo",m:"Por acompañarme en cada viaje, aunque no sepamos bien para dónde vamos.",foto:"fotos/dia20b.jpg",alt:"Nosotros en el auto"},
-          {e:"🌅",t:"Mejor pose frente al mar",m:"Porque hasta el atardecer se pone celoso de ti.",foto:"fotos/dia20c.jpg",alt:"Tú de pie en la playa al atardecer"},
-          {e:"😜",t:"Cara más traviesa",m:"Por esa lengüita que me hace reír aunque haya sido un mal día.",video:"fotos/dia20a.mp4",poster:"fotos/dia20a.jpg",alt:"Fran sacando la lengua en el auto"}
+      titulo:"Nosotros: la película",
+      peli:{
+        intro:"Hoy hay función en el cine más pequeño del mundo, con una sola entrada y un solo estreno. Toma tu asiento.",
+        ticket:{pre:"Cine Nosotros",titulo:"Función única",detalle:"Sala 1 · Asientos A1 y A2, juntitos · Precio: un beso"},
+        esc:[
+          {k:"txt",t:["Una producción de…","El destino"]},
+          {k:"foto",f:"fotos/dia20e.jpg",t:"Una noche cualquiera, entre luces azules…"},
+          {k:"txt",t:["…dos personas se cruzaron en Fen."]},
+          {k:"foto",f:"fotos/dia20c.jpg",t:"Ella, una niña pequeña con el corazón enorme."},
+          {k:"foto",f:"fotos/dia20f.jpg",t:"Él, un niño chiquitito que no sabía lo que le esperaba."},
+          {k:"video",v:"fotos/dia20d.mp4",t:"Juntos encontraron una cabañita frente al mar."},
+          {k:"foto",f:"fotos/dia20b.jpg",t:"Hubo viajes sin rumbo…"},
+          {k:"video",v:"fotos/dia20a.mp4",t:"…risas, travesuras y enojos tiernos."},
+          {k:"txt",t:["Esta Navidad…","la historia más bonita del año."]},
+          {k:"titulo"},
+          {k:"rev",q:"Me hizo llorar de felicidad.",a:"Fran, probablemente"},
+          {k:"rev",q:"Quiero verla todos los días.",a:"Su niño chiquitito"},
+          {k:"rev",q:"Guau. Guau. (Cinco huesitos.)",a:"Su hija perrita"}
         ],
-        gran:{e:"🏆",t:"Fran de Oro: mi persona favorita",m:"Por todo lo anterior, y por todo lo que no cabe en un premio.",disc:"Es tu turno de agradecer: ¿qué quieres decir en tu discurso?",ph:"Quiero agradecer a…",final:"Premio entregado con todo mi amor. Eres mi ganadora de cada día."}
+        cred:[
+          ["Protagonizada por","Fran, la niña pequeña","Gonza, su niño chiquitito"],
+          ["Con la participación especial de","Su hija perrita, la más consentida"],
+          ["Dirigida por","El destino"],
+          ["Guion","Todo lo que nos dijimos, y lo que nos callamos"],
+          ["Música","Gone, Gone, Gone","Es por ti"],
+          ["Locaciones","Fen · La playa · La cabaña · El auto"],
+          ["Escenas peligrosas","La montaña rusa"],
+          ["Sin efectos especiales","Todo fue real"],
+          ["Ningún corazón salió herido","Solo se aceleró"],
+          ["Con todo mi amor, para ti"]
+        ],
+        rate:"¿Cuántos corazones le das a la película?",
+        final:"Funciones ilimitadas, todos los días, para siempre. Te amo, mi niña pequeña."
       },
       texto:[]
     }
@@ -935,6 +991,50 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
       document.getElementById('lfinal').hidden=false; burstInto('lburst');
     });
   }
+  function initPeli(M){
+    var cine=document.getElementById('cine'), scr=document.getElementById('cscr'), enter=document.getElementById('penter'), skip=document.getElementById('cskip'), end=document.getElementById('pend'), run=0, tm=null, anim=null;
+    function alive(r){return r===run&&document.body.contains(scr)}
+    function fin(){
+      run++; clearTimeout(tm); if(anim){try{anim.cancel()}catch(e){}anim=null}
+      scr.innerHTML='<div class="cs fin on"><div class="ctit">Fin</div></div>'; skip.hidden=true; end.hidden=false;
+      try{end.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}
+    }
+    function credits(r){
+      var h='<div class="cred" id="cred">'+M.cred.map(function(c){return '<div class="cg"><small>'+c[0].toUpperCase()+'</small>'+c.slice(1).map(function(x){return '<p>'+x+'</p>'}).join('')+'</div>'}).join('')+'</div>';
+      scr.innerHTML=h; var el=document.getElementById('cred'), H=scr.clientHeight, hh=el.scrollHeight;
+      if(el.animate){anim=el.animate([{transform:'translateY('+H+'px)'},{transform:'translateY(-'+hh+'px)'}],{duration:17000,easing:'linear',fill:'forwards'}); anim.onfinish=function(){if(alive(r))fin()}}
+      else{tm=setTimeout(function(){if(alive(r))fin()},9000)}
+    }
+    function scene(i,r){
+      if(!alive(r))return;
+      if(i>=M.esc.length){credits(r);return}
+      var e=M.esc[i], d=document.createElement('div'), ms=3200;
+      d.className='cs';
+      if(e.k==='txt'){d.innerHTML='<div class="ctxt">'+e.t.map(function(t,k){return '<p style="animation-delay:'+(k*1.1)+'s">'+t+'</p>'}).join('')+'</div>'; ms=1500+e.t.length*1300}
+      else if(e.k==='foto'){d.innerHTML='<img class="kb" src="'+e.f+'" alt=""><div class="cgrad"></div><p class="ccap">'+e.t+'</p>'; ms=3800}
+      else if(e.k==='video'){d.innerHTML='<video muted playsinline loop autoplay preload="auto" src="'+e.v+'"></video><div class="cgrad"></div><p class="ccap">'+e.t+'</p>'; ms=4800}
+      else if(e.k==='titulo'){d.innerHTML='<div class="ctitle"><div class="cbig">Nosotros</div><div class="csub">LA PELÍCULA</div><div class="csoon">Próximamente: toda la vida</div></div>'; ms=4600}
+      else{d.innerHTML='<div class="crev"><div class="cstars">★★★★★</div><p class="crq">“'+e.q+'”</p><p class="cra">— '+e.a+'</p></div>'; ms=3000}
+      var old=scr.querySelector('.cs.on');
+      scr.appendChild(d); void d.offsetWidth; d.classList.add('on');
+      var v=d.querySelector('video'); if(v){try{v.muted=true;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}catch(er){}}
+      if(old){old.classList.remove('on'); setTimeout(function(){if(old.parentNode)old.parentNode.removeChild(old)},900)}
+      tm=setTimeout(function(){scene(i+1,r)},ms);
+    }
+    function start(){
+      run++; var r=run; clearTimeout(tm); end.hidden=true; skip.hidden=false; scr.innerHTML=''; cine.hidden=false; cine.classList.remove('open'); void cine.offsetWidth; cine.classList.add('open');
+      try{cine.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}
+      enter.hidden=true; tm=setTimeout(function(){scene(0,r)},1700);
+    }
+    enter.addEventListener('click',start);
+    skip.addEventListener('click',function(){fin()});
+    document.getElementById('preplay').addEventListener('click',function(){document.getElementById('pfin').hidden=true;start()});
+    document.getElementById('hrts').addEventListener('click',function(e){
+      var b=e.target.closest('.hrt'); if(!b)return; var n=+b.getAttribute('data-n');
+      Array.prototype.forEach.call(this.children,function(x,k){x.textContent=k<n?'♥':'♡';x.classList.toggle('on',k<n)});
+      document.getElementById('pfin').hidden=false; burstInto('pburst');
+    });
+  }
   function applause(){
     try{
       if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
@@ -1156,6 +1256,8 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
       if(c.escribe)h+='<button type="button" class="skipw" id="skipw">Mostrar todo</button>';
       if(c.lista){var L=c.lista;
         h+='<p class="jintro">'+L.intro+'</p><p class="jcount" id="lcount" aria-live="polite">Descubiertas: 0 de '+L.items.length+'</p><div class="lpaper" id="lpaper">'+L.items.map(function(t,k){return '<button type="button" class="litem" data-i="'+k+'" aria-label="Promesa '+(k+1)+', toca para descubrir"><span class="n">'+(k+1)+'</span><span class="t">Toca para descubrir…</span><span class="ck" aria-hidden="true">'+L.iconos[k]+'</span></button>'}).join('')+'</div><div id="lsign" class="lsign" hidden><p class="jintro">'+L.sello+'</p><label class="lturno" for="lmine">'+L.turno+'</label><input class="lin" id="lmine" type="text" maxlength="70" autocomplete="off" placeholder="'+L.ph+'"><div class="lsigs"><span>Tu niño chiquitito</span><span class="blank" id="lfran">Fran</span></div><button type="button" class="btn" id="lsignbtn">Firmar mi promesa</button><p class="rfinal" id="lfinal" hidden style="margin-top:14px"><b style="font-size:2.4rem">'+L.final+'</b></p><div id="lfoto" hidden><div class="polaroid pop"><img src="'+L.foto+'" alt="'+L.alt+'" loading="lazy"></div><p class="jintro">'+L.pie+'</p></div></div><div id="lburst" class="burst" aria-hidden="true"></div>'}
+      if(c.peli){var M=c.peli;
+        h+='<p class="jintro">'+M.intro+'</p><div class="ticket"><div class="main"><small>'+M.ticket.pre.toUpperCase()+'</small><strong>'+M.ticket.titulo+'</strong><em>'+M.ticket.detalle+'</em></div><div class="stub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 16.3 3 13.3 3 10.2 3 7.7 4.9 6 7.1 6c1.8 0 3.7 1 4.9 2.9C13.2 7 15.1 6 16.9 6 19.1 6 21 7.7 21 10.2c0 3.1-2 6.1-9 10.8z" fill="#cf5f7e"/></svg></div></div><button type="button" class="btn" id="penter">🎬 Entrar a la sala</button><div class="cine" id="cine" hidden><div class="curt l"></div><div class="curt r"></div><div class="cscr" id="cscr"></div><button type="button" class="cskip" id="cskip">Saltar</button></div><div id="pend" hidden><p class="jintro">'+M.rate+'</p><div class="hrts" id="hrts" role="group" aria-label="Calificación">'+[1,2,3,4,5].map(function(n){return '<button type="button" class="hrt" data-n="'+n+'" aria-label="'+n+' corazones">♡</button>'}).join('')+'</div><div id="pfin" hidden><p class="rfinal"><b>'+M.final+'</b></p></div><button type="button" class="btn" id="preplay" style="margin-top:14px;background:var(--blush);color:var(--wine)">Ver otra vez</button></div><div id="pburst" class="burst" aria-hidden="true"></div>'}
       if(c.premios){var P=c.premios;
         h+='<p class="jintro">'+P.intro+'</p><p class="jcount" id="pcount" aria-live="polite">Premios entregados: 0 de '+P.lista.length+'</p><div class="sgrid" id="pgrid">'+P.lista.map(function(o,k){return '<button type="button" class="sob pr" data-k="'+k+'"><span class="sobe">✉️</span><span class="sobt">Premio '+(k+1)+'</span><span class="seal" aria-hidden="true">★</span></button>'}).join('')+'<button type="button" class="sob gold pr" id="pbonus" data-k="g" hidden><span class="sobe">🏆</span><span class="sobt">El gran premio</span><span class="seal" aria-hidden="true">★</span></button></div><div class="spanel" id="ppanel" hidden></div><div id="pburst" class="burst" aria-hidden="true"></div>'}
       if(c.sobres){var S=c.sobres;
@@ -1187,6 +1289,7 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
     if(c&&c.frase)initFrase(c.frase);
     if(c&&c.sobres)initSobres(c.sobres);
     if(c&&c.premios)initPremios(c.premios);
+    if(c&&c.peli)initPeli(c.peli);
     if(c&&c.latido)initLatido(c.latido);
     if(c&&c.escribe)initEscribe(c);
     if(c){markSeen(d);render()}
