@@ -316,6 +316,32 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
 .fres{text-align:center;margin-top:14px}
 .frx{font-family:var(--f-serif);font-style:italic;font-size:1.3rem;line-height:1.3;color:var(--ink);margin:0 0 12px;animation:fadeup .7s ease both}
 .fpie{font-family:var(--f-serif);font-size:1.15rem;color:var(--muted);margin:0 0 14px}
+.cielo{position:relative;width:100%;aspect-ratio:9/14;max-height:72vh;margin:10px auto 8px;border-radius:18px;overflow:hidden;background:linear-gradient(to bottom,#0f0a2b 0,#2b1b5a 36%,#7b3a7a 66%,#e9805a 92%,#f3b36a 100%);box-shadow:var(--shadow);transition:filter 4s ease}
+.cielo.dawn{filter:brightness(1.18) saturate(1.1)}
+.cstars{position:absolute;inset:0 0 40% 0}
+.cstars i{position:absolute;border-radius:50%;background:#fff;opacity:.3;animation:tw 3.6s ease-in-out infinite}
+@keyframes tw{50%{opacity:1}}
+.cmoon{position:absolute;right:11%;top:7%;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe8,#f4e3b0);box-shadow:0 0 30px 8px rgba(255,240,190,.35)}
+.chills{position:absolute;left:0;right:0;bottom:0;width:100%;height:34%;pointer-events:none}
+.clans{position:absolute;inset:0}
+.lan{position:absolute;width:56px;height:78px;margin:-39px 0 0 -28px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 0 12px rgba(255,170,70,.85));animation:lbob 5s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.lan::before{content:"";position:absolute;inset:-14px}
+.lan svg{display:block;width:100%;height:100%;overflow:visible}
+.lan .fl{animation:flick .9s ease-in-out infinite alternate;transform-origin:center bottom;transform-box:fill-box}
+@keyframes flick{from{transform:scaleY(.8);opacity:.8}to{transform:scaleY(1.15);opacity:1}}
+@keyframes lbob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-9px) rotate(1.5deg)}}
+.lan.pink{filter:drop-shadow(0 0 12px rgba(255,120,170,.85))}
+.lan.read{filter:drop-shadow(0 0 20px rgba(255,235,170,1)) brightness(1.12)}
+.lan.read::after{content:"♥";position:absolute;left:50%;top:-4px;transform:translateX(-50%);font-size:.8rem;color:#fff;text-shadow:0 0 6px #ff8fb0}
+.lan.big{width:86px;height:120px;margin:-60px 0 0 -43px;filter:drop-shadow(0 0 26px rgba(255,200,90,1))}
+.lan.launch{animation:none}
+.cmute{position:absolute;top:8px;left:8px;z-index:5;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(20,10,40,.5);color:#fff;font-size:1.1rem;cursor:pointer;opacity:.7}
+.cmute.on{opacity:1;background:rgba(224,105,138,.55)}
+.cwish{position:absolute;left:10px;right:10px;bottom:12px;z-index:6;background:rgba(20,10,40,.84);color:#fbeed0;border:1px solid rgba(255,225,160,.4);border-radius:16px;padding:14px 16px;text-align:center;cursor:pointer;animation:fadeup .5s ease both}
+.cwish[hidden]{display:none}
+.cwish p{font-family:var(--f-serif);font-size:1.3rem;line-height:1.35;margin:0 0 6px}
+.cwish small{opacity:.6;font-size:.75rem;letter-spacing:.08em}
+#crel.pop{animation:popin .9s ease both}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:8px 0 14px}
 .fgrid .polaroid{margin:0;padding:6px 6px 14px}
 .lsign{text-align:center;margin-top:18px}
@@ -708,6 +734,26 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
         final:"Esto fue solo el primer tráiler. En Navidad viene el segundo, y el 31 de diciembre, el estreno. Te amo, mi niña pequeña."
       },
       texto:[]
+    },
+    21:{
+      titulo:"Linternas en el cielo",
+      cielo:{
+        intro:"Esta noche el cielo es solo nuestro. Toca mis linternas para leer mis deseos para ti, y escribe los tuyos para encender las tuyas.",
+        deseos:[
+          "Deseo que nunca se te acaben las ganas de reír, porque tu risa es mi sonido favorito.",
+          "Deseo que el 2027 nos encuentre más juntitos, con menos kilómetros y más abrazos.",
+          "Deseo que todos tus enojos sean cortitos y todos tus abrazos, larguísimos.",
+          "Deseo que nunca dudes de lo mucho que te quiero, ni en tus días más difíciles.",
+          "Deseo que cuando te sientas pequeñita recuerdes que siempre tienes dónde llegar: mis brazos.",
+          "Deseo que cada sueño tuyo se haga realidad, y estar a tu lado para verlo."
+        ],
+        lbl:"Escribe tu propio deseo y enciende una linterna",
+        ph:"Deseo que…",
+        go:"Encender mi linterna",
+        rel:"Soltar todas las linternas",
+        cierre:"Y mi deseo más grande ya se cumplió: encontrarte, mi niña pequeña. Que todos los tuyos también se cumplan, y que yo esté ahí para verlos. Te amo."
+      },
+      texto:[]
     }
   };
 
@@ -997,11 +1043,69 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
       document.getElementById('lfinal').hidden=false; burstInto('lburst');
     });
   }
+  function initCielo(C){
+    var sky=document.getElementById('cielo'), lans=document.getElementById('clans'), card=document.getElementById('cwish'), cwt=document.getElementById('cwt'), cnt=document.getElementById('ccount'),
+        inp=document.getElementById('cin'), go=document.getElementById('cgo'), rel=document.getElementById('crel'), mus=document.getElementById('cmus'), mute=document.getElementById('cmute'),
+        read=0, N=C.deseos.length, mine=0, released=false, musOn=false, vt=null;
+    var st=document.getElementById('cstars'); for(var i=0;i<34;i++){var d=document.createElement('i');d.style.left=(Math.random()*100)+'%';d.style.top=(Math.random()*52)+'%';d.style.animationDelay=(Math.random()*4)+'s';d.style.width=d.style.height=(1+Math.random()*2)+'px';st.appendChild(d)}
+    var svg=function(g){return '<svg viewBox="0 0 60 84" aria-hidden="true"><path d="M13 12Q30 3 47 12L53 64Q30 76 7 64Z" fill="url(#'+g+')"/><path d="M30 5V70M21 8L17 68M39 8L43 68" stroke="rgba(255,255,255,.28)" stroke-width="1" fill="none"/><rect x="12" y="8" width="36" height="6" rx="3" fill="rgba(90,40,10,.55)"/><rect x="10" y="64" width="40" height="6" rx="3" fill="rgba(90,40,10,.6)"/><ellipse class="fl" cx="30" cy="62" rx="4" ry="7" fill="#fff6c9"/></svg>'};
+    function fade(v){clearInterval(vt);var s0=mus.volume,k=0;vt=setInterval(function(){k++;mus.volume=Math.max(0,Math.min(1,s0+(v-s0)*k/30));if(k>=30)clearInterval(vt)},50)}
+    function music(on){
+      musOn=on; mute.setAttribute('aria-pressed',on?'true':'false'); mute.classList.toggle('on',on);
+      if(on){try{mus.volume=0;var pr=mus.play();if(pr&&pr.catch)pr.catch(function(){});fade(.6)}catch(e){}}
+      else{fade(0);setTimeout(function(){if(!musOn)try{mus.pause()}catch(e){}},1600)}
+    }
+    var started=false; function kick(){if(!started){started=true;music(true)}}
+    mute.addEventListener('click',function(e){e.stopPropagation();started=true;music(!musOn)});
+    var wd=setInterval(function(){if(!document.body.contains(sky)||!dlg.open){clearInterval(wd);try{mus.pause()}catch(e){}}},800);
+    function show(t){cwt.textContent=t;card.hidden=false}
+    card.addEventListener('click',function(){card.hidden=true});
+    var pos=[[16,22],[70,30],[40,42],[82,52],[24,58],[58,68]];
+    C.deseos.forEach(function(t,k){
+      var b=document.createElement('button'); b.type='button'; b.className='lan gold'; b.style.left=pos[k][0]+'%'; b.style.top=pos[k][1]+'%'; b.style.animationDelay=(k*.7)+'s'; b.setAttribute('aria-label','Linterna '+(k+1)+', toca para leer mi deseo'); b.innerHTML=svg('lgG');
+      b.addEventListener('click',function(){
+        kick(); show(t);
+        if(!b.classList.contains('read')){b.classList.add('read');read++;cnt.textContent='Deseos míos leídos: '+read+' de '+N;
+          if(read===N&&!released){rel.hidden=false;rel.classList.add('pop');burstInto('cburst')}}
+      });
+      lans.appendChild(b);
+    });
+    function launch(t){
+      mine++; var b=document.createElement('button'); b.type='button'; b.className='lan pink launch'; b.setAttribute('aria-label','Tu deseo: '+t);
+      var x=18+Math.random()*64, ty=8+Math.random()*30; b.style.left=x+'%'; b.style.top='94%'; b.innerHTML=svg('lgP');
+      b.addEventListener('click',function(){kick();show(t)});
+      lans.appendChild(b); void b.offsetWidth;
+      b.style.transition='top 9s cubic-bezier(.15,.6,.3,1)'; b.style.top=ty+'%';
+      setTimeout(function(){b.classList.remove('launch');b.style.transition='';b.style.animationDelay=(Math.random()*2)+'s'},9100);
+      show('🏮 '+t); setTimeout(function(){if(cwt.textContent==='🏮 '+t)card.hidden=true},3200);
+    }
+    function send(){
+      var v=inp.value.trim(); if(!v){inp.focus();return} if(mine>=6){return}
+      kick(); launch(v); inp.value='';
+      if(mine>=6){go.disabled=true;go.textContent='Ya encendiste seis linternas'}
+    }
+    go.addEventListener('click',send); inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();send()}});
+    rel.addEventListener('click',function(){
+      if(released)return; released=true; rel.hidden=true; card.hidden=true; sky.classList.add('dawn'); burstInto('cburst');
+      Array.prototype.forEach.call(lans.querySelectorAll('.lan'),function(b,k){
+        var cs=getComputedStyle(b); b.style.transition='top 0s'; b.style.top=cs.top; void b.offsetWidth;
+        b.style.transition='top '+(7+Math.random()*3)+'s cubic-bezier(.3,.1,.6,1) '+(k*.18)+'s, opacity 3s ease '+(5+k*.18)+'s'; b.style.top='-30%'; b.style.opacity='0'; b.disabled=true;
+      });
+      setTimeout(function(){
+        if(!document.body.contains(sky))return;
+        var g=document.createElement('button'); g.type='button'; g.className='lan gold big'; g.style.left='50%'; g.style.top='96%'; g.innerHTML=svg('lgG'); g.setAttribute('aria-label','Mi deseo para ti');
+        lans.appendChild(g); void g.offsetWidth; g.style.transition='top 8s cubic-bezier(.15,.6,.3,1)'; g.style.top='34%';
+        setTimeout(function(){document.getElementById('cend').hidden=false;burstInto('cburst');try{document.getElementById('cend').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}},7500);
+        g.addEventListener('click',function(){show(C.cierre)});
+      },9500);
+    });
+  }
   function initPeli(M){
     var mus=document.getElementById('pmus'), vids={}, vt=null, cine=document.getElementById('cine'), scr=document.getElementById('cscr'), enter=document.getElementById('penter'), skip=document.getElementById('cskip'), end=document.getElementById('pend'), run=0, tm=null, anim=null;
     function vol(v,ms){clearInterval(vt);var st=mus.volume,k=0,n=Math.max(1,ms/50);vt=setInterval(function(){k++;mus.volume=Math.max(0,Math.min(1,st+(v-st)*k/n));if(k>=n)clearInterval(vt)},50)}
     function duck(on){vol(on?0.12:0.8,700)}
     function stopMusic(){vol(0,1200);setTimeout(function(){try{mus.pause()}catch(e){}},1300)}
+    var wd=setInterval(function(){if(!document.body.contains(scr)||!dlg.open){clearInterval(wd);run++;clearTimeout(tm);try{mus.pause()}catch(e){}Object.keys(vids).forEach(function(k){try{vids[k].pause()}catch(e){}})}},800);
     function alive(r){return r===run&&document.body.contains(scr)}
     function fin(){
       run++; clearTimeout(tm); if(anim){try{anim.cancel()}catch(e){}anim=null}
@@ -1270,6 +1374,8 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
       if(c.escribe)h+='<button type="button" class="skipw" id="skipw">Mostrar todo</button>';
       if(c.lista){var L=c.lista;
         h+='<p class="jintro">'+L.intro+'</p><p class="jcount" id="lcount" aria-live="polite">Descubiertas: 0 de '+L.items.length+'</p><div class="lpaper" id="lpaper">'+L.items.map(function(t,k){return '<button type="button" class="litem" data-i="'+k+'" aria-label="Promesa '+(k+1)+', toca para descubrir"><span class="n">'+(k+1)+'</span><span class="t">Toca para descubrir…</span><span class="ck" aria-hidden="true">'+L.iconos[k]+'</span></button>'}).join('')+'</div><div id="lsign" class="lsign" hidden><p class="jintro">'+L.sello+'</p><label class="lturno" for="lmine">'+L.turno+'</label><input class="lin" id="lmine" type="text" maxlength="70" autocomplete="off" placeholder="'+L.ph+'"><div class="lsigs"><span>Tu niño chiquitito</span><span class="blank" id="lfran">Fran</span></div><button type="button" class="btn" id="lsignbtn">Firmar mi promesa</button><p class="rfinal" id="lfinal" hidden style="margin-top:14px"><b style="font-size:2.4rem">'+L.final+'</b></p><div id="lfoto" hidden><div class="polaroid pop"><img src="'+L.foto+'" alt="'+L.alt+'" loading="lazy"></div><p class="jintro">'+L.pie+'</p></div></div><div id="lburst" class="burst" aria-hidden="true"></div>'}
+      if(c.cielo){var C=c.cielo;
+        h+='<p class="jintro">'+C.intro+'</p><div class="cielo" id="cielo"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".55" stop-color="#ffb84d"/><stop offset="1" stop-color="#f2762e"/></linearGradient><linearGradient id="lgP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9e4"/><stop offset=".55" stop-color="#ff8fb0"/><stop offset="1" stop-color="#e0527f"/></linearGradient></defs></svg><div class="cstars" id="cstars" aria-hidden="true"></div><div class="cmoon" aria-hidden="true"></div><div class="clans" id="clans"></div><svg class="chills" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22Q15 12 32 20T64 16Q82 10 100 20V40Z" fill="#1d1233"/><path d="M0 40V30Q20 22 40 29T78 26Q92 24 100 28V40Z" fill="#120a24"/></svg><button type="button" class="cmute" id="cmute" aria-label="Música" aria-pressed="false">♪</button><div class="cwish" id="cwish" hidden role="status"><p id="cwt"></p><small>Toca para cerrar</small></div></div><p class="jcount" id="ccount" aria-live="polite">Deseos míos leídos: 0 de '+C.deseos.length+'</p><label class="lturno" for="cin">'+C.lbl+'</label><input class="lin" id="cin" type="text" maxlength="70" autocomplete="off" placeholder="'+C.ph+'"><button type="button" class="btn" id="cgo" style="margin-top:12px">🏮 '+C.go+'</button><div style="text-align:center;margin-top:14px"><button type="button" class="btn" id="crel" hidden>✨ '+C.rel+'</button></div><div id="cend" hidden><p class="rfinal"><b>'+C.cierre+'</b></p></div><div id="cburst" class="burst" aria-hidden="true"></div><audio id="cmus" src="fotos/dia21.mp3" loop preload="auto"></audio>'}
       if(c.peli){var M=c.peli;
         h+='<p class="jintro">'+M.intro+'</p><div class="ticket"><div class="main"><small>'+M.ticket.pre.toUpperCase()+'</small><strong>'+M.ticket.titulo+'</strong><em>'+M.ticket.detalle+'</em></div><div class="stub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 16.3 3 13.3 3 10.2 3 7.7 4.9 6 7.1 6c1.8 0 3.7 1 4.9 2.9C13.2 7 15.1 6 16.9 6 19.1 6 21 7.7 21 10.2c0 3.1-2 6.1-9 10.8z" fill="#cf5f7e"/></svg></div></div><button type="button" class="btn" id="penter">🎬 Entrar a la sala</button><audio id="pmus" src="fotos/dia20.mp3" preload="auto"></audio><div class="cine" id="cine" hidden><div class="curt l"></div><div class="curt r"></div><div class="cscr" id="cscr"></div><button type="button" class="cskip" id="cskip">Saltar</button></div><div id="pend" hidden><p class="jintro">'+M.rate+'</p><div class="hrts" id="hrts" role="group" aria-label="Calificación">'+[1,2,3,4,5].map(function(n){return '<button type="button" class="hrt" data-n="'+n+'" aria-label="'+n+' corazones">♡</button>'}).join('')+'</div><div id="pfin" hidden><p class="rfinal"><b>'+M.final+'</b></p></div><button type="button" class="btn" id="preplay" style="margin-top:14px;background:var(--blush);color:var(--wine)">Ver otra vez</button></div><div id="pburst" class="burst" aria-hidden="true"></div>'}
       if(c.premios){var P=c.premios;
@@ -1304,6 +1410,7 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
     if(c&&c.sobres)initSobres(c.sobres);
     if(c&&c.premios)initPremios(c.premios);
     if(c&&c.peli)initPeli(c.peli);
+    if(c&&c.cielo)initCielo(c.cielo);
     if(c&&c.latido)initLatido(c.latido);
     if(c&&c.escribe)initEscribe(c);
     if(c){markSeen(d);render()}
