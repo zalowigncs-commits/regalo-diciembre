@@ -262,6 +262,33 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
 .hl.old{opacity:.55;transition:opacity .6s}
 @keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
+.jgarden{position:relative;overflow:hidden;background:linear-gradient(180deg,#d6ebf6 0%,#fdf1f2 52%,rgba(111,149,128,.38) 100%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .jgarden{background:linear-gradient(180deg,#2b2347 0%,#1e1420 58%,rgba(111,149,128,.3) 100%)}:root:not([data-theme="light"]) .sun{background:radial-gradient(circle,#f6e4ea 0 45%,rgba(246,228,234,.25) 70%,transparent 72%)}}
+:root[data-theme="dark"] .jgarden{background:linear-gradient(180deg,#2b2347 0%,#1e1420 58%,rgba(111,149,128,.3) 100%)}
+:root[data-theme="dark"] .sun{background:radial-gradient(circle,#f6e4ea 0 45%,rgba(246,228,234,.25) 70%,transparent 72%)}
+.jdecor{position:absolute;inset:0;pointer-events:none;z-index:0}
+.sun{position:absolute;right:6%;top:3%;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,#f7d27a 0 45%,rgba(247,210,122,.35) 70%,transparent 72%);animation:sunpulse 6s ease-in-out infinite}
+@keyframes sunpulse{50%{transform:scale(1.08)}}
+.bfly,.bee{position:absolute;z-index:1}
+.bfly{width:26px}
+.bfly .w{transform-box:fill-box;transform-origin:50% 50%;animation:flap .32s ease-in-out infinite alternate}
+@keyframes flap{from{transform:scaleX(.35)}to{transform:scaleX(1)}}
+.b1{animation:fly1 17s linear infinite}
+.b2{animation:fly2 23s linear infinite;animation-delay:-8s}
+@keyframes fly1{0%{left:-10%;top:34%}25%{left:24%;top:10%}50%{left:52%;top:30%}75%{left:80%;top:12%}100%{left:112%;top:26%}}
+@keyframes fly2{0%{left:112%;top:18%}30%{left:70%;top:38%}60%{left:36%;top:20%}100%{left:-10%;top:40%}}
+.bee{width:22px;animation:fly3 12s ease-in-out infinite;animation-delay:-3s}
+@keyframes fly3{0%{left:8%;top:44%}20%{left:30%;top:32%}40%{left:46%;top:46%}60%{left:66%;top:30%}80%{left:84%;top:42%}100%{left:8%;top:44%}}
+.plot{z-index:1}
+.plot.on svg{animation:sway 4.6s ease-in-out infinite alternate;transform-origin:50% 100%}
+.plot:nth-child(3n+2).on svg{animation-delay:-1.3s}
+.plot:nth-child(3n).on svg{animation-delay:-2.7s;animation-duration:5.4s}
+@keyframes sway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+.jextra{margin-top:20px}
+.jextra:not([hidden]){animation:fadeup 1s ease both}
+.jrow{display:flex;justify-content:center;gap:4px;margin-bottom:6px}
+.jrow svg{width:34px;height:51px;overflow:visible}
+
 .petals{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .petal{position:absolute;top:-30px;width:14px;height:18px;border-radius:70% 0 70% 0;background:var(--blush);opacity:.7;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--rot))}}
@@ -451,6 +478,11 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
     15:{
       titulo:"Un jardín para ti",
       jardin:{
+        carta:["Cuando pienso en ti me nacen flores en el pecho, mi niña pequeña. Y como no te las puedo regalar todas de una vez, te hice un jardín.", "Cada tierrita guarda un motivo por el que te quiero. Siémbralas todas, con calma, como si fueran nuestras."],
+        foto:"fotos/dia01.jpg",
+        alt:"Dos ramos de flores y pétalos sobre la cama de la cabaña en la playa",
+        poema:["Si me preguntaran dónde vive la primavera,<br>diría que en tu risa y en tu mirada.<br>Que cada flor que nace en este jardín<br>es un \"te quiero\" que no me cabe en la garganta.", "Y aunque lleguen los inviernos de la distancia,<br>yo te regaría el alma cada mañana,<br>para que florezcas siempre, mi niña,<br>y yo florezca contigo, abrazado a tu lado."],
+        autor:"Con todo mi amor, tu niño chiquitito",
         intro:"Toca la tierra y deja que nazcan las flores. Cada una guarda un motivo por el que te quiero.",
         flores:[
           {c:"#cf5f7e",m:"Por tu risa, que es mi sonido favorito."},
@@ -711,7 +743,12 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
       if(!b.classList.contains('on')){
         b.classList.add('on'); b.insertAdjacentHTML('beforeend',flowerSVG(f.c,i)); n++;
         cnt.textContent='Flores: '+n+' de '+N;
-        if(n===N){document.getElementById('jfinal').hidden=false;burstInto('jburst')}
+        if(n===N){
+          document.getElementById('jfinal').hidden=false;burstInto('jburst');
+          var row=''; for(var q=0;q<7;q++)row+=flowerSVG(J.flores[(q*2)%N].c,q);
+          document.getElementById('jrow').innerHTML=row; document.getElementById('jextra').hidden=false;
+          setTimeout(function(){var f=document.getElementById('jfinal');if(f&&f.scrollIntoView)f.scrollIntoView({behavior:'smooth',block:'start'})},500);
+        }
       }
       msg.style.borderLeftColor=f.c; msg.innerHTML='<small>Flor '+(i+1)+'</small>'+f.m;
     });
@@ -865,7 +902,7 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
       if(c.rompe){var R=c.rompe,pcs='';for(var q=0;q<R.cols*R.rows;q++)pcs+='<div class="pz"></div>';
         h+='<p class="rintro">'+R.intro+'</p><div class="rstat"><span id="rmov">Movimientos: 0</span><span id="rok">Bien puestas: 0 de '+(R.cols*R.rows)+'</span></div><div class="rboard" id="rboard" style="grid-template-columns:repeat('+R.cols+',1fr);aspect-ratio:'+(R.aspect||R.cols+'/'+R.rows)+'">'+pcs+'</div><button type="button" class="peek" id="rpeek">Ver la foto completa</button><img class="peekimg" id="rpeekimg" src="'+R.img+'" alt="Foto completa del rompecabezas"><div id="rpoem" class="rfinal" hidden><b>'+R.poemaTitulo+'</b><div class="letter poem">'+R.poema.map(function(t){return '<p>'+t+'</p>'}).join('')+'</div></div><div id="rburst" class="burst" aria-hidden="true"></div>'}
       if(c.jardin){var J=c.jardin,pl='';for(var q=0;q<J.flores.length;q++)pl+='<button type="button" class="plot" data-i="'+q+'" aria-label="Tierra para sembrar, '+(q+1)+' de '+J.flores.length+'"><span class="mound"></span><span class="dot"></span></button>';
-        h+='<p class="jintro">'+J.intro+'</p><p class="jcount" id="jcount" aria-live="polite">Flores: 0 de '+J.flores.length+'</p><div class="jgarden" id="jgarden">'+pl+'</div><div class="jmsg" id="jmsg" aria-live="polite"><small>Toca una tierrita</small></div><div id="jfinal" class="rfinal" hidden><b>Mi jardín para ti</b><p>'+J.final+'</p></div><div id="jburst" class="burst" aria-hidden="true"></div>'}
+        h+='<div class="letter">'+J.carta.map(function(t){return '<p>'+t+'</p>'}).join('')+'</div><p class="jintro">'+J.intro+'</p><p class="jcount" id="jcount" aria-live="polite">Flores: 0 de '+J.flores.length+'</p><div class="jgarden" id="jgarden"><div class="jdecor" aria-hidden="true"><span class="sun"></span><svg class="bfly b1" viewBox="0 0 24 20"><ellipse class="w" cx="7" cy="8" rx="6" ry="7" fill="#e79ab0"/><ellipse class="w" cx="17" cy="8" rx="6" ry="7" fill="#e79ab0"/><ellipse cx="12" cy="10" rx="1.2" ry="6" fill="#4a2433"/></svg><svg class="bfly b2" viewBox="0 0 24 20"><ellipse class="w" cx="7" cy="8" rx="6" ry="7" fill="#b58bc4"/><ellipse class="w" cx="17" cy="8" rx="6" ry="7" fill="#b58bc4"/><ellipse cx="12" cy="10" rx="1.2" ry="6" fill="#4a2433"/></svg><svg class="bee" viewBox="0 0 24 18"><ellipse cx="9" cy="5" rx="5" ry="3.2" fill="#fff" opacity=".85"/><ellipse cx="13" cy="10" rx="8" ry="5.5" fill="#f0c04a"/><rect x="11" y="5" width="2.4" height="10" fill="#4a2433"/><rect x="16" y="5.6" width="2.2" height="9" fill="#4a2433"/><circle cx="6" cy="10" r="2" fill="#4a2433"/></svg></div>'+pl+'</div><div class="jmsg" id="jmsg" aria-live="polite"><small>Toca una tierrita</small></div><div id="jfinal" class="rfinal" hidden><b>Mi jardín para ti</b><p>'+J.final+'</p></div><div id="jextra" class="jextra" hidden><div class="jrow" id="jrow" aria-hidden="true"></div><div class="polaroid"><img src="'+J.foto+'" alt="'+J.alt+'" loading="lazy"></div><div class="letter poem">'+J.poema.map(function(t){return '<p>'+t+'</p>'}).join('')+'</div><p class="autor">'+J.autor+'</p></div><div id="jburst" class="burst" aria-hidden="true"></div>'}
       if(c.escribe)h+='<button type="button" class="skipw" id="skipw">Mostrar todo</button>';
       if(c.lista){var L=c.lista;
         h+='<p class="jintro">'+L.intro+'</p><p class="jcount" id="lcount" aria-live="polite">Descubiertas: 0 de '+L.items.length+'</p><div class="lpaper" id="lpaper">'+L.items.map(function(t,k){return '<button type="button" class="litem" data-i="'+k+'" aria-label="Promesa '+(k+1)+', toca para descubrir"><span class="n">'+(k+1)+'</span><span class="t">Toca para descubrir…</span><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 16.3 3 13.3 3 10.2 3 7.7 4.9 6 7.1 6c1.8 0 3.7 1 4.9 2.9C13.2 7 15.1 6 16.9 6 19.1 6 21 7.7 21 10.2c0 3.1-2 6.1-9 10.8z" fill="#cf5f7e"/></svg></button>'}).join('')+'</div><div id="lsign" class="lsign" hidden><p class="jintro">'+L.sello+'</p><div class="lsigs"><span>Tu niño chiquitito</span><span class="blank" id="lfran">Fran</span></div><button type="button" class="btn" id="lsignbtn">Firmar mi promesa</button><p class="rfinal" id="lfinal" hidden style="margin-top:14px"><b style="font-size:2.4rem">'+L.final+'</b></p></div><div id="lburst" class="burst" aria-hidden="true"></div>'}
