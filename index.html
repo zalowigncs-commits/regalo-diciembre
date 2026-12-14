@@ -256,6 +256,14 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
 .spanel[hidden]{display:none}
 .spanel.fadein{animation:fadeup .6s ease both}
 .sp{font-family:var(--f-serif);font-size:1.3rem;line-height:1.4;color:var(--ink);margin:0 0 12px}
+.prz{text-align:center;background:linear-gradient(160deg,#fbeab0,#e9c46a);border:3px solid #d9a94a;border-radius:18px;padding:16px 12px 8px;margin:4px 0 14px;color:#4a2433}
+.przt{font-size:3rem;line-height:1}
+.przs{display:block;letter-spacing:.18em;font-weight:700;font-size:.75rem;margin:6px 0 4px;color:#7a5a1d}
+.przn{font-family:var(--f-serif);font-size:1.5rem;line-height:1.2;font-weight:700;color:#4a2433}
+.przf{font-family:var(--f-script);font-size:2.6rem;color:var(--wine);margin:2px 0 0}
+.prz .sp{font-size:1.15rem;font-style:italic;margin:6px 0}
+.drum{animation:pulse 1s ease-in-out infinite}
+.disc{font-style:italic;text-align:center}
 .sp.big{font-size:1.6rem;color:var(--wine);text-align:center}
 .spanel .vid{width:100%;border-radius:14px;margin:4px 0 14px;max-height:62vh;background:#000}
 .nube{display:block;margin:6px auto;font-size:5rem;background:none;border:0;cursor:pointer;transition:all .25s;line-height:1;padding:6px}
@@ -622,6 +630,22 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
         bonus:{e:"🎁",t:"Ábrelo al final",pre:"Cupón especial",titulo:"Un abrazo largo",detalle:"Sin apuro, sin celular y sin soltar. Canjeable cuando nos veamos.",txt:["Abriste todos los sobres. Me quedo con el mejor: tú."]}
       },
       texto:[]
+    },
+    20:{
+      titulo:"Los premios Fran de Oro",
+      premios:{
+        intro:"Esta noche se entregan los premios más importantes del año, y todos tienen el mismo nombre en el sobre. Ábrelos y descubre qué ganaste.",
+        lista:[
+          {e:"🐶",t:"Mejor mamá de perrita del mundo",m:"Por cuidar a tu hija con tanto amor, y por dejarme quererla a mí también."},
+          {e:"😤",t:"Mejor enojoncita del año",m:"Porque hasta enojada eres lo más tierno que existe."},
+          {e:"🍜",t:"Campeona de pedir comida sin saber qué",m:"Por atreverte a probarlo todo, y por compartirme siempre un bocado."},
+          {e:"🚗",t:"Mejor copiloto del mundo",m:"Por acompañarme en cada viaje, aunque no sepamos bien para dónde vamos.",foto:"fotos/dia20b.jpg",alt:"Nosotros en el auto"},
+          {e:"🌅",t:"Mejor pose frente al mar",m:"Porque hasta el atardecer se pone celoso de ti.",foto:"fotos/dia20c.jpg",alt:"Tú de pie en la playa al atardecer"},
+          {e:"😜",t:"Cara más traviesa",m:"Por esa lengüita que me hace reír aunque haya sido un mal día.",video:"fotos/dia20a.mp4",poster:"fotos/dia20a.jpg",alt:"Fran sacando la lengua en el auto"}
+        ],
+        gran:{e:"🏆",t:"Fran de Oro: mi persona favorita",m:"Por todo lo anterior, y por todo lo que no cabe en un premio.",disc:"Es tu turno de agradecer: ¿qué quieres decir en tu discurso?",ph:"Quiero agradecer a…",final:"Premio entregado con todo mi amor. Eres mi ganadora de cada día."}
+      },
+      texto:[]
     }
   };
 
@@ -911,6 +935,50 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
       document.getElementById('lfinal').hidden=false; burstInto('lburst');
     });
   }
+  function applause(){
+    try{
+      if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+      var ctx=audioCtx; if(ctx.state==='suspended')ctx.resume();
+      var len=Math.floor(ctx.sampleRate*1.8), buf=ctx.createBuffer(1,len,ctx.sampleRate), d=buf.getChannelData(0);
+      for(var i=0;i<len;i++){var t=i/ctx.sampleRate, env=Math.min(1,t*6)*Math.max(0,1-t/1.8); d[i]=(Math.random()*2-1)*env*(Math.random()<.04?1:.25)}
+      var src=ctx.createBufferSource(), f=ctx.createBiquadFilter(), g=ctx.createGain(); src.buffer=buf; f.type='bandpass'; f.frequency.value=2400; f.Q.value=.6; g.gain.value=.5;
+      src.connect(f); f.connect(g); g.connect(ctx.destination); src.start();
+    }catch(e){}
+  }
+  function initPremios(P){
+    var grid=document.getElementById('pgrid'), panel=document.getElementById('ppanel'), cnt=document.getElementById('pcount'), bonus=document.getElementById('pbonus'), seen={}, n=0, N=P.lista.length, busy=false;
+    function card(o,big){
+      var h='<div class="prz"><div class="przt">'+o.e+'</div><small class="przs">'+(big?'GRAN PREMIO':'PREMIO A')+'</small><div class="przn">'+o.t+'</div><div class="przf">Fran</div><p class="sp">'+o.m+'</p></div>';
+      if(o.foto)h+='<div class="polaroid"><img src="'+o.foto+'" alt="'+o.alt+'" loading="lazy"></div>';
+      if(o.video)h+='<video class="vid" controls playsinline preload="metadata" poster="'+o.poster+'" aria-label="'+o.alt+'"><source src="'+o.video+'" type="video/mp4"></video>';
+      return h;
+    }
+    function open(k){
+      if(busy)return; var isG=(k==='g'), o=isG?P.gran:P.lista[k];
+      if(!isG&&seen[k]){panel.hidden=false;panel.innerHTML=card(o,false);return}
+      busy=true; panel.hidden=false; panel.classList.remove('fadein'); void panel.offsetWidth; panel.classList.add('fadein');
+      panel.innerHTML='<p class="sp big drum">Y el premio es para…</p><p class="jcount" id="pdots">🥁 🥁 🥁</p>';
+      try{panel.scrollIntoView({behavior:'smooth',block:'start'})}catch(er){}
+      setTimeout(function(){
+        if(!document.body.contains(panel)){busy=false;return}
+        panel.innerHTML=card(o,isG);
+        if(isG){
+          panel.innerHTML+='<label class="lturno" for="pdisc">'+o.disc+'</label><input class="lin" id="pdisc" type="text" maxlength="90" autocomplete="off" placeholder="'+o.ph+'"><button type="button" class="btn" id="pdbtn" style="margin-top:12px">Dar mi discurso</button><div id="pdout"></div>';
+          document.getElementById('pdbtn').addEventListener('click',function(){
+            var v=document.getElementById('pdisc').value.trim(), out=document.getElementById('pdout');
+            out.innerHTML=(v?'<p class="sp disc">“'+v.replace(/</g,'&lt;')+'”</p>':'')+'<p class="rfinal"><b>'+o.final+'</b></p>';
+            this.hidden=true; document.getElementById('pdisc').hidden=true; document.querySelector('.lturno').hidden=true; applause(); burstInto('pburst');
+          });
+          bonus.classList.add('open');
+        }
+        applause(); burstInto('pburst'); busy=false;
+        if(!isG){seen[k]=1;n++;grid.children[k].classList.add('open');cnt.textContent='Premios entregados: '+n+' de '+N;
+          if(n===N&&bonus.hidden){bonus.hidden=false;bonus.classList.add('pop')}}
+        try{panel.scrollIntoView({behavior:'smooth',block:'start'})}catch(er){}
+      },1700);
+    }
+    grid.addEventListener('click',function(e){var b=e.target.closest('.sob'); if(!b)return; b.classList.add('breaking'); setTimeout(function(){b.classList.remove('breaking')},500); open(b.getAttribute('data-k'))});
+  }
   function initSobres(S){
     var grid=document.getElementById('sgrid'), panel=document.getElementById('spanel'), cnt=document.getElementById('scount'), bonus=document.getElementById('sbonus'), seen={}, n=0, N=S.lista.length;
     function paras(a){return a.map(function(t){return '<p class="sp">'+t+'</p>'}).join('')}
@@ -1088,6 +1156,8 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
       if(c.escribe)h+='<button type="button" class="skipw" id="skipw">Mostrar todo</button>';
       if(c.lista){var L=c.lista;
         h+='<p class="jintro">'+L.intro+'</p><p class="jcount" id="lcount" aria-live="polite">Descubiertas: 0 de '+L.items.length+'</p><div class="lpaper" id="lpaper">'+L.items.map(function(t,k){return '<button type="button" class="litem" data-i="'+k+'" aria-label="Promesa '+(k+1)+', toca para descubrir"><span class="n">'+(k+1)+'</span><span class="t">Toca para descubrir…</span><span class="ck" aria-hidden="true">'+L.iconos[k]+'</span></button>'}).join('')+'</div><div id="lsign" class="lsign" hidden><p class="jintro">'+L.sello+'</p><label class="lturno" for="lmine">'+L.turno+'</label><input class="lin" id="lmine" type="text" maxlength="70" autocomplete="off" placeholder="'+L.ph+'"><div class="lsigs"><span>Tu niño chiquitito</span><span class="blank" id="lfran">Fran</span></div><button type="button" class="btn" id="lsignbtn">Firmar mi promesa</button><p class="rfinal" id="lfinal" hidden style="margin-top:14px"><b style="font-size:2.4rem">'+L.final+'</b></p><div id="lfoto" hidden><div class="polaroid pop"><img src="'+L.foto+'" alt="'+L.alt+'" loading="lazy"></div><p class="jintro">'+L.pie+'</p></div></div><div id="lburst" class="burst" aria-hidden="true"></div>'}
+      if(c.premios){var P=c.premios;
+        h+='<p class="jintro">'+P.intro+'</p><p class="jcount" id="pcount" aria-live="polite">Premios entregados: 0 de '+P.lista.length+'</p><div class="sgrid" id="pgrid">'+P.lista.map(function(o,k){return '<button type="button" class="sob pr" data-k="'+k+'"><span class="sobe">✉️</span><span class="sobt">Premio '+(k+1)+'</span><span class="seal" aria-hidden="true">★</span></button>'}).join('')+'<button type="button" class="sob gold pr" id="pbonus" data-k="g" hidden><span class="sobe">🏆</span><span class="sobt">El gran premio</span><span class="seal" aria-hidden="true">★</span></button></div><div class="spanel" id="ppanel" hidden></div><div id="pburst" class="burst" aria-hidden="true"></div>'}
       if(c.sobres){var S=c.sobres;
         h+='<p class="jintro">'+S.intro+'</p><p class="jcount" id="scount" aria-live="polite">Abiertos: 0 de '+S.lista.length+'</p><div class="sgrid" id="sgrid">'+S.lista.map(function(o,k){return '<button type="button" class="sob" data-k="'+k+'"><span class="sobe">'+o.e+'</span><span class="sobt">'+o.t+'</span><span class="seal" aria-hidden="true">♥</span></button>'}).join('')+'<button type="button" class="sob gold" id="sbonus" data-k="b" hidden><span class="sobe">'+S.bonus.e+'</span><span class="sobt">'+S.bonus.t+'</span><span class="seal" aria-hidden="true">♥</span></button></div><div class="spanel" id="spanel" hidden></div><div id="sburst" class="burst" aria-hidden="true"></div>'}
       if(c.frase){var F=c.frase;
@@ -1116,6 +1186,7 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
     if(c&&c.lista)initLista(c.lista);
     if(c&&c.frase)initFrase(c.frase);
     if(c&&c.sobres)initSobres(c.sobres);
+    if(c&&c.premios)initPremios(c.premios);
     if(c&&c.latido)initLatido(c.latido);
     if(c&&c.escribe)initEscribe(c);
     if(c){markSeen(d);render()}
