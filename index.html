@@ -675,11 +675,17 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
           {k:"txt",t:["Una producción de…","El destino"]},
           {k:"foto",f:"fotos/dia20e.jpg",t:"Una noche cualquiera, entre luces azules…"},
           {k:"txt",t:["…dos personas se cruzaron en la Fen."]},
+          {k:"txt",t:["Ella todavía no lo sabía,","pero él ya no podía dejar de mirarla."]},
           {k:"foto",f:"fotos/dia20c.jpg",t:"Ella, una niña pequeña con el corazón enorme."},
           {k:"foto",f:"fotos/dia20f.jpg",t:"Él, un niño chiquitito que no sabía lo que le esperaba."},
-          {k:"video",v:"fotos/dia20d.mp4",t:"Juntos encontraron una cabañita frente al mar."},
-          {k:"foto",f:"fotos/dia20b.jpg",t:"Hubo viajes sin rumbo…"},
-          {k:"video",v:"fotos/dia20a.mp4",t:"…risas, travesuras y enojos tiernos."},
+          {k:"txt",t:["Entre mensajes, risas y noches largas,","algo empezó a crecer."]},
+          {k:"foto",f:"fotos/dia20g.jpg",t:"Aprendieron a hacer el ridículo juntos."},
+          {k:"video",v:"fotos/dia20d.mp4",t:"Juntos encontraron una cabañita frente al mar.",sound:false},
+          {k:"txt",t:["Hubo viajes sin rumbo,","canciones en el auto…"]},
+          {k:"foto",f:"fotos/dia20b.jpg",t:"…y todas las veces que volvimos el uno al otro."},
+          {k:"video",v:"fotos/dia20a.mp4",t:"Risas, travesuras y enojos tiernos.",sound:true},
+          {k:"foto",f:"fotos/dia20h.jpg",t:"Y aunque a veces la distancia pesa…"},
+          {k:"txt",t:["…cada día me enamoro","un poquito más de ti."]},
           {k:"txt",t:["Esta Navidad…","la historia más bonita del año."]},
           {k:"titulo"},
           {k:"rev",q:"Me hizo llorar de felicidad.",a:"Fran, probablemente"},
@@ -992,10 +998,14 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
     });
   }
   function initPeli(M){
-    var cine=document.getElementById('cine'), scr=document.getElementById('cscr'), enter=document.getElementById('penter'), skip=document.getElementById('cskip'), end=document.getElementById('pend'), run=0, tm=null, anim=null;
+    var mus=document.getElementById('pmus'), vids={}, vt=null, cine=document.getElementById('cine'), scr=document.getElementById('cscr'), enter=document.getElementById('penter'), skip=document.getElementById('cskip'), end=document.getElementById('pend'), run=0, tm=null, anim=null;
+    function vol(v,ms){clearInterval(vt);var st=mus.volume,k=0,n=Math.max(1,ms/50);vt=setInterval(function(){k++;mus.volume=Math.max(0,Math.min(1,st+(v-st)*k/n));if(k>=n)clearInterval(vt)},50)}
+    function duck(on){vol(on?0.12:0.8,700)}
+    function stopMusic(){vol(0,1200);setTimeout(function(){try{mus.pause()}catch(e){}},1300)}
     function alive(r){return r===run&&document.body.contains(scr)}
     function fin(){
       run++; clearTimeout(tm); if(anim){try{anim.cancel()}catch(e){}anim=null}
+      stopMusic(); Object.keys(vids).forEach(function(k){try{vids[k].pause()}catch(e){}});
       scr.innerHTML='<div class="cs fin on"><div class="ctit">Fin</div></div>'; skip.hidden=true; end.hidden=false;
       try{end.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}
     }
@@ -1010,19 +1020,23 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
       if(i>=M.esc.length){credits(r);return}
       var e=M.esc[i], d=document.createElement('div'), ms=3200;
       d.className='cs';
-      if(e.k==='txt'){d.innerHTML='<div class="ctxt">'+e.t.map(function(t,k){return '<p style="animation-delay:'+(k*1.1)+'s">'+t+'</p>'}).join('')+'</div>'; ms=1500+e.t.length*1300}
-      else if(e.k==='foto'){d.innerHTML='<img class="kb" src="'+e.f+'" alt=""><div class="cgrad"></div><p class="ccap">'+e.t+'</p>'; ms=3800}
-      else if(e.k==='video'){d.innerHTML='<video muted playsinline loop autoplay preload="auto" src="'+e.v+'"></video><div class="cgrad"></div><p class="ccap">'+e.t+'</p>'; ms=4800}
+      if(e.k==='txt'){d.innerHTML='<div class="ctxt">'+e.t.map(function(t,k){return '<p style="animation-delay:'+(k*1.3)+'s">'+t+'</p>'}).join('')+'</div>'; ms=2200+e.t.length*1500}
+      else if(e.k==='foto'){d.innerHTML='<img class="kb" src="'+e.f+'" alt=""><div class="cgrad"></div><p class="ccap">'+e.t+'</p>'; ms=4600}
+      else if(e.k==='video'){var ve=vids[i]; if(!ve){ve=document.createElement('video');ve.src=e.v;ve.loop=true;ve.setAttribute('playsinline','');ve.playsInline=true;vids[i]=ve} d.appendChild(ve); d.insertAdjacentHTML('beforeend','<div class="cgrad"></div><p class="ccap">'+e.t+'</p>'); ms=e.sound?5200:7200}
       else if(e.k==='titulo'){d.innerHTML='<div class="ctitle"><div class="cbig">Nosotros</div><div class="csub">LA PELÍCULA</div><div class="csoon">Próximamente: toda la vida</div></div>'; ms=4600}
       else{d.innerHTML='<div class="crev"><div class="cstars">★★★★★</div><p class="crq">“'+e.q+'”</p><p class="cra">— '+e.a+'</p></div>'; ms=3000}
       var old=scr.querySelector('.cs.on');
       scr.appendChild(d); void d.offsetWidth; d.classList.add('on');
-      var v=d.querySelector('video'); if(v){try{v.muted=true;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}catch(er){}}
+      var v=d.querySelector('video'); duck(!!(v&&e.sound));
+      if(v){try{v.currentTime=0;v.muted=!e.sound;v.volume=1;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){v.muted=true;try{v.play()}catch(x){}})}catch(er){}}
       if(old){old.classList.remove('on'); setTimeout(function(){if(old.parentNode)old.parentNode.removeChild(old)},900)}
       tm=setTimeout(function(){scene(i+1,r)},ms);
     }
     function start(){
-      run++; var r=run; clearTimeout(tm); end.hidden=true; skip.hidden=false; scr.innerHTML=''; cine.hidden=false; cine.classList.remove('open'); void cine.offsetWidth; cine.classList.add('open');
+      run++; var r=run; clearTimeout(tm); end.hidden=true;
+      try{mus.currentTime=0;mus.volume=0;var mp=mus.play();if(mp&&mp.catch)mp.catch(function(){});vol(0.8,3000)}catch(e){}
+      M.esc.forEach(function(e,i){if(e.k==='video'){var ve=vids[i];if(!ve){ve=document.createElement('video');ve.src=e.v;ve.loop=true;ve.setAttribute('playsinline','');ve.playsInline=true;ve.preload='auto';vids[i]=ve}try{ve.muted=false;ve.volume=0;var q=ve.play();if(q&&q.then)q.then(function(){ve.pause()}).catch(function(){})}catch(er){}}});
+ skip.hidden=false; scr.innerHTML=''; cine.hidden=false; cine.classList.remove('open'); void cine.offsetWidth; cine.classList.add('open');
       try{cine.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}
       enter.hidden=true; tm=setTimeout(function(){scene(0,r)},1700);
     }
@@ -1257,7 +1271,7 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
       if(c.lista){var L=c.lista;
         h+='<p class="jintro">'+L.intro+'</p><p class="jcount" id="lcount" aria-live="polite">Descubiertas: 0 de '+L.items.length+'</p><div class="lpaper" id="lpaper">'+L.items.map(function(t,k){return '<button type="button" class="litem" data-i="'+k+'" aria-label="Promesa '+(k+1)+', toca para descubrir"><span class="n">'+(k+1)+'</span><span class="t">Toca para descubrir…</span><span class="ck" aria-hidden="true">'+L.iconos[k]+'</span></button>'}).join('')+'</div><div id="lsign" class="lsign" hidden><p class="jintro">'+L.sello+'</p><label class="lturno" for="lmine">'+L.turno+'</label><input class="lin" id="lmine" type="text" maxlength="70" autocomplete="off" placeholder="'+L.ph+'"><div class="lsigs"><span>Tu niño chiquitito</span><span class="blank" id="lfran">Fran</span></div><button type="button" class="btn" id="lsignbtn">Firmar mi promesa</button><p class="rfinal" id="lfinal" hidden style="margin-top:14px"><b style="font-size:2.4rem">'+L.final+'</b></p><div id="lfoto" hidden><div class="polaroid pop"><img src="'+L.foto+'" alt="'+L.alt+'" loading="lazy"></div><p class="jintro">'+L.pie+'</p></div></div><div id="lburst" class="burst" aria-hidden="true"></div>'}
       if(c.peli){var M=c.peli;
-        h+='<p class="jintro">'+M.intro+'</p><div class="ticket"><div class="main"><small>'+M.ticket.pre.toUpperCase()+'</small><strong>'+M.ticket.titulo+'</strong><em>'+M.ticket.detalle+'</em></div><div class="stub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 16.3 3 13.3 3 10.2 3 7.7 4.9 6 7.1 6c1.8 0 3.7 1 4.9 2.9C13.2 7 15.1 6 16.9 6 19.1 6 21 7.7 21 10.2c0 3.1-2 6.1-9 10.8z" fill="#cf5f7e"/></svg></div></div><button type="button" class="btn" id="penter">🎬 Entrar a la sala</button><div class="cine" id="cine" hidden><div class="curt l"></div><div class="curt r"></div><div class="cscr" id="cscr"></div><button type="button" class="cskip" id="cskip">Saltar</button></div><div id="pend" hidden><p class="jintro">'+M.rate+'</p><div class="hrts" id="hrts" role="group" aria-label="Calificación">'+[1,2,3,4,5].map(function(n){return '<button type="button" class="hrt" data-n="'+n+'" aria-label="'+n+' corazones">♡</button>'}).join('')+'</div><div id="pfin" hidden><p class="rfinal"><b>'+M.final+'</b></p></div><button type="button" class="btn" id="preplay" style="margin-top:14px;background:var(--blush);color:var(--wine)">Ver otra vez</button></div><div id="pburst" class="burst" aria-hidden="true"></div>'}
+        h+='<p class="jintro">'+M.intro+'</p><div class="ticket"><div class="main"><small>'+M.ticket.pre.toUpperCase()+'</small><strong>'+M.ticket.titulo+'</strong><em>'+M.ticket.detalle+'</em></div><div class="stub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 16.3 3 13.3 3 10.2 3 7.7 4.9 6 7.1 6c1.8 0 3.7 1 4.9 2.9C13.2 7 15.1 6 16.9 6 19.1 6 21 7.7 21 10.2c0 3.1-2 6.1-9 10.8z" fill="#cf5f7e"/></svg></div></div><button type="button" class="btn" id="penter">🎬 Entrar a la sala</button><audio id="pmus" src="fotos/dia20.mp3" preload="auto"></audio><div class="cine" id="cine" hidden><div class="curt l"></div><div class="curt r"></div><div class="cscr" id="cscr"></div><button type="button" class="cskip" id="cskip">Saltar</button></div><div id="pend" hidden><p class="jintro">'+M.rate+'</p><div class="hrts" id="hrts" role="group" aria-label="Calificación">'+[1,2,3,4,5].map(function(n){return '<button type="button" class="hrt" data-n="'+n+'" aria-label="'+n+' corazones">♡</button>'}).join('')+'</div><div id="pfin" hidden><p class="rfinal"><b>'+M.final+'</b></p></div><button type="button" class="btn" id="preplay" style="margin-top:14px;background:var(--blush);color:var(--wine)">Ver otra vez</button></div><div id="pburst" class="burst" aria-hidden="true"></div>'}
       if(c.premios){var P=c.premios;
         h+='<p class="jintro">'+P.intro+'</p><p class="jcount" id="pcount" aria-live="polite">Premios entregados: 0 de '+P.lista.length+'</p><div class="sgrid" id="pgrid">'+P.lista.map(function(o,k){return '<button type="button" class="sob pr" data-k="'+k+'"><span class="sobe">✉️</span><span class="sobt">Premio '+(k+1)+'</span><span class="seal" aria-hidden="true">★</span></button>'}).join('')+'<button type="button" class="sob gold pr" id="pbonus" data-k="g" hidden><span class="sobe">🏆</span><span class="sobt">El gran premio</span><span class="seal" aria-hidden="true">★</span></button></div><div class="spanel" id="ppanel" hidden></div><div id="pburst" class="burst" aria-hidden="true"></div>'}
       if(c.sobres){var S=c.sobres;
