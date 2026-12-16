@@ -342,6 +342,78 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
 .cwish p{font-family:var(--f-serif);font-size:1.3rem;line-height:1.35;margin:0 0 6px}
 .cwish small{opacity:.6;font-size:.75rem;letter-spacing:.08em}
 #crel.pop{animation:popin .9s ease both}
+.gsteps{display:flex;align-items:center;justify-content:center;gap:4px;margin:8px 0 10px;flex-wrap:nowrap}
+.gsteps b{flex:0 0 12px;height:2px;background:var(--blush)}
+.gs{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.62rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);opacity:.7}
+.gs i{font-style:normal;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--blush);display:grid;place-items:center;font-size:.75rem}
+.gs.on{opacity:1;color:var(--wine)}.gs.on i{background:var(--rose,#e0698a);color:#fff;border-color:transparent}
+.gs.done i{background:#8fcf9d;color:#fff;border-color:transparent}
+.gal{position:relative;border-radius:20px;padding:14px 12px 20px;margin:4px 0 8px;background:#fff6ea;border:2px solid #f0d9bd;box-shadow:var(--shadow);overflow:hidden;background-image:repeating-linear-gradient(90deg,rgba(224,80,110,.07) 0 14px,transparent 14px 28px),repeating-linear-gradient(0deg,rgba(224,80,110,.07) 0 14px,transparent 14px 28px)}
+.gal .cmute{top:6px;left:auto;right:8px;background:rgba(224,105,138,.35);border-color:rgba(138,45,70,.3);color:var(--wine)}
+.gst[hidden]{display:none}
+.gst h3{font-family:var(--f-script);font-weight:400;font-size:2.1rem;line-height:1;margin:2px 44px 4px 0;color:var(--wine)}
+.gsub{margin:0 0 10px;font-size:1rem;color:var(--ink)}
+.gbowl{position:relative;touch-action:none;-webkit-user-select:none;user-select:none;margin:4px auto 8px;max-width:300px}
+.gbowl svg{display:block;width:100%;overflow:visible}
+.gbowl.bump svg{animation:gbump .35s ease}
+@keyframes gbump{40%{transform:scale(1.05,.96)}}
+.gbowl.knead{cursor:grab}
+.ghint{position:absolute;left:0;right:0;bottom:-6px;text-align:center;font-size:.85rem;font-weight:700;color:var(--wine);animation:pulse 1.6s infinite}
+.gings{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0 8px}
+.ging{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 6px;border-radius:14px;border:2px solid #f0d9bd;background:#fffdf8;cursor:pointer;box-shadow:var(--shadow);font:inherit}
+.ging span{font-size:1.6rem;line-height:1}.ging small{font-size:.58rem;font-weight:700;color:var(--muted);line-height:1.1;text-align:center}
+.ging.used{opacity:.3;box-shadow:none}
+.gfly{position:fixed;z-index:9999;font-size:2rem;pointer-events:none}
+.gbar{height:10px;border-radius:6px;background:#ead7bb;overflow:hidden;margin:8px 4px}
+.gbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f4b04a,#e0698a)}
+.gbar[hidden]{display:none}
+.gtxt{min-height:2.6em;text-align:center;font-family:var(--f-serif);font-size:1.1rem;margin:6px 0 0}
+.gdough{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:12px;border-radius:16px;background:#e9c98f;box-shadow:inset 0 2px 10px rgba(120,70,20,.25);background-image:radial-gradient(rgba(255,255,255,.5) 1px,transparent 1.5px);background-size:11px 11px;margin-bottom:10px}
+.gslot{aspect-ratio:1;display:grid;place-items:center;border-radius:12px;border:2px dashed rgba(138,90,40,.25)}
+.ck{position:relative;width:84%;aspect-ratio:1}
+.ck svg{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 2px rgba(80,40,10,.3))}
+.ck.stamp{animation:gstamp .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes gstamp{from{opacity:0;scale:1.5}to{opacity:1;scale:1}}
+.gcuts{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:10px}
+.gcut{border:2px solid #d8dde3;background:#f4f6f8;border-radius:12px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font:inherit;box-shadow:var(--shadow)}
+.gcut svg{width:100%}.gcut small{font-size:.5rem;font-weight:700;color:var(--muted)}
+.gcut.used{opacity:.3;box-shadow:none}
+.gbtn{display:block;margin:12px auto 0;padding:13px 22px;border:0;border-radius:999px;background:linear-gradient(135deg,#e0698a,#c0314b);color:#fff;font:inherit;font-weight:700;font-size:1rem;box-shadow:0 6px 16px rgba(192,49,75,.35);cursor:pointer}
+.gbtn[hidden]{display:none}
+.goven{position:relative;max-width:300px;margin:6px auto 10px;border-radius:18px;background:linear-gradient(#d9dde2,#aeb6bf);padding:36px 14px 16px;box-shadow:var(--shadow)}
+.gknobs{position:absolute;top:10px;left:0;right:0;display:flex;justify-content:center;gap:22px}
+.gknobs i{width:16px;height:16px;border-radius:50%;background:#4a5058;box-shadow:inset 0 -2px 3px rgba(0,0,0,.4)}
+.gwin{position:relative;border-radius:12px;background:#2b1b14;border:6px solid #6b727b;padding:10px;overflow:hidden}
+.gglow{position:absolute;inset:0;background:radial-gradient(circle at 50% 100%,rgba(255,150,40,.85),rgba(255,90,20,.15) 70%);opacity:.2;transition:opacity 1s}
+.goven.on .gglow{opacity:1;animation:pulse 1.2s infinite}
+.gtray{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.gtray .ck{width:86%;margin:auto}
+.ck .r,.ck .b{display:block;position:absolute;inset:0}
+.ck .b{opacity:0}
+.gdec{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 10px;padding:10px;border-radius:16px;background:#fffdf8;border:2px solid #f0d9bd}
+.gck{position:relative;border:0;background:none;padding:6px;cursor:pointer;aspect-ratio:1;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.gck .ck{width:100%}
+.gck .ice{position:absolute;inset:0;width:100%;height:100%}
+.gck em{position:absolute;top:2px;right:2px;font-style:normal;background:#8fcf9d;color:#fff;border-radius:50%;width:20px;height:20px;font-size:.7rem;display:grid;place-items:center}
+.gck.wob{animation:gwob .45s ease}
+@keyframes gwob{30%{transform:scale(1.12) rotate(-4deg)}60%{transform:scale(.97) rotate(3deg)}}
+.gcols{display:flex;gap:10px;justify-content:center;margin:2px 0 8px}
+.gcol{width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #e4cfb2,var(--shadow);cursor:pointer;padding:0}
+.gcol.on{box-shadow:0 0 0 3px var(--wine),var(--shadow);transform:scale(1.12)}
+.gmsg{background:#fffdf8;border-radius:14px;padding:10px 14px;border-left:4px solid #e0698a;margin:6px 0 8px;animation:popin .4s ease both}
+.gmsg b{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.gmsg p{margin:2px 0 0;font-family:var(--f-serif);font-size:1.1rem}
+.gmsg[hidden]{display:none}
+.gbig{margin:6px auto;max-width:300px;filter:drop-shadow(0 4px 6px rgba(80,40,10,.3))}
+.gbig svg{display:block;width:100%}
+.gbh{animation:pulse 1s infinite;transform-origin:105px 32px}
+.gtin{max-width:220px;margin:16px auto 4px}.gtin svg{display:block;width:100%}
+.gtlid{animation:glid 1.2s ease .3s both;transform-origin:28px 40px}
+@keyframes glid{to{transform:rotate(-24deg) translateY(-6px)}}
+.gcnt{text-align:center;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.85rem;color:var(--muted);margin:6px 0 0}
+.gcnt b{font-size:1.4rem;color:var(--wine)}
+.gperf{text-align:center;font-family:var(--f-serif);font-size:1.1rem;margin:2px 0 14px}
+.gperf[hidden]{display:none}
 .tscene{position:relative;width:100%;aspect-ratio:9/13;max-height:70vh;margin:10px auto 8px;border-radius:18px;overflow:hidden;background:linear-gradient(to bottom,#0a0e2c 0,#1a2759 48%,#3b4f93 82%,#5b6fb0 100%);box-shadow:var(--shadow);transition:background 3s}
 .tscene.lit{background:linear-gradient(to bottom,#0c1236 0,#25326b 45%,#4b5e9f 80%,#8190c4 100%)}
 .tsnow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
@@ -867,6 +939,30 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
         fin:"Ya casi es Navidad, mi niña pequeña. Cuelgas cada adorno con tanto cariño que el árbol se ve más lindo que cualquiera. El regalo te está esperando, y yo también."
       },
       texto:[]
+    },
+    24:{
+      titulo:"Galletas chuecas",
+      gall:{
+        intro:"Nochebuena, y esta cocina huele a canela. Te prometí que algún día horneábamos galletas aunque nos salieran chuecas. Pues hoy las hacemos, tú y yo. Sin recetas serias.",
+        ings:[
+          {e:"🌾",n:"Harina",t:"La base de todo. Como tú en mi vida."},
+          {e:"🥚",n:"Huevo",t:"Uno solo, que si no nos pasamos."},
+          {e:"🧈",n:"Mantequilla",t:"Derretida, como yo cuando me miras."},
+          {e:"🍬",n:"Azúcar",t:"Poquita. Contigo ya hay de sobra."},
+          {e:"❤️",n:"Una pizca de amor",t:"El ingrediente secreto. Esta vez sin medir."}
+        ],
+        msgs:{
+          corazon:"La más fácil de hacer y la más difícil de explicar: lo que siento por ti.",
+          gato:"Esta es para tu hija gatita. Es solo para mirar, que los gatitos no comen galletas.",
+          estrella:"Si me dejaran elegir una sola estrella en todo el cielo, ya sabes cuál elegiría.",
+          arbol:"Esta es por el arbolito de ayer, y por todos los que armaremos juntos.",
+          campana:"Cuando me abrazas suena una campanita en mi pecho, aunque nadie más la escuche.",
+          muneco:"Este soy yo, con todos mis defectos. Medio chueco, pero tuyo."
+        },
+        cupon:{pre:"Cupón",titulo:"Una tarde de galletas, de verdad",detalle:"Harina, caos, glaseado en la nariz y todos los besos que quepan entre una tanda y otra. Válido en cuanto nos veamos."},
+        fin:"Nada nos salió igual y todo quedó perfecto, como nosotros. Que esta noche duermas con el corazoncito calentito, mi niña pequeña. Mañana es Navidad, y mañana hay más."
+      },
+      texto:[]
     }
   };
 
@@ -1156,6 +1252,150 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
       document.getElementById('lfinal').hidden=false; burstInto('lburst');
     });
   }
+  function initGalletas(G){
+    var root=document.getElementById('gal'), stepsEl=document.getElementById('gsteps'), mus=document.getElementById('gmus');
+    var starP=[];for(var q=0;q<10;q++){var an=-Math.PI/2+q*Math.PI/5,rr=q%2?22:46;starP.push((50+rr*Math.cos(an)).toFixed(1)+' '+(54+rr*Math.sin(an)).toFixed(1))}
+    var SH={
+      corazon:{n:'Corazón',d:'M50 90C10 62 4 36 21 21C33 11 46 19 50 30C54 19 67 11 79 21C96 36 90 62 50 90Z'},
+      gato:{n:'Gatito',d:'M19 40L21 9L42 26Q50 24 58 26L79 9L81 40Q93 54 85 70Q73 92 50 92Q27 92 15 70Q7 54 19 40Z'},
+      estrella:{n:'Estrella',d:'M'+starP.join('L')+'Z'},
+      arbol:{n:'Arbolito',d:'M50 5L70 33H60L80 59H68L88 83H56V96H44V83H12L32 59H20L40 33H30Z'},
+      campana:{n:'Campana',d:'M50 7C58 7 62 13 62 19C79 25 83 44 83 62L93 79H7L17 62C17 44 21 25 38 19C38 13 42 7 50 7ZM41 85Q50 98 59 85Z'},
+      muneco:{n:'Muñeco',d:'M50 6C61 6 67 14 67 22C67 28 64 33 60 36L88 34C96 34 97 46 88 48L66 52L75 88C77 97 62 99 58 90L50 72L42 90C38 99 23 97 25 88L34 52L12 48C3 46 4 34 12 34L40 36C36 33 33 28 33 22C33 14 39 6 50 6Z'}
+    };
+    var ORDER=['corazon','gato','estrella','arbol','campana','muneco'];
+    var ROT=[-6,5,-4,7,-8,4], SKW=[3,-4,5,-3,2,-5], SCX=[1.03,.97,1.05,.96,1.02,.98];
+    function ck(k,st){var d=SH[k].d,f=st==='raw'?'#ecc68a':(k==='gato'?'#a8642a':'#d9964a'),sk=st==='raw'?'#d3a15f':(k==='gato'?'#7d4519':'#a8662a');
+      return '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="'+d+'" fill="'+f+'" stroke="'+sk+'" stroke-width="3" stroke-linejoin="round"/>'+(st==='raw'?'<path d="'+d+'" fill="#fff" opacity=".2" transform="translate(-1.5 -1.5)"/>':'<path d="'+d+'" fill="none" stroke="rgba(255,236,190,.4)" stroke-width="5" stroke-linejoin="round" transform="translate(50 50) scale(.84) translate(-50 -50)"/>')+'</svg>'}
+    function cst(i){return 'transform:rotate('+ROT[i]+'deg) skewX('+SKW[i]+'deg) scaleX('+SCX[i]+')'}
+    var ST=['Masa','Corte','Horno','Glaseado','Lata'], cur=0, timers=[], musOn=false, started=false, vt=null, alive=true;
+    function isAlive(){return alive&&document.body.contains(root)&&dlg.open}
+    function ctx(){try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}catch(e){return null}}
+    function tone(f,d,g,ty){var c=ctx();if(!c)return;try{var o=c.createOscillator(),gn=c.createGain();o.type=ty||'sine';o.frequency.value=f;gn.gain.setValueAtTime(0,c.currentTime);gn.gain.linearRampToValueAtTime(g||.1,c.currentTime+.006);gn.gain.exponentialRampToValueAtTime(.0005,c.currentTime+d);o.connect(gn);gn.connect(c.destination);o.start();o.stop(c.currentTime+d+.05)}catch(e){}}
+    function noise(d,g,hp){var c=ctx();if(!c)return;try{var n=Math.floor(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(var i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);var sr=c.createBufferSource();sr.buffer=b;var f=c.createBiquadFilter();f.type='highpass';f.frequency.value=hp||2000;var gn=c.createGain();gn.gain.value=g||.05;sr.connect(f);f.connect(gn);gn.connect(c.destination);sr.start()}catch(e){}}
+    function plop(){tone(320,.18,.12);setTimeout(function(){tone(210,.2,.08)},60)}
+    function pop(k){tone(520+(k||0)*70,.25,.1);tone(1040+(k||0)*90,.15,.04)}
+    function vib(a){try{if(navigator.vibrate)navigator.vibrate(a)}catch(e){}}
+    function fade(v){clearInterval(vt);var s0=mus.volume,k=0;vt=setInterval(function(){k++;mus.volume=Math.max(0,Math.min(1,s0+(v-s0)*k/30));if(k>=30)clearInterval(vt)},50)}
+    function music(on){musOn=on;mute.setAttribute('aria-pressed',on?'true':'false');mute.classList.toggle('on',on);if(on){try{mus.volume=0;var pr=mus.play();if(pr&&pr.catch)pr.catch(function(){});fade(.55)}catch(e){}}else{fade(0);setTimeout(function(){if(!musOn)try{mus.pause()}catch(e){}},1600)}}
+    function kick(){if(!started){started=true;music(true)}}
+    var wd=setInterval(function(){if(!isAlive()){alive=false;clearInterval(wd);timers.forEach(clearInterval);try{mus.pause()}catch(e){}}},400);
+    function setStep(n){cur=n;stepsEl.innerHTML=ST.map(function(t,i){return '<span class="gs'+(i<n?' done':'')+(i===n?' on':'')+'"><i>'+(i<n?'✓':(i+1))+'</i>'+t+'</span>'}).join('<b></b>');
+      Array.prototype.forEach.call(root.querySelectorAll('.gst'),function(el){el.hidden=(+el.getAttribute('data-s')!==n)});
+      try{stepsEl.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}
+    var ingHtml=G.ings.map(function(o,k){return '<button type="button" class="ging" data-k="'+k+'" aria-label="'+o.n+'"><span>'+o.e+'</span><small>'+o.n+'</small></button>'}).join('');
+    var cutHtml=ORDER.map(function(k,i){return '<button type="button" class="gcut" data-k="'+k+'" aria-label="Cortador de '+SH[k].n+'"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="'+SH[k].d+'" fill="rgba(255,255,255,.35)" stroke="#9aa6b2" stroke-width="6" stroke-linejoin="round"/></svg><small>'+SH[k].n+'</small></button>'}).join('');
+    var slotHtml=ORDER.map(function(k,i){return '<div class="gslot" data-i="'+i+'"></div>'}).join('');
+    var palette=[['#fffaf0','Blanco'],['#ff8fb1','Rosa'],['#e0364f','Rojo'],['#3fa86a','Verde'],['#6fb7ff','Celeste']];
+    var palHtml=palette.map(function(pp,i){return '<button type="button" class="gcol'+(i===0?' on':'')+'" data-c="'+pp[0]+'" style="background:'+pp[0]+'" aria-label="Glaseado '+pp[1]+'"></button>'}).join('');
+    root.innerHTML=
+      '<button type="button" class="cmute" id="gmute" aria-label="Música" aria-pressed="false">♪</button>'+
+      '<section class="gst" data-s="0"><h3>La masa</h3><p class="gsub" id="g0t">Toca cada ingrediente para echarlo al bowl.</p>'+
+      '<div class="gbowl" id="gbowl"><svg viewBox="0 0 200 130" aria-hidden="true"><ellipse cx="100" cy="122" rx="62" ry="6" fill="rgba(80,40,20,.18)"/><path d="M14 52Q14 116 100 116Q186 116 186 52Z" fill="#f8f1e6" stroke="#dccbb0" stroke-width="3"/><path d="M30 80Q40 104 100 106" fill="none" stroke="#e9ddc8" stroke-width="5" stroke-linecap="round"/><ellipse id="gdo" cx="100" cy="64" rx="6" ry="3" fill="#fbf3dc" style="transform-origin:100px 64px"/><ellipse cx="100" cy="52" rx="86" ry="14" fill="none" stroke="#dccbb0" stroke-width="4"/></svg><div class="ghint" id="ghint" hidden>Arrastra el dedo en círculos sobre la masa 👆</div></div>'+
+      '<div class="gings" id="gings">'+ingHtml+'</div><div class="gbar" id="gbar0" hidden><i></i></div><p class="gtxt" id="gtxt0" role="status"></p></section>'+
+      '<section class="gst" data-s="1" hidden><h3>Cortamos formitas</h3><p class="gsub">Elige un cortador y toca para cortar. Si salen chuecas, mejor.</p><div class="gdough" id="gdough">'+slotHtml+'</div><div class="gcuts" id="gcuts">'+cutHtml+'</div><button type="button" class="gbtn" id="gtoOven" hidden>Llevarlas al horno →</button></section>'+
+      '<section class="gst" data-s="2" hidden><h3>Al horno</h3><p class="gsub" id="g2t">Meteremos la bandeja y esperaremos juntos.</p><div class="goven" id="goven"><div class="gknobs"><i></i><i></i><i></i></div><div class="gwin" id="gwin"><div class="gglow" id="gglow"></div><div class="gtray" id="gtray"></div></div><div class="gdoor"></div></div><div class="gbar" id="gbar2" hidden><i></i></div><button type="button" class="gbtn" id="gbake">Hornear (7 segundos)</button><button type="button" class="gbtn" id="gtoDec" hidden>A decorar →</button></section>'+
+      '<section class="gst" data-s="3" hidden><h3>Glaseado</h3><p class="gsub">Elige un color y toca una galleta para decorarla. Cada una guarda algo para ti.</p><div class="gcols" id="gcols">'+palHtml+'</div><div class="gdec" id="gdec"></div><div class="gmsg" id="gmsg" hidden role="status"></div><p class="jcount" id="gcount">Decoradas: 0 de 6</p><button type="button" class="gbtn" id="gtoBig" hidden>Falta una, la más importante →</button></section>'+
+      '<section class="gst" data-s="4" hidden><h3>La galleta de los dos</h3><p class="gsub" id="g4t">Esta no tiene cortador. La hacemos a mano.</p><div class="gbig" id="gbig"></div><button type="button" class="gbtn" id="gbigBtn">Decorar con glaseado ✨</button><div id="gfin" hidden></div></section>';
+    var mute=document.getElementById('gmute');
+    mute.addEventListener('click',function(e){e.stopPropagation();started=true;music(!musOn)});
+    setStep(0);
+    // ---- etapa 0: ingredientes y amasado
+    var bowl=document.getElementById('gbowl'), dough=document.getElementById('gdo'), txt0=document.getElementById('gtxt0'), added=0, kneading=false, dist=0, lastP=null, bar0=document.getElementById('gbar0'), hint=document.getElementById('ghint'), g0t=document.getElementById('g0t');
+    var doughCols=['#fbf3dc','#f8ecc7','#f4e1ad','#f2d99f','#efd09a'];
+    Array.prototype.forEach.call(root.querySelectorAll('.ging'),function(b){
+      b.addEventListener('click',function(){
+        if(b.disabled)return; b.disabled=true; b.classList.add('used'); kick(); var k=+b.getAttribute('data-k'), o=G.ings[k];
+        var r=b.getBoundingClientRect(), br=bowl.getBoundingClientRect(), f=document.createElement('span'); f.className='gfly'; f.textContent=o.e; f.style.left=(r.left+r.width/2)+'px'; f.style.top=(r.top+r.height/2)+'px'; dlg.appendChild(f);
+        var dx=br.left+br.width/2-(r.left+r.width/2), dy=br.top+br.height*.4-(r.top+r.height/2);
+        var an=f.animate([{transform:'translate(-50%,-50%) translate(0,0) scale(1.2)'},{transform:'translate(-50%,-50%) translate('+(dx*.5)+'px,'+(dy-60)+'px) scale(1)',offset:.5},{transform:'translate(-50%,-50%) translate('+dx+'px,'+dy+'px) scale(.5)',opacity:.9}],{duration:650,easing:'ease-in'});
+        an.onfinish=function(){f.remove();added++;plop();vib(15);txt0.textContent=o.e+' '+o.t;
+          dough.setAttribute('rx',6+added*15);dough.setAttribute('ry',3+added*6.5);dough.setAttribute('fill',doughCols[added-1]);bowl.classList.remove('bump');void bowl.offsetWidth;bowl.classList.add('bump');
+          if(added===G.ings.length){setTimeout(function(){g0t.textContent='Ahora amasa con ganas, ¡sin miedo!';hint.hidden=false;bar0.hidden=false;kneading=true;bowl.classList.add('knead')},900)}};
+      });
+    });
+    bowl.addEventListener('pointerdown',function(e){if(!kneading)return;e.preventDefault();lastP=[e.clientX,e.clientY];try{bowl.setPointerCapture(e.pointerId)}catch(x){}});
+    bowl.addEventListener('pointermove',function(e){
+      if(!kneading||!lastP)return; var dx=e.clientX-lastP[0], dy=e.clientY-lastP[1]; lastP=[e.clientX,e.clientY]; var d=Math.sqrt(dx*dx+dy*dy); if(!d)return; dist+=d; hint.hidden=true;
+      var ph=dist/16; dough.style.transform='scale('+(1+.1*Math.sin(ph))+','+(1-.14*Math.sin(ph))+') rotate('+Math.sin(ph/3)*4+'deg)';
+      var pc=Math.min(1,dist/1700); bar0.firstChild.style.width=(pc*100)+'%'; if(Math.floor(dist/260)!==Math.floor((dist-d)/260)){noise(.12,.05,1200);vib(8)}
+      if(pc>=1){kneading=false;lastP=null;bowl.classList.remove('knead');txt0.textContent='¡Lista la masa! Está suavecita, como tú.';pop(2);burstInto('gburst');setTimeout(function(){if(isAlive())setStep(1)},1500)}
+    });
+    function endK(){lastP=null}
+    bowl.addEventListener('pointerup',endK); bowl.addEventListener('pointercancel',endK);
+    // ---- etapa 1: cortar
+    var cuts=0, cutOrder=[], gdough=document.getElementById('gdough');
+    Array.prototype.forEach.call(root.querySelectorAll('.gcut'),function(b){
+      b.addEventListener('click',function(){
+        if(b.disabled)return; b.disabled=true; b.classList.add('used'); kick(); var k=b.getAttribute('data-k'), i=ORDER.indexOf(k), slot=gdough.children[cuts];
+        slot.innerHTML='<div class="ck raw" style="'+cst(i)+'">'+ck(k,'raw')+'</div>'; slot.firstChild.classList.add('stamp'); cutOrder.push(k); cuts++; pop(cuts); noise(.08,.06,800); vib(20);
+        if(cuts===6){setTimeout(function(){document.getElementById('gtoOven').hidden=false;burstInto('gburst')},500)}
+      });
+    });
+    document.getElementById('gtoOven').addEventListener('click',function(){
+      var tr=document.getElementById('gtray'); tr.innerHTML=cutOrder.map(function(k){var i=ORDER.indexOf(k);return '<div class="ck" style="'+cst(i)+'"><span class="r">'+ck(k,'raw')+'</span><span class="b">'+ck(k,'baked')+'</span></div>'}).join(''); setStep(2);
+    });
+    // ---- etapa 2: hornear
+    var baking=false, bar2=document.getElementById('gbar2'), g2t=document.getElementById('g2t');
+    document.getElementById('gbake').addEventListener('click',function(){
+      var btn=this; if(baking)return; baking=true; btn.hidden=true; kick(); bar2.hidden=false; document.getElementById('goven').classList.add('on'); tone(180,.4,.1,'triangle'); g2t.textContent='Shhh… ya huele rico.';
+      var t0=performance.now(), D=7000, bs=root.querySelectorAll('#gtray .b'), lastC=0;
+      (function loop(now){
+        if(!isAlive())return; var p=Math.min(1,(now-t0)/D); bar2.firstChild.style.width=(p*100)+'%'; Array.prototype.forEach.call(bs,function(el){el.style.opacity=Math.max(0,(p-.15)/.85)});
+        if(now-lastC>240){lastC=now;noise(.1,.03+Math.random()*.03,3000+Math.random()*3000)}
+        if(p<1)requestAnimationFrame(loop); else done();
+      })(t0);
+      function done(){
+        document.getElementById('goven').classList.remove('on'); [1318,1760,1318].forEach(function(f,i){setTimeout(function(){tone(f,1.4,.12)},i*180)}); vib([60,50,60]); burstInto('gburst');
+        g2t.textContent='¡Listas! La del gatito salió más doradita, pero esa nadie se la come.'; bar2.hidden=true; document.getElementById('gtoDec').hidden=false;
+      }
+    });
+    document.getElementById('gtoDec').addEventListener('click',function(){
+      var dec=document.getElementById('gdec'); dec.innerHTML=cutOrder.map(function(k,i){var ii=ORDER.indexOf(k);return '<button type="button" class="gck" data-k="'+k+'" aria-label="Galleta de '+SH[k].n+'"><div class="ck" style="'+cst(ii)+'"><span class="b" style="opacity:1">'+ck(k,'baked')+'</span><svg class="ice" viewBox="0 0 100 100" aria-hidden="true"></svg></div><em hidden>✓</em></button>'}).join(''); setStep(3);
+    });
+    // ---- etapa 3: decorar
+    var col='#fffaf0', decorated={}, ndec=0, msg=document.getElementById('gmsg');
+    Array.prototype.forEach.call(root.querySelectorAll('.gcol'),function(b){b.addEventListener('click',function(){col=b.getAttribute('data-c');Array.prototype.forEach.call(root.querySelectorAll('.gcol'),function(x){x.classList.toggle('on',x===b)});pop(0)})});
+    function det(k,c){
+      var D='#4a2433';
+      if(k==='corazon')return '<path d="M50 71C31 57 29 44 37 38C43 34 48 39 50 44C52 39 57 34 63 38C71 44 69 57 50 71Z" fill="'+c+'"/>';
+      if(k==='gato')return '<circle cx="37" cy="53" r="3.5" fill="'+D+'"/><circle cx="63" cy="53" r="3.5" fill="'+D+'"/><path d="M46 62L54 62L50 67Z" fill="#ff8fb1"/><g stroke="'+c+'" stroke-width="2" stroke-linecap="round"><path d="M30 64L16 61M30 70L17 74M70 64L84 61M70 70L83 74"/></g>';
+      if(k==='estrella')return '<circle cx="50" cy="54" r="6" fill="'+c+'"/><circle cx="50" cy="30" r="2.6" fill="'+c+'"/><circle cx="74" cy="46" r="2.6" fill="'+c+'"/><circle cx="26" cy="46" r="2.6" fill="'+c+'"/><circle cx="64" cy="74" r="2.6" fill="'+c+'"/><circle cx="36" cy="74" r="2.6" fill="'+c+'"/>';
+      if(k==='arbol')return '<circle cx="50" cy="26" r="3.5" fill="'+c+'"/><circle cx="43" cy="48" r="3.5" fill="'+c+'"/><circle cx="58" cy="50" r="3.5" fill="'+c+'"/><circle cx="36" cy="72" r="3.5" fill="'+c+'"/><circle cx="52" cy="70" r="3.5" fill="'+c+'"/><circle cx="66" cy="74" r="3.5" fill="'+c+'"/>';
+      if(k==='campana')return '<path d="M25 64Q50 72 75 64" fill="none" stroke="'+c+'" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="40" r="4" fill="'+c+'"/><circle cx="50" cy="90" r="3" fill="'+c+'"/>';
+      return '<circle cx="45" cy="21" r="2.6" fill="'+D+'"/><circle cx="55" cy="21" r="2.6" fill="'+D+'"/><path d="M44 28Q50 33 56 28" fill="none" stroke="'+c+'" stroke-width="2.4" stroke-linecap="round"/><circle cx="50" cy="52" r="3.5" fill="'+c+'"/><circle cx="50" cy="64" r="3.5" fill="'+c+'"/><path d="M18 40L30 42M82 40L70 42" stroke="'+c+'" stroke-width="3" stroke-linecap="round"/>';
+    }
+    function sprinkles(){var cs=['#ff5a6e','#ffd24d','#6ec5ff','#8affb0','#ff9bd0'],o='';for(var i=0;i<9;i++){var x=28+Math.random()*44,y=24+Math.random()*52;o+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="5" height="2" rx="1" fill="'+cs[i%5]+'" transform="rotate('+Math.floor(Math.random()*180)+' '+x.toFixed(1)+' '+y.toFixed(1)+')"/>'}return o}
+    Array.prototype.forEach.call(document.getElementById('gdec').children,function(){});
+    document.getElementById('gdec').addEventListener('click',function(e){
+      var b=e.target.closest?e.target.closest('.gck'):null; if(!b)return; kick(); var k=b.getAttribute('data-k'), d=SH[k].d;
+      b.querySelector('.ice').innerHTML='<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 5" transform="translate(50 50) scale(.84) translate(-50 -50)"/>'+det(k,col)+sprinkles();
+      b.classList.remove('wob');void b.offsetWidth;b.classList.add('wob'); noise(.15,.07,1500); tone(880+ndec*60,.35,.07); vib(12);
+      msg.hidden=false; msg.innerHTML='<b>'+SH[k].n+'</b><p>'+G.msgs[k]+'</p>';
+      if(!decorated[k]){decorated[k]=1;ndec++;b.querySelector('em').hidden=false;document.getElementById('gcount').textContent='Decoradas: '+ndec+' de 6';burstInto('gburst');
+        if(ndec===6)setTimeout(function(){document.getElementById('gtoBig').hidden=false;try{document.getElementById('gtoBig').scrollIntoView({behavior:'smooth',block:'center'})}catch(x){}},700)}
+    });
+    document.getElementById('gtoBig').addEventListener('click',function(){
+      var m=function(tx){return '<g transform="'+tx+'"><path d="'+SH.muneco.d+'" fill="#d9964a" stroke="#a8662a" stroke-width="3" stroke-linejoin="round"/><path d="'+SH.muneco.d+'" fill="none" stroke="rgba(255,236,190,.4)" stroke-width="5" stroke-linejoin="round" transform="translate(50 50) scale(.84) translate(-50 -50)"/></g>'};
+      document.getElementById('gbig').innerHTML='<svg viewBox="0 0 210 118" aria-label="Dos muñequitos de galleta tomados de la mano"><rect x="88" y="37" width="36" height="12" rx="5" fill="#d9964a" stroke="#a8662a" stroke-width="3"/><rect x="90" y="40" width="32" height="6" fill="#d9964a"/>'+m('translate(2 4) scale(1.05) rotate(-3 50 50)')+m('translate(103 4) scale(1.05) rotate(3 50 50)')+'<g id="gbigice"></g></svg>'; setStep(4);
+    });
+    // ---- etapa 4: la galleta de los dos
+    var bigDone=false;
+    document.getElementById('gbigBtn').addEventListener('click',function(){
+      if(bigDone)return; bigDone=true; this.hidden=true; kick(); var gi=document.getElementById('gbigice'), D='#4a2433';
+      gi.innerHTML='<g stroke="#fffaf0" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M44 25Q50 31 56 25" /><path d="M146 25Q152 31 158 25"/></g><g fill="'+D+'"><circle cx="45" cy="26" r="2.6"/><circle cx="55" cy="26" r="2.6"/><circle cx="147" cy="26" r="2.6"/><circle cx="157" cy="26" r="2.6"/></g><g fill="#e0364f"><circle cx="57" cy="57" r="3.6"/><circle cx="57" cy="69" r="3.6"/><circle cx="158" cy="57" r="3.6"/><circle cx="158" cy="69" r="3.6"/></g><path d="M105 41C96 34 95 28 99 26C102 24 104 27 105 29C106 27 108 24 111 26C115 28 114 34 105 41Z" fill="#e0364f" class="gbh"/><text x="105" y="108" text-anchor="middle" font-size="12" fill="#fffaf0" stroke="#8a4a1a" stroke-width=".6" font-weight="700" letter-spacing="2">F + G</text>';
+      [523,659,784,1047].forEach(function(f,i){setTimeout(function(){tone(f,1.4,.12)},i*150)}); vib([40,60,40,60,120]); burstInto('gburst');
+      var cup=G.cupon;
+      setTimeout(function(){if(!isAlive())return; var fin=document.getElementById('gfin'); fin.hidden=false;
+        fin.innerHTML='<div class="gtin"><svg viewBox="0 0 200 120" aria-hidden="true"><ellipse cx="100" cy="112" rx="70" ry="6" fill="rgba(80,40,20,.2)"/><rect x="34" y="44" width="132" height="64" rx="8" fill="#c0314b"/><rect x="34" y="44" width="132" height="14" fill="#a82740"/><g class="gtlid"><rect x="28" y="30" width="144" height="18" rx="8" fill="#e0526e"/><rect x="94" y="30" width="12" height="18" fill="#ffd56b"/></g><path d="M100 74Q82 56 86 52T100 62Q114 48 114 52T100 74Z" fill="#ffd56b"/><rect x="64" y="78" width="72" height="22" rx="4" fill="#fffaf0"/><text x="100" y="93" text-anchor="middle" font-size="7" fill="#8a2d46" font-weight="700">Para Fran, con amor</text></svg></div>'+
+          '<p class="gcnt" id="gcnt">Galletas chuecas: <b id="gcn">0</b> de 7</p><p class="gperf" id="gperf" hidden>Ninguna salió igual. Todas quedaron perfectas.</p>'+
+          '<div class="ticket"><div class="main"><small>'+cup.pre.toUpperCase()+'</small><strong>'+cup.titulo+'</strong><em>'+cup.detalle+'</em></div><div class="stub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 16.3 3 13.3 3 10.2 3 7.7 4.9 6 7.1 6c1.8 0 3.7 1 4.9 2.9C13.2 7 15.1 6 16.9 6 19.1 6 21 7.7 21 10.2c0 3.1-2 6.1-9 10.8z" fill="#cf5f7e"/></svg></div></div>'+
+          '<p class="rfinal"><b>'+G.fin+'</b></p>';
+        try{fin.scrollIntoView({behavior:'smooth',block:'start'})}catch(x){}
+        var n=0,iv=setInterval(function(){if(!isAlive()){clearInterval(iv);return}n++;document.getElementById('gcn').textContent=n;tone(660+n*70,.3,.08);if(n>=7){clearInterval(iv);document.getElementById('gperf').hidden=false;burstInto('gburst')}},420);timers.push(iv);
+      },1600);
+    });
+  }
   function initArbol(A){
     var scene=document.getElementById('tscene'), tree=document.getElementById('ttree'), orns=document.getElementById('torns'), tray=document.getElementById('ttray'), cnt=document.getElementById('tcount'),
         card=document.getElementById('twish'), twt=document.getElementById('twt'), gift=document.getElementById('tgift'), tag=document.getElementById('ttag'), mus=document.getElementById('tmus'), mute=document.getElementById('tmute'),
@@ -1191,7 +1431,7 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
       var ghost=null,sx=0,sy=0,moved=false,act=false;
       btn.addEventListener('pointerdown',function(e){if(btn.disabled)return;e.preventDefault();act=true;moved=false;sx=e.clientX;sy=e.clientY;try{btn.setPointerCapture(e.pointerId)}catch(x){}});
       btn.addEventListener('pointermove',function(e){
-        if(!act)return; if(!moved&&Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>8){moved=true;ghost=document.createElement('div');ghost.className='tghost';ghost.innerHTML=A.adornos[k].h;document.body.appendChild(ghost)}
+        if(!act)return; if(!moved&&Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>8){moved=true;ghost=document.createElement('div');ghost.className='tghost';ghost.innerHTML=A.adornos[k].h;dlg.appendChild(ghost)}
         if(ghost){ghost.style.left=e.clientX+'px';ghost.style.top=(e.clientY-34)+'px'}
       });
       function end(e,ok){
@@ -1629,6 +1869,8 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
       if(c.escribe)h+='<button type="button" class="skipw" id="skipw">Mostrar todo</button>';
       if(c.lista){var L=c.lista;
         h+='<p class="jintro">'+L.intro+'</p><p class="jcount" id="lcount" aria-live="polite">Descubiertas: 0 de '+L.items.length+'</p><div class="lpaper" id="lpaper">'+L.items.map(function(t,k){return '<button type="button" class="litem" data-i="'+k+'" aria-label="Promesa '+(k+1)+', toca para descubrir"><span class="n">'+(k+1)+'</span><span class="t">Toca para descubrir…</span><span class="ck" aria-hidden="true">'+L.iconos[k]+'</span></button>'}).join('')+'</div><div id="lsign" class="lsign" hidden><p class="jintro">'+L.sello+'</p><label class="lturno" for="lmine">'+L.turno+'</label><input class="lin" id="lmine" type="text" maxlength="70" autocomplete="off" placeholder="'+L.ph+'"><div class="lsigs"><span>Tu niño chiquitito</span><span class="blank" id="lfran">Fran</span></div><button type="button" class="btn" id="lsignbtn">Firmar mi promesa</button><p class="rfinal" id="lfinal" hidden style="margin-top:14px"><b style="font-size:2.4rem">'+L.final+'</b></p><div id="lfoto" hidden><div class="polaroid pop"><img src="'+L.foto+'" alt="'+L.alt+'" loading="lazy"></div><p class="jintro">'+L.pie+'</p></div></div><div id="lburst" class="burst" aria-hidden="true"></div>'}
+      if(c.gall){var G=c.gall;
+        h+='<p class="jintro">'+G.intro+'</p><div class="gsteps" id="gsteps"></div><div class="gal" id="gal"></div><div id="gburst" class="burst" aria-hidden="true"></div><audio id="gmus" src="fotos/dia24.mp3" loop preload="auto"></audio>'}
       if(c.arbol){var A=c.arbol;
         h+='<p class="jintro">'+A.intro+'</p><div class="tscene" id="tscene"><canvas class="tsnow" id="tsnow"></canvas><div class="tmoon" aria-hidden="true"></div><svg class="thills" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30V12Q25 4 50 10T100 8V30Z" fill="#e9eefb"/><path d="M0 30V20Q30 14 55 19T100 16V30Z" fill="#cfd9f1"/></svg><div class="ttree" id="ttree"><svg viewBox="0 0 200 260" aria-hidden="true"><defs><linearGradient id="tg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7a4b"/><stop offset="1" stop-color="#1d5a37"/></linearGradient><radialGradient id="tglow"><stop offset="0" stop-color="#fff3b0" stop-opacity=".9"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></radialGradient></defs><rect x="88" y="200" width="24" height="34" rx="3" fill="#6b4226"/><g stroke="#276b43" stroke-width="12" stroke-linejoin="round" fill="url(#tg1)"><polygon points="100,34 142,100 58,100"/><polygon points="100,70 160,154 40,154"/><polygon points="100,112 176,208 24,208"/></g><g fill="none" stroke="#e8f0ff" stroke-width="3" stroke-linecap="round" opacity=".75"><path d="M64 98Q82 104 100 98T136 98"/><path d="M48 152Q74 160 100 152T152 152"/><path d="M30 204Q64 214 100 204T170 204"/></g><g id="tbulbs"></g><circle id="tglow" cx="100" cy="30" r="46" fill="url(#tglow)" opacity="0"/><polygon id="tstar" points="" fill="#5a5a66"/></svg><div id="torns"></div></div><button type="button" class="tgift" id="tgift" hidden aria-label="Regalo, no abrir hasta el 25"><svg viewBox="0 0 60 56" aria-hidden="true"><rect x="4" y="22" width="52" height="32" rx="3" fill="#cf3d68"/><rect x="2" y="14" width="56" height="12" rx="3" fill="#e0527f"/><rect x="26" y="14" width="8" height="40" fill="#ffd56b"/><path d="M30 14Q16 0 12 10T30 14Q44 0 48 10T30 14Z" fill="#ffd56b"/></svg><span class="ttag" id="ttag"></span></button><button type="button" class="cmute" id="tmute" aria-label="Música" aria-pressed="false">♪</button><div class="cwish" id="twish" hidden role="status"><p id="twt"></p><small>Toca para cerrar</small></div><div class="ttray" id="ttray" role="group" aria-label="'+A.tray+'">'+A.adornos.map(function(o,k){return '<button type="button" class="tor" data-k="'+k+'" aria-label="'+o.n+'">'+o.h+'</button>'}).join('')+'</div></div><p class="jcount" id="tcount" aria-live="polite">Adornos colgados: 0 de '+A.adornos.length+'</p><div id="tend" hidden><p class="rfinal"><b>'+A.fin+'</b></p></div><div id="tburst" class="burst" aria-hidden="true"></div><audio id="tmus" src="fotos/dia23.mp3" loop preload="auto"></audio>'}
       if(c.extra){var X=c.extra;
@@ -1675,6 +1917,7 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
     if(c&&c.cielo)initCielo(c.cielo);
     if(c&&c.extra)initExtra(c.extra);
     if(c&&c.arbol)initArbol(c.arbol);
+    if(c&&c.gall)initGalletas(c.gall);
     if(c&&c.latido)initLatido(c.latido);
     if(c&&c.escribe)initEscribe(c);
     if(c){markSeen(d);render()}
