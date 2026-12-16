@@ -342,6 +342,36 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
 .cwish p{font-family:var(--f-serif);font-size:1.3rem;line-height:1.35;margin:0 0 6px}
 .cwish small{opacity:.6;font-size:.75rem;letter-spacing:.08em}
 #crel.pop{animation:popin .9s ease both}
+.tscene{position:relative;width:100%;aspect-ratio:9/13;max-height:70vh;margin:10px auto 8px;border-radius:18px;overflow:hidden;background:linear-gradient(to bottom,#0a0e2c 0,#1a2759 48%,#3b4f93 82%,#5b6fb0 100%);box-shadow:var(--shadow);transition:background 3s}
+.tscene.lit{background:linear-gradient(to bottom,#0c1236 0,#25326b 45%,#4b5e9f 80%,#8190c4 100%)}
+.tsnow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.tmoon{position:absolute;right:9%;top:7%;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe8,#f1ddaa);box-shadow:0 0 26px 6px rgba(255,240,190,.3)}
+.thills{position:absolute;left:0;right:0;bottom:0;width:100%;height:24%;z-index:1}
+.ttree{position:absolute;left:18%;width:64%;bottom:26%;aspect-ratio:200/260;z-index:2}
+.ttree svg{display:block;width:100%;height:100%;overflow:visible}
+.bulb{transition:fill .3s}
+.bulb.on{filter:drop-shadow(0 0 3px currentColor);animation:tw 1.6s ease-in-out infinite}
+#tstar.on{filter:drop-shadow(0 0 8px #ffd966)}
+#torns{position:absolute;inset:0}
+.orn{position:absolute;transform:translate(-50%,-50%);width:13%;aspect-ratio:1;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center;font-size:clamp(16px,6.4vw,28px);line-height:1;animation:ornpop .6s cubic-bezier(.3,1.6,.5,1) both;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+@keyframes ornpop{from{transform:translate(-50%,-90%) scale(.2);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.orn::before{content:"";position:absolute;inset:-8px}
+.ball{display:block;width:.9em;height:.9em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9aa8,#d8243f 70%);box-shadow:inset -2px -2px 4px rgba(0,0,0,.25)}
+.ball.red{background:radial-gradient(circle at 35% 30%,#ff9aa8,#d8243f 70%)}
+.ttray{position:absolute;left:8px;right:8px;bottom:8px;z-index:5;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:7px;border-radius:16px;background:rgba(10,14,44,.6);touch-action:none;transition:opacity .6s}
+.ttray.done{opacity:0;pointer-events:none}
+#twish{top:56px;bottom:auto}
+.tor{height:46px;border-radius:14px;border:2px solid var(--blush);background:#fffdf8;font-size:1.6rem;line-height:1;display:grid;place-items:center;cursor:grab;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;box-shadow:var(--shadow);transition:transform .15s}
+.tor:active{transform:scale(1.08)}
+.tor.used{opacity:.25;box-shadow:none;cursor:default}
+.tghost{position:fixed;z-index:9999;transform:translate(-50%,-50%) scale(1.5);pointer-events:none;font-size:1.6rem;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
+.tgift{position:absolute;right:6%;bottom:5%;width:23%;z-index:3;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tgift[hidden]{display:none}
+.tgift svg{display:block;width:100%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+.ttag{position:absolute;right:0;bottom:100%;transform:rotate(-3deg);transform-origin:right bottom;margin-bottom:4px;background:#fffaf0;color:#4a2433;border-radius:8px;padding:4px 8px;font-size:.58rem;font-weight:700;line-height:1.25;width:max-content;max-width:150px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.tgift.pop{animation:popin .9s ease both}
+.tgift.shake{animation:gshake .6s ease}
+@keyframes gshake{15%{transform:rotate(-8deg)}30%{transform:rotate(7deg)}45%{transform:rotate(-6deg)}60%{transform:rotate(5deg)}80%{transform:rotate(-2deg)}}
 .xm{position:relative;background:radial-gradient(circle at 50% 0,#3b2459,#1c1230 72%);border:3px solid #c99a3d;border-radius:22px;padding:12px 12px 16px;margin:8px 0 14px;color:#f6e7c1;overflow:hidden;text-align:center;box-shadow:0 0 12px rgba(255,150,120,.15);-webkit-user-select:none;user-select:none}
 .xtop{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:.62rem;letter-spacing:.12em;margin-bottom:2px}
 .xttl{font-weight:800;color:#e9c46a;letter-spacing:.2em;font-size:.72rem}
@@ -813,6 +843,30 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
         res:["¿Tan poquito? Voy a tener que mandarte muchos más besitos.","Mmm, me conformo… pero te voy a ganar igual.","Yo también, pero yo te extraño primero. (Es una pequeña competencia.)"]
       },
       texto:[]
+    },
+    23:{
+      titulo:"Nuestro arbolito",
+      arbol:{
+        intro:"Este arbolito está pelado y nos está esperando. Cada adorno guarda algo que quiero decirte. Arrástralos hasta el árbol, o tócalos y se cuelgan solos.",
+        adornos:[
+          {h:'<i class="ball red"></i>',n:"Bola roja",t:"Mi primera Navidad contigo ya es mi favorita, y ni siquiera ha llegado."},
+          {h:"🔔",n:"Campanita",t:"Cada vez que sonríes, en mi cabeza suena una campanita."},
+          {h:"🍭",n:"Dulce",t:"Contigo hasta lo más simple sabe dulce."},
+          {h:"⭐",n:"Estrella",t:"Eres la estrella más brillante de todos mis diciembres."},
+          {h:"❄️",n:"Copo de nieve",t:"Como los copos, no hay dos Frans iguales. Tú eres única, mi niña pequeña."},
+          {h:"🎁",n:"Regalito",t:"Mi mejor regalo de este año fuiste tú. El de verdad, no el de la tienda."},
+          {h:"⛄",n:"Muñeco de nieve",t:"Aunque me congelara de frío, tu abrazo me devolvería la vida."},
+          {h:"🍪",n:"Galleta",t:"Quiero hornear galletas contigo, aunque nos salgan chuecas."},
+          {h:"❤️",n:"Corazón",t:"Mi corazón tiene lucecitas de colores desde que llegaste."},
+          {h:"🎀",n:"Moño",t:"En Navidad pido pocos deseos, y todos tienen tu nombre."}
+        ],
+        tray:"Adornos para colgar",
+        luces:"¡Se encendieron las luces!",
+        gift:"No abrir hasta el 25",
+        pistas:["¡Todavía no! Es del 25, mi curiosa.","Shhh… ya sé que lo estás agitando.","Prometo que vale la espera.","Bueno, una pista: hay música, hay recuerdos y hay mucho de nosotros.","Ya, no más pistas. Paciencia, mi niña pequeña."],
+        fin:"Ya casi es Navidad, mi niña pequeña. Cuelgas cada adorno con tanto cariño que el árbol se ve más lindo que cualquiera. El regalo te está esperando, y yo también."
+      },
+      texto:[]
     }
   };
 
@@ -1101,6 +1155,83 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
       setTimeout(function(){document.getElementById('lfoto').hidden=false},mine?mine.length*25+500:600);
       document.getElementById('lfinal').hidden=false; burstInto('lburst');
     });
+  }
+  function initArbol(A){
+    var scene=document.getElementById('tscene'), tree=document.getElementById('ttree'), orns=document.getElementById('torns'), tray=document.getElementById('ttray'), cnt=document.getElementById('tcount'),
+        card=document.getElementById('twish'), twt=document.getElementById('twt'), gift=document.getElementById('tgift'), tag=document.getElementById('ttag'), mus=document.getElementById('tmus'), mute=document.getElementById('tmute'),
+        bulbs=document.getElementById('tbulbs'), star=document.getElementById('tstar'), glow=document.getElementById('tglow'), cv=document.getElementById('tsnow'),
+        slots=[[100,70],[82,100],[118,104],[68,134],[100,128],[134,136],[52,176],[86,166],[118,172],[150,180]], used={}, placed=0, N=A.adornos.length, lit=false, taps=0, musOn=false, started=false, vt=null, snowN=60;
+    var pts=[];for(var k=0;k<10;k++){var a=-Math.PI/2+k*Math.PI/5;pts.push((100+14*Math.cos(a)).toFixed(1)+','+(30+14*Math.sin(a)).toFixed(1));pts.push((100+6*Math.cos(a+Math.PI/10)).toFixed(1)+','+(30+6*Math.sin(a+Math.PI/10)).toFixed(1))}
+    star.setAttribute('points',pts.join(' '));
+    var cols=['#ff5a6e','#ffd24d','#6ec5ff','#8affb0','#ff9bd0'], bl=[[58,104,142,104,100,118,7],[44,160,156,160,100,176,9],[26,212,174,212,100,232,11]], bn=0, bh='';
+    bl.forEach(function(sw){for(var i=0;i<sw[6];i++){var t=(i+.5)/sw[6],x=(1-t)*(1-t)*sw[0]+2*(1-t)*t*sw[4]+t*t*sw[2],y=(1-t)*(1-t)*sw[1]+2*(1-t)*t*sw[5]+t*t*sw[3];bh+='<circle class="bulb" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.2" fill="#444a5a" data-c="'+cols[bn%5]+'"/>';bn++}});
+    bulbs.innerHTML=bh;
+    function ctx(){try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}catch(e){return null}}
+    function tone(f,d,g){var c=ctx();if(!c)return;try{var o=c.createOscillator(),gn=c.createGain();o.type='sine';o.frequency.value=f;gn.gain.setValueAtTime(0,c.currentTime);gn.gain.linearRampToValueAtTime(g||.12,c.currentTime+.008);gn.gain.exponentialRampToValueAtTime(.0005,c.currentTime+d);o.connect(gn);gn.connect(c.destination);o.start();o.stop(c.currentTime+d+.05)}catch(e){}}
+    function vib(a){try{if(navigator.vibrate)navigator.vibrate(a)}catch(e){}}
+    function fade(v){clearInterval(vt);var s0=mus.volume,k=0;vt=setInterval(function(){k++;mus.volume=Math.max(0,Math.min(1,s0+(v-s0)*k/30));if(k>=30)clearInterval(vt)},50)}
+    function music(on){musOn=on;mute.setAttribute('aria-pressed',on?'true':'false');mute.classList.toggle('on',on);if(on){try{mus.volume=0;var pr=mus.play();if(pr&&pr.catch)pr.catch(function(){});fade(.6)}catch(e){}}else{fade(0);setTimeout(function(){if(!musOn)try{mus.pause()}catch(e){}},1600)}}
+    function kick(){if(!started){started=true;music(true)}}
+    mute.addEventListener('click',function(e){e.stopPropagation();started=true;music(!musOn)});
+    card.addEventListener('click',function(){card.hidden=true});
+    function show(t){twt.textContent=t;card.hidden=false}
+    function left(){var d=new Date(2026,11,25,0,0,0)-new Date();if(d<=0)return null;var h=Math.floor(d/36e5),dd=Math.floor(h/24);return dd>0?(dd+(dd===1?' día ':' días ')+(h%24)+' h'):(h+' h '+Math.floor(d%36e5/6e4)+' min')}
+    function tagTxt(){var l=left();tag.textContent=l?A.gift+' · faltan '+l:'¡Feliz Navidad! Ya puedes abrirlo'}
+    function place(k,si){
+      if(used[k]!==undefined)return; used[k]=si; var o=A.adornos[k], b=document.createElement('button'); b.type='button'; b.className='orn'; b.innerHTML=o.h; b.setAttribute('aria-label',o.n+': '+o.t);
+      b.style.left=(slots[si][0]/200*100)+'%'; b.style.top=(slots[si][1]/260*100)+'%'; orns.appendChild(b);
+      b.addEventListener('click',function(){kick();show(o.t);tone(900,.6,.08)});
+      var tb=tray.children[k]; tb.disabled=true; tb.classList.add('used');
+      placed++; cnt.textContent='Adornos colgados: '+placed+' de '+N; kick(); show(o.t); tone(660+placed*55,.9,.13); tone(1320+placed*60,.5,.05); vib(18); burstInto('tburst');
+      if(placed===N)finale();
+    }
+    function freeSlot(){for(var i=0;i<slots.length;i++){var u=false;for(var k in used)if(used[k]===i)u=true;if(!u)return i}return -1}
+    function nearest(sx,sy){var best=-1,bd=1e9;slots.forEach(function(s,i){var u=false;for(var k in used)if(used[k]===i)u=true;if(u)return;var d=(s[0]-sx)*(s[0]-sx)+(s[1]-sy)*(s[1]-sy);if(d<bd){bd=d;best=i}});return bd<75*75?best:-1}
+    Array.prototype.forEach.call(tray.children,function(btn,k){
+      var ghost=null,sx=0,sy=0,moved=false,act=false;
+      btn.addEventListener('pointerdown',function(e){if(btn.disabled)return;e.preventDefault();act=true;moved=false;sx=e.clientX;sy=e.clientY;try{btn.setPointerCapture(e.pointerId)}catch(x){}});
+      btn.addEventListener('pointermove',function(e){
+        if(!act)return; if(!moved&&Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>8){moved=true;ghost=document.createElement('div');ghost.className='tghost';ghost.innerHTML=A.adornos[k].h;document.body.appendChild(ghost)}
+        if(ghost){ghost.style.left=e.clientX+'px';ghost.style.top=(e.clientY-34)+'px'}
+      });
+      function end(e,ok){
+        if(!act)return; act=false; if(ghost){ghost.remove();ghost=null}
+        if(!ok)return;
+        if(!moved){var f=freeSlot();if(f>=0)place(k,f);return}
+        var r=tree.getBoundingClientRect(), x=(e.clientX-r.left)/r.width*200, y=(e.clientY-r.top)/r.height*260, f=nearest(x,y);
+        if(f>=0)place(k,f);
+      }
+      btn.addEventListener('pointerup',function(e){end(e,true)}); btn.addEventListener('pointercancel',function(e){end(e,false)});
+      btn.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();var f=freeSlot();if(f>=0&&!btn.disabled)place(k,f)}});
+      btn.addEventListener('contextmenu',function(e){e.preventDefault()});
+    });
+    function finale(){
+      setTimeout(function(){
+        if(!document.body.contains(scene))return; card.hidden=true; lit=true; tray.classList.add('done'); snowN=130; show('✨ '+A.luces);
+        var bs=bulbs.querySelectorAll('.bulb'); Array.prototype.forEach.call(bs,function(c,i){setTimeout(function(){c.setAttribute('fill',c.getAttribute('data-c'));c.classList.add('on');tone(700+i*35,.25,.05)},i*110)});
+        setTimeout(function(){star.setAttribute('fill','#ffe27a');star.classList.add('on');glow.setAttribute('opacity','1');scene.classList.add('lit');burstInto('tburst');[523,659,784,1047].forEach(function(f,i){setTimeout(function(){tone(f,1.6,.13)},i*140)});vib([40,60,40,60,160])},bs.length*110+300);
+        setTimeout(function(){tagTxt();gift.hidden=false;gift.classList.add('pop');card.hidden=true},bs.length*110+1800);
+        setTimeout(function(){var e=document.getElementById('tend');e.hidden=false;burstInto('tburst');try{e.scrollIntoView({behavior:'smooth',block:'center'})}catch(x){}},bs.length*110+3600);
+      },1600);
+    }
+    gift.addEventListener('click',function(){
+      kick(); gift.classList.remove('shake'); void gift.offsetWidth; gift.classList.add('shake'); [1568,1760,1568,2093].forEach(function(f,i){setTimeout(function(){tone(f,.18,.07)},i*70)}); vib([30,40,30]);
+      var l=left(), t=A.pistas[Math.min(taps,A.pistas.length-1)]; if(taps>=A.pistas.length&&l)t='Faltan '+l+' para Navidad. Paciencia, mi curiosa.'; taps++; tagTxt(); show(t);
+    });
+    // nieve
+    var g=cv.getContext('2d'), W=0,H=0,fl=[],dpr=Math.min(2,window.devicePixelRatio||1);
+    function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0)}
+    size(); for(var i=0;i<150;i++)fl.push({x:Math.random(),y:Math.random(),r:.8+Math.random()*2.2,v:.02+Math.random()*.05,s:Math.random()*6,a:.5+Math.random()*.5});
+    var last=0;
+    function loop(t){
+      if(!document.body.contains(scene)||!dlg.open){try{mus.pause()}catch(e){}return}
+      var dt=Math.min(.05,(t-last)/1000||0);last=t; if(cv.clientWidth!==W)size();
+      g.clearRect(0,0,W,H); g.fillStyle='#fff';
+      for(var i=0;i<snowN;i++){var f=fl[i];f.y+=f.v*dt*(lit?1.25:1)*(1+f.r*.3);f.s+=dt;if(f.y>1.02){f.y=-.02;f.x=Math.random()}
+        g.globalAlpha=f.a;g.beginPath();g.arc((f.x+Math.sin(f.s)*.015)*W,f.y*H,f.r,0,6.283);g.fill()}
+      g.globalAlpha=1; requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
   }
   function initExtra(X){
     var root=document.getElementById('xm'), btn=document.getElementById('xbtn'), arc=document.getElementById('xarc'), nd=document.getElementById('xneedle'), gw=document.getElementById('xgw'),
@@ -1498,6 +1629,8 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
       if(c.escribe)h+='<button type="button" class="skipw" id="skipw">Mostrar todo</button>';
       if(c.lista){var L=c.lista;
         h+='<p class="jintro">'+L.intro+'</p><p class="jcount" id="lcount" aria-live="polite">Descubiertas: 0 de '+L.items.length+'</p><div class="lpaper" id="lpaper">'+L.items.map(function(t,k){return '<button type="button" class="litem" data-i="'+k+'" aria-label="Promesa '+(k+1)+', toca para descubrir"><span class="n">'+(k+1)+'</span><span class="t">Toca para descubrir…</span><span class="ck" aria-hidden="true">'+L.iconos[k]+'</span></button>'}).join('')+'</div><div id="lsign" class="lsign" hidden><p class="jintro">'+L.sello+'</p><label class="lturno" for="lmine">'+L.turno+'</label><input class="lin" id="lmine" type="text" maxlength="70" autocomplete="off" placeholder="'+L.ph+'"><div class="lsigs"><span>Tu niño chiquitito</span><span class="blank" id="lfran">Fran</span></div><button type="button" class="btn" id="lsignbtn">Firmar mi promesa</button><p class="rfinal" id="lfinal" hidden style="margin-top:14px"><b style="font-size:2.4rem">'+L.final+'</b></p><div id="lfoto" hidden><div class="polaroid pop"><img src="'+L.foto+'" alt="'+L.alt+'" loading="lazy"></div><p class="jintro">'+L.pie+'</p></div></div><div id="lburst" class="burst" aria-hidden="true"></div>'}
+      if(c.arbol){var A=c.arbol;
+        h+='<p class="jintro">'+A.intro+'</p><div class="tscene" id="tscene"><canvas class="tsnow" id="tsnow"></canvas><div class="tmoon" aria-hidden="true"></div><svg class="thills" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30V12Q25 4 50 10T100 8V30Z" fill="#e9eefb"/><path d="M0 30V20Q30 14 55 19T100 16V30Z" fill="#cfd9f1"/></svg><div class="ttree" id="ttree"><svg viewBox="0 0 200 260" aria-hidden="true"><defs><linearGradient id="tg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7a4b"/><stop offset="1" stop-color="#1d5a37"/></linearGradient><radialGradient id="tglow"><stop offset="0" stop-color="#fff3b0" stop-opacity=".9"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></radialGradient></defs><rect x="88" y="200" width="24" height="34" rx="3" fill="#6b4226"/><g stroke="#276b43" stroke-width="12" stroke-linejoin="round" fill="url(#tg1)"><polygon points="100,34 142,100 58,100"/><polygon points="100,70 160,154 40,154"/><polygon points="100,112 176,208 24,208"/></g><g fill="none" stroke="#e8f0ff" stroke-width="3" stroke-linecap="round" opacity=".75"><path d="M64 98Q82 104 100 98T136 98"/><path d="M48 152Q74 160 100 152T152 152"/><path d="M30 204Q64 214 100 204T170 204"/></g><g id="tbulbs"></g><circle id="tglow" cx="100" cy="30" r="46" fill="url(#tglow)" opacity="0"/><polygon id="tstar" points="" fill="#5a5a66"/></svg><div id="torns"></div></div><button type="button" class="tgift" id="tgift" hidden aria-label="Regalo, no abrir hasta el 25"><svg viewBox="0 0 60 56" aria-hidden="true"><rect x="4" y="22" width="52" height="32" rx="3" fill="#cf3d68"/><rect x="2" y="14" width="56" height="12" rx="3" fill="#e0527f"/><rect x="26" y="14" width="8" height="40" fill="#ffd56b"/><path d="M30 14Q16 0 12 10T30 14Q44 0 48 10T30 14Z" fill="#ffd56b"/></svg><span class="ttag" id="ttag"></span></button><button type="button" class="cmute" id="tmute" aria-label="Música" aria-pressed="false">♪</button><div class="cwish" id="twish" hidden role="status"><p id="twt"></p><small>Toca para cerrar</small></div><div class="ttray" id="ttray" role="group" aria-label="'+A.tray+'">'+A.adornos.map(function(o,k){return '<button type="button" class="tor" data-k="'+k+'" aria-label="'+o.n+'">'+o.h+'</button>'}).join('')+'</div></div><p class="jcount" id="tcount" aria-live="polite">Adornos colgados: 0 de '+A.adornos.length+'</p><div id="tend" hidden><p class="rfinal"><b>'+A.fin+'</b></p></div><div id="tburst" class="burst" aria-hidden="true"></div><audio id="tmus" src="fotos/dia23.mp3" loop preload="auto"></audio>'}
       if(c.extra){var X=c.extra;
         var ticks='',lbl='';
         for(var ti=0;ti<=20;ti++){var th=Math.PI-ti*Math.PI/20,mj=ti%5===0,r1=104,r0=mj?88:97;ticks+='<line x1="'+(150+r0*Math.cos(th)).toFixed(1)+'" y1="'+(150-r0*Math.sin(th)).toFixed(1)+'" x2="'+(150+r1*Math.cos(th)).toFixed(1)+'" y2="'+(150-r1*Math.sin(th)).toFixed(1)+'" stroke="'+(mj?'#f6e7c1':'#a68fb8')+'" stroke-width="'+(mj?2.4:1.3)+'"/>';
@@ -1541,6 +1674,7 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
     if(c&&c.peli)initPeli(c.peli);
     if(c&&c.cielo)initCielo(c.cielo);
     if(c&&c.extra)initExtra(c.extra);
+    if(c&&c.arbol)initArbol(c.arbol);
     if(c&&c.latido)initLatido(c.latido);
     if(c&&c.escribe)initEscribe(c);
     if(c){markSeen(d);render()}
