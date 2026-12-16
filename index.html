@@ -1132,8 +1132,8 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
       if(!document.body.contains(root)||!dlg.open){engStop();return}
       var dt=Math.min(.05,(t-last)/1000||0); last=t;
       if(!done){
-        if(hold){p+=dt*(p>88?6:9.5); if(p>=100){boom()}}
-        else if(p>0){p=Math.max(0,p-dt*7)}
+        if(hold){p+=dt*(p>88?3.5:5.6); if(p>=100){boom()}}
+        else if(p>0){p=Math.max(0,p-dt*5)}
         var L=level(); if(L>lv){for(var q=lv+1;q<=L;q++){badge(q-0>=0?q:0)} lv=L; tone(520+L*80,.5,'sine',.15); tone(780+L*90,.6,'triangle',.08); vib(25+L*5)} 
         if(!hold&&p<=0&&lv>0){lv=0;bad.innerHTML=''}
         lvl.textContent=X.niveles[L][1];
