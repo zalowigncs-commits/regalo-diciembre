@@ -350,16 +350,16 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
 .gp{background:#fff6ea;border-radius:18px;padding:16px 16px 18px;text-align:center;max-width:300px;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:popin2 .4s ease both}
 .gp h4{font-family:var(--f-script);font-weight:400;font-size:2rem;line-height:1;margin:0 0 8px;color:var(--wine)}
 .gp p{margin:0 0 8px;font-size:1rem}
-.gp .gbig2{font-family:var(--f-serif);font-size:1.15rem}
+.gp .gbig2{font-family:var(--f-serif);font-size:1.3rem;font-weight:600;line-height:1.3}
 .gp .gsm{font-size:.8rem;color:var(--muted);font-weight:700}
 .gsteps{display:flex;align-items:center;justify-content:center;gap:4px;margin:8px 0 10px;flex-wrap:nowrap}
-.gsteps b{flex:0 0 12px;height:2px;background:var(--blush)}
-.gs{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.62rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);opacity:.7}
-.gs i{font-style:normal;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--blush);display:grid;place-items:center;font-size:.75rem}
+.gsteps b{flex:0 0 12px;height:2px;margin-top:-16px;background:var(--rose);opacity:.55}
+.gs{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.62rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.gs i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--paper);border:2px solid var(--blush);display:grid;place-items:center;font-size:.75rem}
 .gs.on{opacity:1;color:var(--wine)}.gs.on i{background:var(--rose,#e0698a);color:#fff;border-color:transparent}
-.gs.done i{background:#8fcf9d;color:#fff;border-color:transparent}
+.gs.done i{background:#3f8a57;color:#fff;border-color:transparent}
 .gal{position:relative;border-radius:20px;padding:14px 12px 20px;margin:4px 0 8px;background:#fff6ea;border:2px solid #f0d9bd;box-shadow:var(--shadow);overflow:hidden;background-image:repeating-linear-gradient(90deg,rgba(224,80,110,.07) 0 14px,transparent 14px 28px),repeating-linear-gradient(0deg,rgba(224,80,110,.07) 0 14px,transparent 14px 28px)}
-.gal .cmute{top:6px;left:auto;right:8px;background:rgba(224,105,138,.35);border-color:rgba(138,45,70,.3);color:var(--wine)}
+.gal .cmute{opacity:1;top:6px;left:auto;right:8px;background:rgba(224,105,138,.3);border-color:rgba(138,45,70,.3);color:var(--wine)}
 .gst[hidden]{display:none}
 .gst h3{font-family:var(--f-script);font-weight:400;font-size:2.1rem;line-height:1;margin:2px 44px 4px 0;color:var(--wine)}
 .gsub{margin:0 0 10px;font-size:1rem;color:var(--ink)}
@@ -371,13 +371,20 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
 .ghint{position:absolute;left:0;right:0;bottom:-6px;text-align:center;font-size:.85rem;font-weight:700;color:var(--wine);animation:pulse 1.6s infinite}
 .gings{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0 8px}
 .ging{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 6px;border-radius:14px;border:2px solid #f0d9bd;background:#fffdf8;cursor:pointer;box-shadow:var(--shadow);font:inherit}
-.ging span{font-size:1.6rem;line-height:1}.ging small{font-size:.58rem;font-weight:700;color:var(--muted);line-height:1.1;text-align:center}
-.ging.used{opacity:.3;box-shadow:none}
+.ging span{font-size:1.6rem;line-height:1}.ging small{font-size:.66rem;font-weight:700;color:var(--muted);line-height:1.1;text-align:center}
+.ging.used{opacity:.45;box-shadow:none;filter:grayscale(.5)}
 .gfly{position:fixed;z-index:9999;font-size:2rem;pointer-events:none}
 .gbar{height:10px;border-radius:6px;background:#ead7bb;overflow:hidden;margin:8px 4px}
 .gbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f4b04a,#e0698a)}
 .gbar[hidden]{display:none}
-.gtxt{min-height:2.6em;text-align:center;font-family:var(--f-serif);font-size:1.1rem;margin:6px 0 0}
+.gtxt{min-height:3.4em;display:grid;place-items:center;text-align:center;font-family:var(--f-serif);font-size:1.3rem;font-weight:600;line-height:1.25;margin:10px 0 0;padding:8px 14px;border-radius:14px}
+.gtxt:not(:empty){background:#fffdf8;border:2px solid #f0d9bd}
+.gname{display:flex;gap:8px;margin:12px 0 0}
+.gname[hidden]{display:none}
+.gname input{flex:1;min-width:0;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:2px solid #f0d9bd;background:#fffdf8;color:#4a2433}
+.gname button{border:0;border-radius:12px;padding:0 16px;min-height:46px;background:#c0314b;color:#fff;font-weight:700}
+.gname label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.gpuff{position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(200,170,130,.35);pointer-events:none}
 .gdough{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:12px;border-radius:16px;background:#e9c98f;box-shadow:inset 0 2px 10px rgba(120,70,20,.25);background-image:radial-gradient(rgba(255,255,255,.5) 1px,transparent 1.5px);background-size:11px 11px;margin-bottom:10px}
 .gslot{aspect-ratio:1;display:grid;place-items:center;border-radius:12px;border:2px dashed rgba(138,90,40,.25)}
 .ck{position:relative;width:84%;aspect-ratio:1}
@@ -386,7 +393,7 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
 @keyframes gstamp{from{opacity:0;scale:1.5}to{opacity:1;scale:1}}
 .gcuts{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:10px}
 .gcut{border:2px solid #d8dde3;background:#f4f6f8;border-radius:12px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font:inherit;box-shadow:var(--shadow)}
-.gcut svg{width:100%}.gcut small{font-size:.5rem;font-weight:700;color:var(--muted)}
+.gcut svg{width:100%}.gcut small{font-size:.6rem;font-weight:700;color:var(--muted)}
 .gcut.used{opacity:.3;box-shadow:none}
 .gbtn{display:block;margin:12px auto 0;padding:13px 22px;border:0;border-radius:999px;background:linear-gradient(135deg,#e0698a,#c0314b);color:#fff;font:inherit;font-weight:700;font-size:1rem;box-shadow:0 6px 16px rgba(192,49,75,.35);cursor:pointer}
 .gbtn[hidden]{display:none}
@@ -412,7 +419,7 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
 .gcol.on{box-shadow:0 0 0 3px var(--wine),var(--shadow);transform:scale(1.12)}
 .gmsg{background:#fffdf8;border-radius:14px;padding:10px 14px;border-left:4px solid #e0698a;margin:6px 0 8px;animation:popin .4s ease both}
 .gmsg b{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.gmsg p{margin:2px 0 0;font-family:var(--f-serif);font-size:1.1rem}
+.gmsg p{margin:2px 0 0;font-family:var(--f-serif);font-size:1.3rem;font-weight:600;line-height:1.3}
 .gmsg[hidden]{display:none}
 .gbig{margin:6px auto;max-width:300px;filter:drop-shadow(0 4px 6px rgba(80,40,10,.3))}
 .gbig svg{display:block;width:100%}
@@ -422,14 +429,28 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
 @keyframes glid{to{transform:rotate(-24deg) translateY(-6px)}}
 .gcnt{text-align:center;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.85rem;color:var(--muted);margin:6px 0 0}
 .gcnt b{font-size:1.4rem;color:var(--wine)}
-.gperf{text-align:center;font-family:var(--f-serif);font-size:1.1rem;margin:2px 0 14px}
+.gperf{text-align:center;font-family:var(--f-serif);font-size:1.3rem;margin:2px 0 14px}
 .gperf[hidden]{display:none}
+/* Superficies que son claras también en modo oscuro: tinta oscura siempre */
+.gal,.gp,.lpaper,.xcert,.sob,.prz,.polaroid,.ticket,.tor,.fbtn,.ttag{--ink:#4a2433;--muted:#80505f;--wine:#8a2f4d;--bg:#fdf1f2;--paper:#fffaf7;color:#4a2433}
+#xagain,#preplay{background:var(--rose)!important;color:#fff!important}
+.xbtn small{opacity:1;text-shadow:0 1px 3px rgba(90,10,40,.75)}
+.xlamp{color:#a8677f}
+.finp{font-family:var(--f-serif);font-size:1.35rem;line-height:1.4;color:var(--ink);text-align:center;margin:12px auto 0;max-width:34ch}
 .tscene{position:relative;width:100%;aspect-ratio:9/13;max-height:70vh;margin:10px auto 8px;border-radius:18px;overflow:hidden;background:linear-gradient(to bottom,#0a0e2c 0,#1a2759 48%,#3b4f93 82%,#5b6fb0 100%);box-shadow:var(--shadow);transition:background 3s}
 .tscene.lit{background:linear-gradient(to bottom,#0c1236 0,#25326b 45%,#4b5e9f 80%,#8190c4 100%)}
 .tsnow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
 .tmoon{position:absolute;right:9%;top:7%;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe8,#f1ddaa);box-shadow:0 0 26px 6px rgba(255,240,190,.3)}
 .thills{position:absolute;left:0;right:0;bottom:0;width:100%;height:24%;z-index:1}
-.ttree{position:absolute;left:18%;width:64%;bottom:26%;aspect-ratio:200/260;z-index:2}
+.ttree{position:absolute;left:18%;width:64%;bottom:26%;aspect-ratio:200/260;z-index:2;transition:left 1.6s ease,width 1.6s ease,bottom 1.6s ease}
+.tscene.lit .ttree,.tscene.big .ttree{left:5%;width:68%;bottom:7%}
+.topen{animation:none!important}
+.topen .glid{transform:translate(16px,-34px) rotate(32deg);opacity:0;transition:transform .8s ease,opacity .8s ease .3s}
+.glid{transform-origin:30px 20px}
+.gcat{transform:translateY(34px);transition:transform .9s cubic-bezier(.3,1.5,.5,1) .35s}
+.topen .gcat{transform:none}
+.topen .ttag{display:none}
+.twb{display:inline-block;margin:4px 0 8px;padding:12px 18px;min-height:46px;border:0;border-radius:999px;background:#ffd56b;color:#4a2433;font-weight:700}
 .ttree svg{display:block;width:100%;height:100%;overflow:visible}
 .bulb{transition:fill .3s}
 .bulb.on{filter:drop-shadow(0 0 3px currentColor);animation:tw 1.6s ease-in-out infinite}
@@ -450,7 +471,7 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
 .tgift{position:absolute;right:6%;bottom:5%;width:23%;z-index:3;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tgift[hidden]{display:none}
 .tgift svg{display:block;width:100%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
-.ttag{position:absolute;right:0;bottom:100%;transform:rotate(-3deg);transform-origin:right bottom;margin-bottom:4px;background:#fffaf0;color:#4a2433;border-radius:8px;padding:4px 8px;font-size:.58rem;font-weight:700;line-height:1.25;width:max-content;max-width:150px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.ttag{position:absolute;right:0;bottom:100%;transform:rotate(-3deg);transform-origin:right bottom;margin-bottom:4px;background:#fffaf0;color:#4a2433;border-radius:8px;padding:4px 8px;font-size:.58rem;font-weight:700;line-height:1.25;width:max-content;max-width:112px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .tgift.pop{animation:popin .9s ease both}
 .tgift.shake{animation:gshake .6s ease}
 @keyframes gshake{15%{transform:rotate(-8deg)}30%{transform:rotate(7deg)}45%{transform:rotate(-6deg)}60%{transform:rotate(5deg)}80%{transform:rotate(-2deg)}}
@@ -946,14 +967,15 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
         luces:"¡Se encendieron las luces!",
         gift:"No abrir hasta el 25",
         pistas:["¡Todavía no! Es del 25, mi curiosa.","Shhh… ya sé que lo estás agitando.","Prometo que vale la espera.","Bueno, una pista: hay música, hay recuerdos y hay mucho de nosotros.","Ya, no más pistas. Paciencia, mi niña pequeña."],
-        fin:"Ya casi es Navidad, mi niña pequeña. Cuelgas cada adorno con tanto cariño que el árbol se ve más lindo que cualquiera. El regalo te está esperando, y yo también."
+        regalo:{t:"¡Miau!",x:"La que se movía adentro era tu gatita. Se escondió para darte una sorpresa: esta noche ella reparte los regalos, y necesita que la ayudes a volar.",b:"Volar con la gatita"},
+        fin:"Ya casi es Navidad, mi niña pequeña. Colgaste cada adorno con tanto cariño que quedó el árbol más lindo de todos. El regalo te está esperando, y yo también."
       },
       texto:[]
     },
     24:{
       titulo:"Galletas chuecas",
       gall:{
-        intro:"Nochebuena, y esta cocina huele a canela. Te prometí que algún día horneábamos galletas aunque nos salieran chuecas. Pues hoy las hacemos, tú y yo. Sin recetas serias.",
+        intro:"Nochebuena, y esta cocina huele a canela. Te prometí que algún día hornearíamos galletas, aunque nos salieran chuecas. Pues hoy las hacemos, tú y yo. Sin recetas serias.",
         ings:[
           {e:"🌾",n:"Harina",t:"La base de todo. Como tú en mi vida."},
           {e:"🥚",n:"Huevo",t:"Uno solo, que si no nos pasamos."},
@@ -1171,6 +1193,13 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
     paint();
   }
   var escToken=0;
+  function finTxt(t){var i=t.indexOf('. ');if(i<0)return '<p class="rfinal"><b>'+t+'</b></p>';return '<p class="rfinal"><b>'+t.slice(0,i+1)+'</b></p><p class="finp">'+t.slice(i+2)+'</p>'}
+  // si cambia de app o bloquea el celular, la música se detiene y vuelve al regresar
+  document.addEventListener('visibilitychange',function(){
+    Array.prototype.forEach.call(document.querySelectorAll('#dlg audio[loop]'),function(a){
+      if(document.hidden){if(!a.paused){a.__res=true;a.pause()}}
+      else if(a.__res){a.__res=false;var p=a.play();if(p&&p.catch)p.catch(function(){})}
+    })});
   function burstInto(id){
     var b=document.getElementById(id);
     for(var i=0;i<22;i++){
@@ -1509,17 +1538,18 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
     root.innerHTML=
       '<button type="button" class="cmute" id="gmute" aria-label="Música" aria-pressed="false">♪</button>'+
       '<section class="gst" data-s="0"><h3>La masa</h3><p class="gsub" id="g0t">Toca cada ingrediente para echarlo al bowl.</p>'+
-      '<div class="gbowl" id="gbowl"><svg viewBox="0 0 200 130" aria-hidden="true"><ellipse cx="100" cy="122" rx="62" ry="6" fill="rgba(80,40,20,.18)"/><path d="M14 52Q14 116 100 116Q186 116 186 52Z" fill="#f8f1e6" stroke="#dccbb0" stroke-width="3"/><path d="M30 80Q40 104 100 106" fill="none" stroke="#e9ddc8" stroke-width="5" stroke-linecap="round"/><ellipse id="gdo" cx="100" cy="64" rx="6" ry="3" fill="#fbf3dc" style="transform-origin:100px 64px"/><ellipse cx="100" cy="52" rx="86" ry="14" fill="none" stroke="#dccbb0" stroke-width="4"/></svg><div class="ghint" id="ghint" hidden>Arrastra el dedo en círculos sobre la masa 👆</div></div>'+
+      '<div class="gbowl" id="gbowl"><svg viewBox="0 0 200 130" aria-hidden="true"><defs><linearGradient id="gbw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#ecdcc2"/></linearGradient></defs><ellipse cx="100" cy="121" rx="64" ry="6" fill="rgba(80,40,20,.2)"/><ellipse cx="100" cy="52" rx="86" ry="15" fill="#e3d0b1" stroke="#cdb590" stroke-width="3"/><g id="gdg" style="transform-origin:100px 56px"><ellipse id="gdo" cx="100" cy="56" rx="0" ry="0" fill="#fbf3dc"/><path id="gsw" d="M62 42Q82 28 104 36T140 40" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0"/></g><path d="M14 52A86 15 0 0 0 186 52Q184 116 100 116Q16 116 14 52Z" fill="url(#gbw)" stroke="#cdb590" stroke-width="3" stroke-linejoin="round"/><path d="M30 78Q42 102 74 108" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/><path d="M100 98C88 90 86 82 91 79C95 77 98 79 100 82C102 79 105 77 109 79C114 82 112 90 100 98Z" fill="#e0698a"/></svg><div class="ghint" id="ghint" hidden>Arrastra el dedo en círculos sobre la masa 👆</div></div>'+
       '<div class="gings" id="gings">'+ingHtml+'</div><div class="gbar" id="gbar0" hidden><i></i></div><p class="gtxt" id="gtxt0" role="status"></p></section>'+
       '<section class="gst" data-s="1" hidden><h3>Cortamos formitas</h3><p class="gsub">Elige un cortador y toca para cortar. Si salen chuecas, mejor.</p><div class="gdough" id="gdough">'+slotHtml+'</div><div class="gcuts" id="gcuts">'+cutHtml+'</div><button type="button" class="gbtn" id="gtoOven" hidden>Llevarlas al horno →</button></section>'+
       '<section class="gst" data-s="2" hidden><h3>Al horno</h3><p class="gsub" id="g2t">Meteremos la bandeja y esperaremos juntos.</p><div class="goven" id="goven"><div class="gknobs"><i></i><i></i><i></i></div><div class="gwin" id="gwin"><div class="gglow" id="gglow"></div><div class="gtray" id="gtray"></div></div><div class="gdoor"></div></div><div class="gbar" id="gbar2" hidden><i></i></div><button type="button" class="gbtn" id="gbake">Hornear (7 segundos)</button><button type="button" class="gbtn" id="gtoDec" hidden>A decorar →</button></section>'+
       '<section class="gst" data-s="3" hidden><h3>Glaseado</h3><p class="gsub">Elige un color y toca una galleta para decorarla. Cada una guarda algo para ti.</p><div class="gcols" id="gcols">'+palHtml+'</div><div class="gdec" id="gdec"></div><div class="gmsg" id="gmsg" hidden role="status"></div><p class="jcount" id="gcount">Decoradas: 0 de 6</p><button type="button" class="gbtn" id="gtoBig" hidden>Falta una, la más importante →</button></section>'+
-      '<section class="gst" data-s="4" hidden><h3>La galleta de los dos</h3><p class="gsub" id="g4t">Esta no tiene cortador. La hacemos a mano.</p><div class="gbig" id="gbig"></div><button type="button" class="gbtn" id="gbigBtn">Decorar con glaseado ✨</button><div id="gfin" hidden></div></section>';
+      '<section class="gst" data-s="4" hidden><h3>La galleta de los dos</h3><p class="gsub" id="g4t">Esta no tiene cortador. La hacemos a mano.</p><div class="gbig" id="gbig"></div><div class="gname" id="gname" hidden><label for="gnin">Tu mensaje con glaseado</label><input id="gnin" type="text" maxlength="18" autocomplete="off" placeholder="Escribe algo con glaseado"><button type="button" id="gnb">Escribir</button></div><button type="button" class="gbtn" id="gbigBtn">Decorar con glaseado ✨</button><div id="gfin" hidden></div></section>';
     var mute=document.getElementById('gmute');
     mute.addEventListener('click',function(e){e.stopPropagation();started=true;music(!musOn)});
     setStep(0);
     // ---- etapa 0: ingredientes y amasado
-    var bowl=document.getElementById('gbowl'), dough=document.getElementById('gdo'), txt0=document.getElementById('gtxt0'), added=0, kneading=false, dist=0, lastP=null, bar0=document.getElementById('gbar0'), hint=document.getElementById('ghint'), g0t=document.getElementById('g0t');
+    var bowl=document.getElementById('gbowl'), dough=document.getElementById('gdo'), dg=document.getElementById('gdg'), txt0=document.getElementById('gtxt0'), added=0, kneading=false, dist=0, lastP=null, bar0=document.getElementById('gbar0'), hint=document.getElementById('ghint'), g0t=document.getElementById('g0t');
+    function puff(){for(var i=0;i<9;i++){var e=document.createElement('i');e.className='gpuff';e.style.left='calc(50% - 7px)';e.style.top='34%';bowl.appendChild(e);(function(e){var x=(Math.random()-.5)*150,y=-20-Math.random()*50;e.animate([{transform:'scale(.4)',opacity:.95},{transform:'translate('+x+'px,'+y+'px) scale('+(1+Math.random()*1.4)+')',opacity:0}],{duration:700+Math.random()*400,easing:'ease-out'}).onfinish=function(){e.remove()}})(e)}}
     var doughCols=['#fbf3dc','#f8ecc7','#f4e1ad','#f2d99f','#efd09a'];
     Array.prototype.forEach.call(root.querySelectorAll('.ging'),function(b){
       b.addEventListener('click',function(){
@@ -1528,14 +1558,14 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
         var dx=br.left+br.width/2-(r.left+r.width/2), dy=br.top+br.height*.4-(r.top+r.height/2);
         var an=f.animate([{transform:'translate(-50%,-50%) translate(0,0) scale(1.2)'},{transform:'translate(-50%,-50%) translate('+(dx*.5)+'px,'+(dy-60)+'px) scale(1)',offset:.5},{transform:'translate(-50%,-50%) translate('+dx+'px,'+dy+'px) scale(.5)',opacity:.9}],{duration:650,easing:'ease-in'});
         an.onfinish=function(){f.remove();added++;plop();vib(15);txt0.textContent=o.e+' '+o.t;
-          dough.setAttribute('rx',6+added*15);dough.setAttribute('ry',3+added*6.5);dough.setAttribute('fill',doughCols[added-1]);bowl.classList.remove('bump');void bowl.offsetWidth;bowl.classList.add('bump');
+          dough.setAttribute('rx',18+added*12);dough.setAttribute('ry',10+added*5);if(added>2)document.getElementById('gsw').setAttribute('opacity','.55');puff();dough.setAttribute('fill',doughCols[added-1]);bowl.classList.remove('bump');void bowl.offsetWidth;bowl.classList.add('bump');
           if(added===G.ings.length){setTimeout(function(){g0t.textContent='Ahora amasa con ganas, ¡sin miedo!';hint.hidden=false;bar0.hidden=false;kneading=true;bowl.classList.add('knead')},900)}};
       });
     });
     bowl.addEventListener('pointerdown',function(e){if(!kneading)return;e.preventDefault();lastP=[e.clientX,e.clientY];try{bowl.setPointerCapture(e.pointerId)}catch(x){}});
     bowl.addEventListener('pointermove',function(e){
       if(!kneading||!lastP)return; var dx=e.clientX-lastP[0], dy=e.clientY-lastP[1]; lastP=[e.clientX,e.clientY]; var d=Math.sqrt(dx*dx+dy*dy); if(!d)return; dist+=d; hint.hidden=true;
-      var ph=dist/16; dough.style.transform='scale('+(1+.1*Math.sin(ph))+','+(1-.14*Math.sin(ph))+') rotate('+Math.sin(ph/3)*4+'deg)';
+      var ph=dist/16; dg.style.transform='scale('+(1+.1*Math.sin(ph))+','+(1-.14*Math.sin(ph))+') rotate('+Math.sin(ph/3)*4+'deg)';
       var pc=Math.min(1,dist/1700); bar0.firstChild.style.width=(pc*100)+'%'; if(Math.floor(dist/260)!==Math.floor((dist-d)/260)){noise(.12,.05,1200);vib(8)}
       if(pc>=1){kneading=false;lastP=null;bowl.classList.remove('knead');txt0.textContent='¡Lista la masa! Está suavecita, como tú.';pop(2);burstInto('gburst');setTimeout(function(){if(isAlive())setStep(1)},1500)}
     });
@@ -1595,21 +1625,23 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
     });
     document.getElementById('gtoBig').addEventListener('click',function(){
       var m=function(tx){return '<g transform="'+tx+'"><path d="'+SH.muneco.d+'" fill="#d9964a" stroke="#a8662a" stroke-width="3" stroke-linejoin="round"/><path d="'+SH.muneco.d+'" fill="none" stroke="rgba(255,236,190,.4)" stroke-width="5" stroke-linejoin="round" transform="translate(50 50) scale(.84) translate(-50 -50)"/></g>'};
-      document.getElementById('gbig').innerHTML='<svg viewBox="0 0 210 118" aria-label="Dos muñequitos de galleta tomados de la mano"><rect x="88" y="37" width="36" height="12" rx="5" fill="#d9964a" stroke="#a8662a" stroke-width="3"/><rect x="90" y="40" width="32" height="6" fill="#d9964a"/>'+m('translate(2 4) scale(1.05) rotate(-3 50 50)')+m('translate(103 4) scale(1.05) rotate(3 50 50)')+'<g id="gbigice"></g></svg>'; setStep(4);
+      document.getElementById('gbig').innerHTML='<svg viewBox="0 0 210 142" aria-label="Dos muñequitos de galleta tomados de la mano"><rect x="88" y="37" width="36" height="12" rx="5" fill="#d9964a" stroke="#a8662a" stroke-width="3"/><rect x="90" y="40" width="32" height="6" fill="#d9964a"/>'+m('translate(2 4) scale(1.05) rotate(-3 50 50)')+m('translate(103 4) scale(1.05) rotate(3 50 50)')+'<g id="gbigice"></g></svg>'; setStep(4);
     });
     // ---- etapa 4: la galleta de los dos
     var bigDone=false;
     document.getElementById('gbigBtn').addEventListener('click',function(){
       if(bigDone)return; bigDone=true; this.hidden=true; kick(); var gi=document.getElementById('gbigice'), D='#4a2433';
-      gi.innerHTML='<g stroke="#fffaf0" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M44 25Q50 31 56 25" /><path d="M146 25Q152 31 158 25"/></g><g fill="'+D+'"><circle cx="45" cy="26" r="2.6"/><circle cx="55" cy="26" r="2.6"/><circle cx="147" cy="26" r="2.6"/><circle cx="157" cy="26" r="2.6"/></g><g fill="#e0364f"><circle cx="57" cy="57" r="3.6"/><circle cx="57" cy="69" r="3.6"/><circle cx="158" cy="57" r="3.6"/><circle cx="158" cy="69" r="3.6"/></g><path d="M105 41C96 34 95 28 99 26C102 24 104 27 105 29C106 27 108 24 111 26C115 28 114 34 105 41Z" fill="#e0364f" class="gbh"/><text x="105" y="108" text-anchor="middle" font-size="12" fill="#fffaf0" stroke="#8a4a1a" stroke-width=".6" font-weight="700" letter-spacing="2">F + G</text>';
+      gi.innerHTML='<g stroke="#fffaf0" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M46 32Q50 37 54 32" /><path d="M148 32Q152 37 156 32"/></g><g fill="'+D+'"><circle cx="45" cy="26" r="2.6"/><circle cx="55" cy="26" r="2.6"/><circle cx="147" cy="26" r="2.6"/><circle cx="157" cy="26" r="2.6"/></g><g fill="#e0364f"><circle cx="57" cy="57" r="3.6"/><circle cx="57" cy="69" r="3.6"/><circle cx="158" cy="57" r="3.6"/><circle cx="158" cy="69" r="3.6"/></g><path d="M105 41C96 34 95 28 99 26C102 24 104 27 105 29C106 27 108 24 111 26C115 28 114 34 105 41Z" fill="#e0364f" class="gbh"/><rect x="30" y="112" width="150" height="27" rx="11" fill="#b06a2c" stroke="#7d4519" stroke-width="2.5"/><rect x="35" y="116.5" width="140" height="18" rx="7" fill="none" stroke="#fffaf0" stroke-width="1.2" stroke-dasharray="4 3" opacity=".8"/><text x="105" y="130" text-anchor="middle" font-size="12.500" fill="#fffaf0" font-weight="700" letter-spacing="2" id="gbt">F + G</text>';
       [523,659,784,1047].forEach(function(f,i){setTimeout(function(){tone(f,1.4,.12)},i*150)}); vib([40,60,40,60,120]); burstInto('gburst');
+      var gn=document.getElementById('gname'), gi2=document.getElementById('gnin'); gn.hidden=false; document.getElementById('g4t').textContent='Quedó linda. ¿Le escribimos algo encima?';
+      function wr(){var v=gi2.value.trim();if(!v)return;var t=document.getElementById('gbt');t.textContent=v;t.setAttribute('letter-spacing',v.length>10?'.5':'1.5');t.setAttribute('font-size',v.length>13?'11':'12.5');gi2.blur();pop(3);burstInto('gburst');document.getElementById('g4t').textContent='Ya quedó escrito, y con azúcar no se borra.'}
+      document.getElementById('gnb').addEventListener('click',wr); gi2.addEventListener('keydown',function(e){if(e.key==='Enter')wr()});
       var cup=G.cupon;
       setTimeout(function(){if(!isAlive())return; var fin=document.getElementById('gfin'); fin.hidden=false;
         fin.innerHTML='<div class="gtin"><svg viewBox="0 0 200 120" aria-hidden="true"><ellipse cx="100" cy="112" rx="70" ry="6" fill="rgba(80,40,20,.2)"/><rect x="34" y="44" width="132" height="64" rx="8" fill="#c0314b"/><rect x="34" y="44" width="132" height="14" fill="#a82740"/><g class="gtlid"><rect x="28" y="30" width="144" height="18" rx="8" fill="#e0526e"/><rect x="94" y="30" width="12" height="18" fill="#ffd56b"/></g><path d="M100 74Q82 56 86 52T100 62Q114 48 114 52T100 74Z" fill="#ffd56b"/><rect x="64" y="78" width="72" height="22" rx="4" fill="#fffaf0"/><text x="100" y="93" text-anchor="middle" font-size="7" fill="#8a2d46" font-weight="700">Para Fran, con amor</text></svg></div>'+
           '<p class="gcnt" id="gcnt">Galletas chuecas: <b id="gcn">0</b> de 7</p><p class="gperf" id="gperf" hidden>Ninguna salió igual. Todas quedaron perfectas.</p>'+
           '<div class="ticket"><div class="main"><small>'+cup.pre.toUpperCase()+'</small><strong>'+cup.titulo+'</strong><em>'+cup.detalle+'</em></div><div class="stub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 16.3 3 13.3 3 10.2 3 7.7 4.9 6 7.1 6c1.8 0 3.7 1 4.9 2.9C13.2 7 15.1 6 16.9 6 19.1 6 21 7.7 21 10.2c0 3.1-2 6.1-9 10.8z" fill="#cf5f7e"/></svg></div></div>'+
-          '<p class="rfinal"><b>'+G.fin+'</b></p>';
-        try{fin.scrollIntoView({behavior:'smooth',block:'start'})}catch(x){}
+          finTxt(G.fin);
         var n=0,iv=setInterval(function(){if(!isAlive()){clearInterval(iv);return}n++;document.getElementById('gcn').textContent=n;tone(660+n*70,.3,.08);if(n>=7){clearInterval(iv);document.getElementById('gperf').hidden=false;burstInto('gburst')}},420);timers.push(iv);
       },1600);
     });
@@ -1617,7 +1649,7 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
   function initArbol(A){
     var scene=document.getElementById('tscene'), tree=document.getElementById('ttree'), orns=document.getElementById('torns'), tray=document.getElementById('ttray'), cnt=document.getElementById('tcount'),
         card=document.getElementById('twish'), twt=document.getElementById('twt'), gift=document.getElementById('tgift'), tag=document.getElementById('ttag'), mus=document.getElementById('tmus'), mute=document.getElementById('tmute'),
-        bulbs=document.getElementById('tbulbs'), star=document.getElementById('tstar'), glow=document.getElementById('tglow'), cv=document.getElementById('tsnow'),
+        bulbs=document.getElementById('tbulbs'), star=document.getElementById('tstar'), glow=document.getElementById('tglowc'), cv=document.getElementById('tsnow'),
         slots=[[100,70],[82,100],[118,104],[68,134],[100,128],[134,136],[52,176],[86,166],[118,172],[150,180]], used={}, placed=0, N=A.adornos.length, lit=false, taps=0, musOn=false, started=false, vt=null, snowN=60;
     var pts=[];for(var k=0;k<10;k++){var a=-Math.PI/2+k*Math.PI/5;pts.push((100+14*Math.cos(a)).toFixed(1)+','+(30+14*Math.sin(a)).toFixed(1));pts.push((100+6*Math.cos(a+Math.PI/10)).toFixed(1)+','+(30+6*Math.sin(a+Math.PI/10)).toFixed(1))}
     star.setAttribute('points',pts.join(' '));
@@ -1631,16 +1663,21 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
     function music(on){musOn=on;mute.setAttribute('aria-pressed',on?'true':'false');mute.classList.toggle('on',on);if(on){try{mus.volume=0;var pr=mus.play();if(pr&&pr.catch)pr.catch(function(){});fade(.6)}catch(e){}}else{fade(0);setTimeout(function(){if(!musOn)try{mus.pause()}catch(e){}},1600)}}
     function kick(){if(!started){started=true;music(true)}}
     mute.addEventListener('click',function(e){e.stopPropagation();started=true;music(!musOn)});
+    var ct=null, KEY='arbol23', opened=false, tagN=null;
     card.addEventListener('click',function(){card.hidden=true});
-    function show(t){twt.textContent=t;card.hidden=false}
+    function show(t,stay){clearTimeout(ct);twt.textContent=t;card.hidden=false;card.style.animation='none';void card.offsetWidth;card.style.animation='';if(!stay)ct=setTimeout(function(){card.hidden=true},6500)}
+    function store(){try{localStorage.setItem(KEY,JSON.stringify({v:1,used:used}))}catch(e){}}
     function left(){var d=new Date(2026,11,25,0,0,0)-new Date();if(d<=0)return null;var h=Math.floor(d/36e5),dd=Math.floor(h/24);return dd>0?(dd+(dd===1?' día ':' días ')+(h%24)+' h'):(h+' h '+Math.floor(d%36e5/6e4)+' min')}
-    function tagTxt(){var l=left();tag.textContent=l?A.gift+' · faltan '+l:'¡Feliz Navidad! Ya puedes abrirlo'}
-    function place(k,si){
-      if(used[k]!==undefined)return; used[k]=si; var o=A.adornos[k], b=document.createElement('button'); b.type='button'; b.className='orn'; b.innerHTML=o.h; b.setAttribute('aria-label',o.n+': '+o.t);
+    function tagTxt(){if(opened)return;var l=left();tag.textContent=l?A.gift+'. Faltan '+l:'¡Feliz Navidad! Ya puedes abrirlo'}
+    function hang(k,si){
+      used[k]=si; var o=A.adornos[k], b=document.createElement('button'); b.type='button'; b.className='orn'; b.innerHTML=o.h; b.setAttribute('aria-label',o.n+': '+o.t);
       b.style.left=(slots[si][0]/200*100)+'%'; b.style.top=(slots[si][1]/260*100)+'%'; orns.appendChild(b);
       b.addEventListener('click',function(){kick();show(o.t);tone(900,.6,.08)});
       var tb=tray.children[k]; tb.disabled=true; tb.classList.add('used');
-      placed++; cnt.textContent='Adornos colgados: '+placed+' de '+N; kick(); show(o.t); tone(660+placed*55,.9,.13); tone(1320+placed*60,.5,.05); vib(18); burstInto('tburst');
+      placed++; cnt.textContent='Adornos colgados: '+placed+' de '+N;
+    }
+    function place(k,si){
+      if(used[k]!==undefined)return; hang(k,si); store(); var o=A.adornos[k]; kick(); show(o.t); tone(660+placed*55,.9,.13); tone(1320+placed*60,.5,.05); vib(18); burstInto('tburst');
       if(placed===N)finale();
     }
     function freeSlot(){for(var i=0;i<slots.length;i++){var u=false;for(var k in used)if(used[k]===i)u=true;if(!u)return i}return -1}
@@ -1665,15 +1702,28 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
     });
     function finale(){
       setTimeout(function(){
-        if(!document.body.contains(scene))return; card.hidden=true; lit=true; tray.classList.add('done'); snowN=130; show('✨ '+A.luces);
+        if(!document.body.contains(scene))return; card.hidden=true; lit=true; tray.classList.add('done'); scene.classList.add('lit'); snowN=130; show('✨ '+A.luces);
         var bs=bulbs.querySelectorAll('.bulb'); Array.prototype.forEach.call(bs,function(c,i){setTimeout(function(){c.setAttribute('fill',c.getAttribute('data-c'));c.classList.add('on');tone(700+i*35,.25,.05)},i*110)});
-        setTimeout(function(){star.setAttribute('fill','#ffe27a');star.classList.add('on');glow.setAttribute('opacity','1');scene.classList.add('lit');burstInto('tburst');[523,659,784,1047].forEach(function(f,i){setTimeout(function(){tone(f,1.6,.13)},i*140)});vib([40,60,40,60,160])},bs.length*110+300);
+        setTimeout(function(){star.setAttribute('fill','#ffe27a');star.classList.add('on');glow.setAttribute('opacity','1');burstInto('tburst');[523,659,784,1047].forEach(function(f,i){setTimeout(function(){tone(f,1.6,.13)},i*140)});vib([40,60,40,60,160])},bs.length*110+300);
         setTimeout(function(){tagTxt();gift.hidden=false;gift.classList.add('pop');card.hidden=true},bs.length*110+1800);
         setTimeout(function(){var e=document.getElementById('tend');e.hidden=false;burstInto('tburst');try{e.scrollIntoView({behavior:'smooth',block:'center'})}catch(x){}},bs.length*110+3600);
       },1600);
     }
+    function openGift(){
+      opened=true; gift.classList.remove('shake','pop'); gift.classList.add('topen'); gift.setAttribute('aria-label','Regalo abierto: tu gatita');
+      noiseMeow(); [784,988,1175,1568].forEach(function(f,i){setTimeout(function(){tone(f,1.2,.11)},300+i*130)}); vib([40,50,40,50,140]); burstInto('tburst'); card.hidden=true;
+      setTimeout(function(){show(A.regalo.t+' '+A.regalo.x,true);var b=document.createElement('button');b.type='button';b.className='twb';b.textContent=A.regalo.b+' →';b.addEventListener('click',function(e){e.stopPropagation();try{mus.pause()}catch(x){}openDay(25);try{dlg.scrollTop=0}catch(x){}});twt.appendChild(document.createElement('br'));twt.appendChild(b)},1300);
+    }
+    function noiseMeow(){var c=ctx();if(!c)return;try{var o=c.createOscillator(),gn=c.createGain();o.type='triangle';o.frequency.setValueAtTime(780,c.currentTime);o.frequency.exponentialRampToValueAtTime(460,c.currentTime+.38);gn.gain.setValueAtTime(0,c.currentTime);gn.gain.linearRampToValueAtTime(.12,c.currentTime+.05);gn.gain.exponentialRampToValueAtTime(.0005,c.currentTime+.42);o.connect(gn);gn.connect(c.destination);o.start();o.stop(c.currentTime+.45)}catch(e){}}
+    // el árbol ya armado se conserva para cuando vuelva el 25 a abrir el regalo
+    function lightNow(){lit=true;tray.classList.add('done');scene.classList.add('lit');snowN=130;Array.prototype.forEach.call(bulbs.querySelectorAll('.bulb'),function(c){c.setAttribute('fill',c.getAttribute('data-c'));c.classList.add('on')});star.setAttribute('fill','#ffe27a');star.classList.add('on');glow.setAttribute('opacity','1');tagTxt();gift.hidden=false;document.getElementById('tend').hidden=false}
+    document.getElementById('tagain').addEventListener('click',function(){try{localStorage.removeItem(KEY)}catch(e){}try{mus.pause()}catch(e){}openDay(23)});
+    tagN=setInterval(function(){if(!document.body.contains(scene)||!dlg.open){clearInterval(tagN);return}tagTxt()},20000);
+    try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&sv.v===1&&sv.used){for(var sk in sv.used)if(A.adornos[sk]&&slots[sv.used[sk]]&&used[sk]===undefined)hang(+sk,sv.used[sk]);if(placed===N)lightNow()}}catch(e){}
     gift.addEventListener('click',function(){
-      kick(); gift.classList.remove('shake'); void gift.offsetWidth; gift.classList.add('shake'); [1568,1760,1568,2093].forEach(function(f,i){setTimeout(function(){tone(f,.18,.07)},i*70)}); vib([30,40,30]);
+      if(opened)return; kick();
+      if(!left()||(preview()&&taps>=A.pistas.length)){openGift();return}
+      gift.classList.remove('shake'); void gift.offsetWidth; gift.classList.add('shake'); [1568,1760,1568,2093].forEach(function(f,i){setTimeout(function(){tone(f,.18,.07)},i*70)}); vib([30,40,30]);
       var l=left(), t=A.pistas[Math.min(taps,A.pistas.length-1)]; if(taps>=A.pistas.length&&l)t='Faltan '+l+' para Navidad. Paciencia, mi curiosa.'; taps++; tagTxt(); show(t);
     });
     // nieve
@@ -1687,8 +1737,10 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
       g.clearRect(0,0,W,H); g.fillStyle='#fff';
       for(var i=0;i<snowN;i++){var f=fl[i];f.y+=f.v*dt*(lit?1.25:1)*(1+f.r*.3);f.s+=dt;if(f.y>1.02){f.y=-.02;f.x=Math.random()}
         g.globalAlpha=f.a;g.beginPath();g.arc((f.x+Math.sin(f.s)*.015)*W,f.y*H,f.r,0,6.283);g.fill()}
+      if(lit){fz+=dt;if(fz>6)fz=0;if(fz<.9){var q=fz/.9,x0=W*(.95-q*.8),y0=H*(.05+q*.16),gr=g.createLinearGradient(x0,y0,x0+60,y0-14);gr.addColorStop(0,'rgba(255,245,200,1)');gr.addColorStop(1,'rgba(255,245,200,0)');g.globalAlpha=Math.sin(q*3.14);g.strokeStyle=gr;g.lineWidth=2.4;g.lineCap='round';g.beginPath();g.moveTo(x0,y0);g.lineTo(x0+60,y0-14);g.stroke()}}
       g.globalAlpha=1; requestAnimationFrame(loop);
     }
+    var fz=2;
     requestAnimationFrame(loop);
   }
   function initExtra(X){
@@ -2092,7 +2144,7 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
       if(c.gall){var G=c.gall;
         h+='<p class="jintro">'+G.intro+'</p><div class="gsteps" id="gsteps"></div><div class="gal" id="gal"></div><div id="gburst" class="burst" aria-hidden="true"></div><audio id="gmus" src="fotos/dia24.mp3" loop preload="auto"></audio>'}
       if(c.arbol){var A=c.arbol;
-        h+='<p class="jintro">'+A.intro+'</p><div class="tscene" id="tscene"><canvas class="tsnow" id="tsnow"></canvas><div class="tmoon" aria-hidden="true"></div><svg class="thills" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30V12Q25 4 50 10T100 8V30Z" fill="#e9eefb"/><path d="M0 30V20Q30 14 55 19T100 16V30Z" fill="#cfd9f1"/></svg><div class="ttree" id="ttree"><svg viewBox="0 0 200 260" aria-hidden="true"><defs><linearGradient id="tg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7a4b"/><stop offset="1" stop-color="#1d5a37"/></linearGradient><radialGradient id="tglow"><stop offset="0" stop-color="#fff3b0" stop-opacity=".9"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></radialGradient></defs><rect x="88" y="200" width="24" height="34" rx="3" fill="#6b4226"/><g stroke="#276b43" stroke-width="12" stroke-linejoin="round" fill="url(#tg1)"><polygon points="100,34 142,100 58,100"/><polygon points="100,70 160,154 40,154"/><polygon points="100,112 176,208 24,208"/></g><g fill="none" stroke="#e8f0ff" stroke-width="3" stroke-linecap="round" opacity=".75"><path d="M64 98Q82 104 100 98T136 98"/><path d="M48 152Q74 160 100 152T152 152"/><path d="M30 204Q64 214 100 204T170 204"/></g><g id="tbulbs"></g><circle id="tglow" cx="100" cy="30" r="46" fill="url(#tglow)" opacity="0"/><polygon id="tstar" points="" fill="#5a5a66"/></svg><div id="torns"></div></div><button type="button" class="tgift" id="tgift" hidden aria-label="Regalo, no abrir hasta el 25"><svg viewBox="0 0 60 56" aria-hidden="true"><rect x="4" y="22" width="52" height="32" rx="3" fill="#cf3d68"/><rect x="2" y="14" width="56" height="12" rx="3" fill="#e0527f"/><rect x="26" y="14" width="8" height="40" fill="#ffd56b"/><path d="M30 14Q16 0 12 10T30 14Q44 0 48 10T30 14Z" fill="#ffd56b"/></svg><span class="ttag" id="ttag"></span></button><button type="button" class="cmute" id="tmute" aria-label="Música" aria-pressed="false">♪</button><div class="cwish" id="twish" hidden role="status"><p id="twt"></p><small>Toca para cerrar</small></div><div class="ttray" id="ttray" role="group" aria-label="'+A.tray+'">'+A.adornos.map(function(o,k){return '<button type="button" class="tor" data-k="'+k+'" aria-label="'+o.n+'">'+o.h+'</button>'}).join('')+'</div></div><p class="jcount" id="tcount" aria-live="polite">Adornos colgados: 0 de '+A.adornos.length+'</p><div id="tend" hidden><p class="rfinal"><b>'+A.fin+'</b></p></div><div id="tburst" class="burst" aria-hidden="true"></div><audio id="tmus" src="fotos/dia23.mp3" loop preload="auto"></audio>'}
+        h+='<p class="jintro">'+A.intro+'</p><div class="tscene" id="tscene"><canvas class="tsnow" id="tsnow"></canvas><div class="tmoon" aria-hidden="true"></div><svg class="thills" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30V12Q25 4 50 10T100 8V30Z" fill="#e9eefb"/><path d="M0 30V20Q30 14 55 19T100 16V30Z" fill="#cfd9f1"/></svg><div class="ttree" id="ttree"><svg viewBox="0 0 200 260" aria-hidden="true"><defs><linearGradient id="tg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7a4b"/><stop offset="1" stop-color="#1d5a37"/></linearGradient><radialGradient id="tglow"><stop offset="0" stop-color="#fff3b0" stop-opacity=".9"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></radialGradient></defs><rect x="88" y="200" width="24" height="34" rx="3" fill="#6b4226"/><g stroke="#276b43" stroke-width="12" stroke-linejoin="round" fill="url(#tg1)"><polygon points="100,34 142,100 58,100"/><polygon points="100,70 160,154 40,154"/><polygon points="100,112 176,208 24,208"/></g><g fill="none" stroke="#e8f0ff" stroke-width="3" stroke-linecap="round" opacity=".75"><path d="M64 98Q82 104 100 98T136 98"/><path d="M48 152Q74 160 100 152T152 152"/><path d="M30 204Q64 214 100 204T170 204"/></g><g id="tbulbs"></g><circle id="tglowc" cx="100" cy="30" r="46" fill="url(#tglow)" opacity="0"/><polygon id="tstar" points="" fill="#5a5a66"/></svg><div id="torns"></div></div><button type="button" class="tgift" id="tgift" hidden aria-label="Regalo, no abrir hasta el 25"><svg viewBox="0 0 60 56" aria-hidden="true" style="overflow:visible"><defs><clipPath id="gcc"><rect x="-10" y="-60" width="80" height="84"/></clipPath></defs><rect x="4" y="18" width="52" height="8" fill="#8f1f42"/><g clip-path="url(#gcc)"><g class="gcat"><path d="M17 6L16 -8L25 0Z M43 6L44 -8L35 0Z" fill="#d9d2cc"/><ellipse cx="30" cy="12" rx="15" ry="14" fill="#d9d2cc"/><path d="M17 0Q30 -28 46 -12Q38 -8 43 0Z" fill="#d12b45"/><rect x="15" y="-3" width="30" height="5" rx="2.5" fill="#fff"/><circle cx="46" cy="-12" r="4" fill="#fff"/><circle cx="24" cy="10" r="2.2" fill="#2b1b14"/><circle cx="36" cy="10" r="2.2" fill="#2b1b14"/><path d="M28 14.500h4l-2 2.500Z" fill="#f08ba4"/><path d="M21 15L12 13M21 17L13 18M39 15L48 13M39 17L47 18" stroke="#7a6a66" stroke-width=".8"/></g></g><rect x="4" y="22" width="52" height="32" rx="3" fill="#cf3d68"/><rect x="26" y="22" width="8" height="32" fill="#ffd56b"/><g class="glid"><rect x="2" y="14" width="56" height="12" rx="3" fill="#e0527f"/><rect x="26" y="14" width="8" height="12" fill="#ffd56b"/><path d="M30 14Q16 0 12 10T30 14Q44 0 48 10T30 14Z" fill="#ffd56b"/></g></svg><span class="ttag" id="ttag"></span></button><button type="button" class="cmute" id="tmute" aria-label="Música" aria-pressed="false">♪</button><div class="cwish" id="twish" hidden role="status"><p id="twt"></p><small>Toca para cerrar</small></div><div class="ttray" id="ttray" role="group" aria-label="'+A.tray+'">'+A.adornos.map(function(o,k){return '<button type="button" class="tor" data-k="'+k+'" aria-label="'+o.n+'">'+o.h+'</button>'}).join('')+'</div></div><p class="jcount" id="tcount" aria-live="polite">Adornos colgados: 0 de '+A.adornos.length+'</p><div id="tend" hidden>'+finTxt(A.fin)+'<div style="text-align:center"><button type="button" class="peek" id="tagain">Armarlo otra vez</button></div></div><div id="tburst" class="burst" aria-hidden="true"></div><audio id="tmus" src="fotos/dia23.mp3" loop preload="auto"></audio>'}
       if(c.extra){var X=c.extra;
         var ticks='',lbl='';
         for(var ti=0;ti<=20;ti++){var th=Math.PI-ti*Math.PI/20,mj=ti%5===0,r1=104,r0=mj?88:97;ticks+='<line x1="'+(150+r0*Math.cos(th)).toFixed(1)+'" y1="'+(150-r0*Math.sin(th)).toFixed(1)+'" x2="'+(150+r1*Math.cos(th)).toFixed(1)+'" y2="'+(150-r1*Math.sin(th)).toFixed(1)+'" stroke="'+(mj?'#f6e7c1':'#a68fb8')+'" stroke-width="'+(mj?2.4:1.3)+'"/>';
