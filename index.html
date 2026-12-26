@@ -977,6 +977,11 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
   var SPECIAL={25:true,31:true};
 
   var DAYS={
+    31:{
+      titulo:"La película",
+      cine:true,
+      texto:[]
+    },
     1:{
       titulo:"Donde empezó todo",
       foto:"fotos/dia01.jpg",
@@ -1600,6 +1605,7 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
       nextEl=document.getElementById('next'), intro=document.getElementById('intro');
 
   function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+  (function(){var m=/llave=([^&]+)/.exec(location.hash);if(!m)return;try{localStorage.setItem('cine31.llave',decodeURIComponent(m[1]))}catch(e){}var v=location.hash.indexOf('vista-previa')>0;try{history.replaceState(null,'',location.pathname+location.search+(v?'#vista-previa':''))}catch(e){location.hash=v?'vista-previa':''}})();
   function preview(){return location.hash==='#vista-previa'}
   function isOpen(d){
     if(preview()||d<=ALWAYS_OPEN)return true;
@@ -4179,6 +4185,14 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
     function fr(){if(!cv.isConnected)return;var cw=cv.clientWidth,ch=cv.clientHeight;if(cw&&ch){var d=Math.min(2,window.devicePixelRatio||1);if(cv.width!==Math.round(cw*d)||cv.height!==Math.round(ch*d)){cv.width=Math.round(cw*d);cv.height=Math.round(ch*d)}var k=ch*d/420;W=cw/ch*420;g.setTransform(k,0,0,k,0,0);g.globalAlpha=1;var t=(performance.now()-t0)/1000;S.t=t+3;if(S.on)toca=Math.min(1,toca+.05);E[nom](Math.min(t,dur+1))}requestAnimationFrame(fr)}
     requestAnimationFrame(fr);
   }
+  function initCine(){
+    var V='1',box=document.getElementById('cineL');
+    function listo(){if(document.body.contains(box))window.CINE.lobby(box,{preview:preview()})}
+    if(window.CINE&&window.CINE.lobby){listo();return}
+    if(!document.getElementById('cinecss')){var l=document.createElement('link');l.id='cinecss';l.rel='stylesheet';l.href='cine/sala.css?v='+V;document.head.appendChild(l)}
+    var q=['llave','motor','actores','esc1','esc2','esc3','extras','sala'];
+    (function sig(){var n=q.shift();if(!n){listo();return}var e=document.createElement('script');e.src='cine/'+n+'.js?v='+V;e.onload=sig;e.onerror=function(){box.innerHTML='<p class="wait">No pude abrir el cine. Revisa tu internet y vuelve a entrar a este día.</p>'};document.head.appendChild(e)})();
+  }
   function initPeli(M){
     var mus=document.getElementById('pmus'), vids={}, vt=null, cine=document.getElementById('cine'), scr=document.getElementById('cscr'), enter=document.getElementById('penter'), skip=document.getElementById('cskip'), end=document.getElementById('pend'), run=0, tm=null, anim=null;
     function vol(v,ms){clearInterval(vt);var st=mus.volume,k=0,n=Math.max(1,ms/50);vt=setInterval(function(){k++;mus.volume=Math.max(0,Math.min(1,st+(v-st)*k/n));if(k>=n)clearInterval(vt)},50)}
@@ -4453,6 +4467,7 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
       '<p class="dnum">Día '+d+' de '+MESES+'</p>';
     if(c){
       h+='<h2 class="dtitle">'+c.titulo+'</h2>';
+      if(c.cine)h+='<div id="cineL"><p class="wait">Abriendo el cine…</p></div>';
       if(c.rasca){var HV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 16.3 3 13.3 3 10.2 3 7.7 4.9 6 7.1 6c1.8 0 3.7 1 4.9 2.9C13.2 7 15.1 6 16.9 6 19.1 6 21 7.7 21 10.2c0 3.1-2 6.1-9 10.8z" fill="#cf5f7e"/></svg>';
         h+='<p class="rintro">'+c.rasca.intro+'</p><div id="rasca" class="rgrid">'+c.rasca.premios.map(function(p){return '<div class="rbox"><div class="rprize">'+HV+'<span>'+p+'</span></div><canvas aria-label="Cuadro para rascar"></canvas></div>'}).join('')+'</div><div id="rfinal" class="rfinal" hidden><b>¡Ganaste todo!</b><p>'+c.rasca.final+'</p></div><div id="burst" class="burst" aria-hidden="true"></div>'}
       if(c.sopa){h+='<p class="rintro">'+c.sopa.intro+'</p><p class="sprog" id="sprog" aria-live="polite">Encontradas: 0 de '+c.sopa.clues.length+'</p><ol class="sclues" id="sclues">'+c.sopa.clues.map(function(x){return '<li>'+x.q+'</li>'}).join('')+'</ol><div class="sgrid" id="sgrid" role="application" aria-label="Sopa de letras">'+c.sopa.grid.map(function(row,r){return row.split('').map(function(ch,cc){return '<div class="sc" data-r="'+r+'" data-c="'+cc+'">'+ch+'</div>'}).join('')}).join('')+'</div><div id="sfinal" class="rfinal" hidden><b>¡Lo lograste!</b><p>'+c.sopa.final+'</p></div><div id="sburst" class="burst" aria-hidden="true"></div>'}
@@ -4526,6 +4541,7 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
     if(c&&c.frase)initFrase(c.frase);
     if(c&&c.sobres)initSobres(c.sobres);
     if(c&&c.premios)initPremios(c.premios);
+    if(c&&c.cine)initCine();
     if(c&&c.peli)initPeli(c.peli);
     if(c&&c.cielo)initCielo(c.cielo);
     if(c&&c.extra)initExtra(c.extra);
