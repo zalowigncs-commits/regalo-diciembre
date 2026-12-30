@@ -29,7 +29,7 @@ C.escena('a2c',8,{tr:'negro',txt:[[1,5.4,'Me trajo de vuelta a mi lugar.'],[6.4,
  dib:function(t){var g=G(),i;U.cielo('#12060f','#240b18','#3a1022');R(60,200,600,440,10,'#f6ecff');var f=['dia13','dia18e','dia06','dia25g'],n=Math.floor(t/4)%4;g.save();g.beginPath();g.rect(70,210,580,420);g.clip();U.cubre(C.im[f[n]],70,210,580,420,{z:1.05+(t%4)*.02,fy:n===3?.3:.4});g.restore();halo(360,420,560,'#e6dcff',.3+.04*sin(t*9));PO([[-60,-300],[70,-300],[50,900],[-60,900]],'#7a1830');PO([[780,-300],[650,-300],[670,900],[780,900]],'#7a1830');for(i=0;i<5;i++)P.butaca(60+i*150,960,3.4,{c:'#4a1424',del:0});
   var ll=sm(.6,3,t),x=L(-140,250,ll);A.espal('ella',{x:460,y:1120,s:6,cab:-.12*sm(4,5,t),ropa:'morado'});if(t<3.2)A.actor('el',{x:x,y:1130,s:5.600,ropa:'azul',paso:t*9,lat:1,hx:3});else A.espal('el',{x:262,y:1120,s:6.1,cab:.14*sm(4,5,t)});A.molly({x:362,y:1030,s:4.6,pos:'sit',mx:0,my:-1});for(i=0;i<3;i++){R(80+i*200,1090,176,400,34,'#8e1c33');R(94+i*200,1104,148,60,20,'#a93450')}hilo([[180,1100],[300,1060],[420,1100],[560,1064]],{w:5,corre:t*.5,a:sm(4,5,t)});if(t>18){g.globalAlpha=sm(18,19,t)*.78;R(-60,-300,840,1900,0,'#12060f');g.globalAlpha=1}}});
 C.rollos={peli:peli,a2:C.esc};
-C.usa=function(n){C.esc=C.rollos[n];C.BAR=n==='a2'?3.2:3;C.arma()};C.usa('peli');
+C.usa=function(n){C.esc=C.rollos[n];C.BAR=n==='a2'?3.2:n==='adios'?4.5:3;C.arma()};C.usa('peli');
 
 /* ===== LA CAJA DE 2076 (se juega) ===== */
 C.CAJA=[

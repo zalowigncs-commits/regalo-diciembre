@@ -4186,11 +4186,11 @@ dialog::backdrop{background:rgba(60,20,36,.55)}
     requestAnimationFrame(fr);
   }
   function initCine(){
-    var V='2',box=document.getElementById('cineL');
+    var V='3',box=document.getElementById('cineL');
     function listo(){if(document.body.contains(box))window.CINE.lobby(box,{preview:preview()})}
     if(window.CINE&&window.CINE.lobby){listo();return}
     if(!document.getElementById('cinecss')){var l=document.createElement('link');l.id='cinecss';l.rel='stylesheet';l.href='cine/sala.css?v='+V;document.head.appendChild(l)}
-    var q=['llave','motor','actores','esc1','esc2','esc3','esc4','corte','extras','sala'];
+    var q=['llave','motor','actores','esc1','esc2','esc3','esc4','corte','extras','adios','sala'];
     (function sig(){var n=q.shift();if(!n){listo();return}var e=document.createElement('script');e.src='cine/'+n+'.js?v='+V;e.onload=sig;e.onerror=function(){box.innerHTML='<p class="wait">No pude abrir el cine. Revisa tu internet y vuelve a entrar a este día.</p>'};document.head.appendChild(e)})();
   }
   function initPeli(M){
