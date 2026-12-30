@@ -55,10 +55,10 @@ function actor(w,o){
   if(pos==='sit')g.translate(0,8);if(pos==='rod')g.translate(0,7);if(o.enc)g.translate(0,0);g.translate(0,-by);
   if(ed==='vi'&&!o.solo)g.rotate((o.curva==null?0:o.curva));
   if(o.solo){ret[o.solo]=brazo(g,o.solo,A[o.solo],fi,piel,{fr:fr,pul:o.pul});g.restore();return ret}
-  var ho=fi.k==='hoo',cab=function(fn){g.save();g.translate(0,-33);g.rotate(o.cab||0);if(ed==='ni')g.scale(1.22,1.22);g.translate(0,33);fn();g.restore()};
+  var ho=fi.k==='hoo',cab=function(fn){g.save();g.translate(0,-33);g.rotate((o.cab||0)+sin(t*1.13+(fr?0:2)+(o.x||0)*.01)*.026);if(ed==='ni')g.scale(1.22,1.22);g.translate(0,33);fn();g.restore()};
   /* pelo de atrás */
   cab(function(){if(fr){if(ed==='vi'){U.O(0,-55,5.2,pelo);U.O(0,-43,11.6,pelo)}else if(ed==='ni'){U.O(0,-43,11.6,pelo);[-1,1].forEach(function(k){g.fillStyle=pelo;g.beginPath();g.moveTo(k*9,-46);g.quadraticCurveTo(k*19,-47,k*16+sin(t*3)*.8,-31);g.quadraticCurveTo(k*12,-34,k*9,-41);g.fill();U.O(k*11.4,-45.5,1.9,'#ff7fae')})}
-    else{var v=(o.viento||0)*(1+.3*sin(t*3)),q=wk*1.2+v*7;g.fillStyle=pelo;g.beginPath();g.moveTo(-11.6,-45);g.bezierCurveTo(-15.5,-34,-13.5+q*.5,-24,-12+q,-15);g.quadraticCurveTo(-6+q,-12.5,0+q,-13);g.quadraticCurveTo(6+q,-12.5,12+q,-15);g.bezierCurveTo(13.5+q*.5,-24,15.5,-34,11.6,-45);g.closePath();g.fill()}}});
+    else{var v=(o.viento||0)*(1+.3*sin(t*3))+sin(t*1.27+(o.x||0)*.01)*.1,q=wk*1.2+v*7;g.fillStyle=pelo;g.beginPath();g.moveTo(-11.6,-45);g.bezierCurveTo(-15.5,-34,-13.5+q*.5,-24,-12+q,-15);g.quadraticCurveTo(-6+q,-12.5,0+q,-13);g.quadraticCurveTo(6+q,-12.5,12+q,-15);g.bezierCurveTo(13.5+q*.5,-24,15.5,-34,11.6,-45);g.closePath();g.fill()}}});
   if(ho&&o.cap!==1){g.fillStyle=osc(fi.t,.16);g.beginPath();g.ellipse(0,-31.5,9.4,4.6,0,0,TAU);g.fill()}
   if(o.cap===1)cab(function(){U.O(0,-42.5,13.2,osc(fi.t,.1))});
   if(o.atras){ret[o.atras]=brazo(g,o.atras,A[o.atras],fi,piel,{fr:fr,pul:o.pul})}
@@ -131,13 +131,13 @@ function flor(x,y,s,c,tipo,rot){var g=U.g();g.save();g.translate(x,y);g.rotate(r
   else{for(var i=0;i<(tipo==='gir'?12:6);i++){g.save();g.rotate(i*TAU/(tipo==='gir'?12:6));U.EL(0,-5.4,tipo==='gir'?1.9:2.9,4.2,0,c);g.restore()}U.O(0,0,tipo==='gir'?3.7:2.4,tipo==='gir'?'#6b4122':'#ffe08a')}g.restore()}
 function ramo(x,y,s,rot){var g=U.g();g.save();g.translate(x,y);g.rotate((rot||0)+sin(C.t*1.4)*.02);g.scale(s,s);U.PO([[-16,-14],[16,-14],[5,16],[-5,16]],'#f7b9c9');U.PO([[-16,-14],[-4,-14],[-1,16],[-5,16]],'#fbd2dc');[[-13,-16,'#e2455f','rosa'],[-6,-22,'#ffc93d','gir'],[2,-24,'#f58ab4','rosa'],[10,-20,'#a77be0','mar'],[14,-14,'#ff9d5c','rosa'],[-10,-10,'#a77be0','mar'],[-2,-14,'#e2455f','rosa'],[6,-12,'#ffc93d','gir']].forEach(function(q){U.EL(q[0]+3,q[1]+3,5,2.4,.6,'#5a9a62');flor(q[0],q[1],.95,q[2],q[3])});U.R(-6,6,12,3.4,1.6,'#e0243f');g.restore()}
 /* abrazo o beso: k acerca (0 lejos, 1 juntos) */
-function pareja(x,y,s,o){o=o||{};var k=o.k==null?1:o.k,d=(o.ancho||46)*(1-k)+(o.beso?10.1:10.6),ab=U.sm(.75,1,k),g=U.g(),r={},E={},G={};
-  g.save();g.translate(x,y);g.rotate(o.giro||0);g.translate(-x,-y);
+function pareja(x,y,s,o){o=o||{};var k=o.k==null?1:o.k,ap=sin(C.t*1.6)*.5+.5,d=(o.ancho||46)*(1-k)+(o.beso?10.1:10.6)-ap*.5,ab=U.sm(.75,1,k),g=U.g(),r={},E={},G={};
+  g.save();g.translate(x,y);g.rotate((o.giro||0)+(k>.9?sin(C.t*.9)*.012:0));g.translate(-x,-y);
   function m(a,b){for(var q in b)a[q]=b[q];return a}
   G=m({x:x+d*s,y:y,s:s,hx:-3.4,cab:-.17*ab,ojos:ab>.5?'cerr':'o',boca:o.beso&&ab>.6?'beso':'son',paso:k<1&&o.anda!==0?C.t*9:null,pul:o.pul,ropa:o.rG,ed:o.ed},o.G||{});
   E=m({x:x-d*s,y:y,s:s,hx:3.4,cab:.17*ab,ojos:ab>.5?'cerr':'o',boca:o.beso&&ab>.6?'beso':'son',paso:k<1&&o.anda!==0?C.t*9+2:null,pul:o.pul,ropa:o.rE,ed:o.ed},o.E||{});
   if(ab>0){G.R={l:[-7.4-9*ab,-28.4+7*ab]};G.L={l:[7.4-1*ab,-17-7*ab]};E.L={l:[7+9*ab,-14.6-14*ab]};E.R={l:[-6.7+3*ab,-13-8*ab]};G.sin='R'}
-  r.G=actor('el',G);r.E=actor('ella',E);if(ab>0){G.solo='R';G.R={l:[-15,-21]};r.G.R=actor('el',G).R;if(r.G.R)delete G.solo}
+  r.G=actor('el',G);r.E=actor('ella',E);if(ab>0){G.solo='R';G.R={l:[-15,-21+Math.max(0,sin(C.t*3.4))*1.5]};r.G.R=actor('el',G).R;if(r.G.R)delete G.solo}
   g.restore();return r}
 C.a={pareja:pareja,actor:actor,espal:espal,molly:molly,flor:flor,ramo:ramo};
 })();
