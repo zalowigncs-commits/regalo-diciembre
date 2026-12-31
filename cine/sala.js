@@ -34,7 +34,7 @@ function abre(modo,desde){
   function vis(){if(document.hidden){if(esPeli)pausa();else if(au)au.pause()}else{vela();if(!esPeli&&au&&vivo)au.play().catch(function(){})}}
   function tec(e){if(!esPeli)return;if(e.key===' '||e.key==='k'){e.preventDefault();C.anda?pausa():sigue()}else if(e.key==='ArrowLeft')salta(t-10);else if(e.key==='ArrowRight')salta(t+10)}
   d.addEventListener('cancel',function(e){e.preventDefault();sale()});addEventListener('resize',mide);document.addEventListener('visibilitychange',vis);document.addEventListener('keydown',tec);
-  function sale(term){if(modo==='peli'){ls('pos2',term||t>C.dur-60?0:Math.floor(t));if(term||t>C.dur-90)ls('vio','1')}fin();pinta(term?(modo==='adios'?'recuerdo':'fin'):'')}
+  function sale(term){if(modo==='peli'){ls('pos3',term||t>C.dur-60?0:Math.floor(t));if(term||t>C.dur-90)ls('vio','1')}fin();pinta(term?(modo==='adios'?'recuerdo':'fin'):'')}
   function pausa(){C.anda=false;if(au)au.pause();muestra(1)}
   function sigue(){C.anda=true;ult=0;if(au)au.play().catch(function(){});muestra(0)}
   function salta(x){t=Math.max(0,Math.min(C.dur-.2,x));if(au){pend=1;int=0;dt0=0;try{au.currentTime=t}catch(e){}}C.marca(t);barra()}
@@ -53,7 +53,7 @@ function abre(modo,desde){
     if(esPeli){if(!C.anda)return;t+=dt;if(pend&&au){if(Math.abs(au.currentTime-t)<1)pend=0;else if(!au.seeking&&au.readyState>0&&int++<120){if(int%30===1)try{au.currentTime=t}catch(e){}}else if(int>=120)pend=0}
     if(pend&&!au.error){if(dt0<8){dt0+=dt;t-=dt}}else if(au&&!au.paused&&!au.seeking&&au.readyState>2&&au.currentTime>0){var e=au.currentTime-t;t+=Math.abs(e)>.3?e:e*.06}else if(au&&au.readyState<3&&!au.error&&dt0<8){dt0+=dt;t-=dt}if(t>=C.dur-.05){if(modo!=='peli')ls('v.'+modo,'1');sale(modo!=='a2');return}}else{t+=dt;S.t=t}
     var a=performance.now();try{C.marca(t)}catch(e){if(op.preview)console.error(e)}med0.push(Math.max(performance.now()-a,dt*1000));if(med0.length>=40){med0.sort(function(a,b){return a-b});var m=med0[24];med0=[];if(m>27&&q>.55){q*=.84;mide()}else if(m>34){C.lento=2}}
-    if(esPeli&&d.classList.contains('ver')&&!rg._t)barra();if(modo==='peli'&&Math.floor(t)%5===0&&S.g!==Math.floor(t)){S.g=Math.floor(t);ls('pos2',S.g)}}
+    if(esPeli&&d.classList.contains('ver')&&!rg._t)barra();if(modo==='peli'&&Math.floor(t)%5===0&&S.g!==Math.floor(t)){S.g=Math.floor(t);ls('pos3',S.g)}}
   C.lento=0;C.anda=true;mide();vela();if(au)au.play().catch(function(){});if(esPeli)muestra(0);ock=requestAnimationFrame(cuadro);
   C.prueba={salta:salta,sale:sale,S:S,t:function(){return t},q:function(){return q}}}
 function mini(fn,w,h){var c=document.createElement('canvas');c.width=w;c.height=h;fn(c);return c}
@@ -67,14 +67,14 @@ function pulseras(d,S){S.k=0;C.libre=function(t){C.dibPul(t,S.k)};var p=el('div'
 function afiche(cv){var w=cv.clientWidth||340,dp=Math.min(2,window.devicePixelRatio||1);C.lienzo(cv);C.mide(720,1280,1);cv.width=w*dp;cv.height=w*dp*4/3;U.fija(new DOMMatrix([cv.width/720,0,0,cv.width/720,0,-170*cv.width/720]));var A=C.a,g=cv.getContext('2d');C.t=3.3;U.setG(g);g.setTransform(U.base());
   U.cielo('#12081c','#4a1230','#c2404f');U.estr(90,700,.9,3);U.halo(360,700,460,'#ff8a7a',.75);var e=A.actor('ella',{x:235,y:1040,s:7.2,ropa:'vestido',hx:3,L:{a:1.25,b:.55},pul:1,ojos:'bri'}),h=A.actor('el',{x:490,y:1040,s:7.2,ropa:'azul',hx:-3,R:{a:.7,b:.5},L:{a:.35,b:.2},pul:1,ojos:'bri',boca:'gran'});A.molly({x:362,y:1064,s:4.8,mx:0});U.hilo([e.L,[360,740]].concat(U.corHilo(360,540,9,30)).concat([[380,760],[600,880],h.L]),{w:6});U.texto('El hilo rojo',360,330,{f:'man',px:128,c:'#fff3ea',som:'#ff3a58',sb:22});U.velo(.8);U.texto('FRAN · GONZA · MOLLY',360,1110,{px:26,f:'ui',c:'#ffd9d0'});g.setTransform(1,0,0,1,0,0)}
 function pinta(que){
-  if(pant||!box||!document.body.contains(box))return;var vio=ls('vio')||op.preview,pos=+ls('pos2')||0;box.innerHTML='';var h=el('div','cl');box.appendChild(h);
+  if(pant||!box||!document.body.contains(box))return;var vio=ls('vio')||op.preview,pos=+ls('pos3')||0;box.innerHTML='';var h=el('div','cl');box.appendChild(h);
   if(que==='promesa'||que==='tarjeta'){promesa(h);return}if(que==='recuerdo'){recuerdo(h);return}
   var af=el('div','af','<canvas aria-label="Afiche de El hilo rojo, con Fran, Gonza y Molly"></canvas>');h.appendChild(af);var cv=af.querySelector('canvas');afiche(cv);if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load('400 40px "Pinyon Script"'),document.fonts.load('700 26px Nunito')]).then(function(){if(cv.isConnected&&!pant)afiche(cv)}).catch(function(){});
   var c=el('div','caja');h.appendChild(c);
   if(!dat){c.innerHTML='<p>Esta función es privada. Solo hay dos asientos: el mío y el A2.</p><form><label for="clv">La clave te la mandó tu niño chiquitito</label><input id="clv" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go"><button class="bt" type="submit">Mostrar mi entrada</button><p class="err" role="alert"></p></form>';
     var f=c.querySelector('form'),i=c.querySelector('input'),er=c.querySelector('.err'),bt=c.querySelector('.bt');f.onsubmit=function(e){e.preventDefault();er.textContent='';if(!norm(i.value)){er.textContent='Escribe la clave que te mandó.';return}bt.disabled=true;bt.textContent='Revisando…';llave(i.value).then(function(k){dat=k;ls('llave',norm(i.value));pinta()},function(){bt.disabled=false;bt.textContent='Mostrar mi entrada';er.textContent='Esa no es. Revisa el mensaje o pídesela de nuevo.'})};
     return}
-  c.innerHTML='<p>'+(que==='fin'?'Gracias por ver nuestra película.':'Asientos A1 y A2. Dura 10 minutos.')+'</p><p class="chico">Ponte audífonos, sube el volumen y busca un lugar tranquilo.</p>';
+  c.innerHTML='<p>'+(que==='fin'?'Gracias por ver nuestra película.':'Asientos A1 y A2. Dura 8 minutos.')+'</p><p class="chico">Ponte audífonos, sube el volumen y busca un lugar tranquilo.</p>';
   function boton(t,cl,fn){var b=el('button','bt '+(cl||''),t);b.type='button';b.onclick=fn;c.appendChild(b);return b}
   if(pos>20)boton('Seguir desde '+Math.floor(pos/60)+':'+('0'+pos%60).slice(-2),'',function(){entra('peli',pos,this)});
   boton(que==='fin'||pos>20?'Ver desde el principio':'Entrar a la sala',pos>20||que==='fin'?'seg':'',function(){entra('peli',0,this)});
